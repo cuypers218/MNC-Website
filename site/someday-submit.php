@@ -21,36 +21,9 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
 
 $items = array_filter(array_map('strip_tags', $items));
 
-$apiToken = REACH_API_KEY;
-$baseUrl  = 'https://developers.hostinger.com/api/reach/v1';
-$segment  = '985fc203-668e-44d0-8805-5ce8989b7972';
-
 // ── Add to Reach ──────────────────────────────────────────
-$ch = curl_init($baseUrl . '/contacts');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => json_encode(['email' => $email]),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $apiToken, 'Content-Type: application/json', 'Accept: application/json'],
-]);
-$response    = curl_exec($ch);
-$httpCode    = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-$contact     = json_decode($response, true);
-$contactUuid = $contact['uuid'] ?? null;
-
-if ($contactUuid) {
-    $ch2 = curl_init($baseUrl . '/segments/' . $segment . '/contacts');
-    curl_setopt_array($ch2, [
-        CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['contact_uuid' => $contactUuid]),
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $apiToken, 'Content-Type: application/json', 'Accept: application/json'],
-    ]);
-    curl_exec($ch2);
-    curl_close($ch2);
-}
+require_once __DIR__ . '/includes/reach.php';
+mnc_reach_add($email, 'someday-list', '', 'Someday List Builder');
 
 // ── Build list HTML ───────────────────────────────────────
 $listRows = '';

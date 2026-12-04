@@ -35,36 +35,9 @@ $keep           = htmlspecialchars(strip_tags($data['leftovers_keep']        ?? 
 $trash          = htmlspecialchars(strip_tags($data['leftovers_trash']       ?? ''));
 $lessons        = htmlspecialchars(strip_tags($data['lessons_learned']       ?? ''));
 
-$apiToken = REACH_API_KEY;
-$baseUrl  = 'https://developers.hostinger.com/api/reach/v1';
-$segment  = 'a2728a84-f141-4023-a8a7-f2bfa20b4eb9';
-
 // ── Add to Reach ──────────────────────────────────────────────────────────────
-$ch = curl_init($baseUrl . '/contacts');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => json_encode(['email' => $email]),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $apiToken, 'Content-Type: application/json', 'Accept: application/json'],
-]);
-$response    = curl_exec($ch);
-$httpCode    = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-$contact     = json_decode($response, true);
-$contactUuid = $contact['uuid'] ?? null;
-
-if ($contactUuid) {
-    $ch2 = curl_init($baseUrl . '/segments/' . $segment . '/contacts');
-    curl_setopt_array($ch2, [
-        CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['contact_uuid' => $contactUuid]),
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $apiToken, 'Content-Type: application/json', 'Accept: application/json'],
-    ]);
-    curl_exec($ch2);
-    curl_close($ch2);
-}
+require_once __DIR__ . '/includes/reach.php';
+mnc_reach_add($email, 'garage-sale', '', 'Garage Sale Planner summary');
 
 // ── Build email HTML ──────────────────────────────────────────────────────────
 $saleDateFmt = $saleDate ? date('F j, Y', strtotime($saleDate)) : '';
@@ -104,7 +77,7 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
         <tr><td style="padding:40px 40px 28px;">
           <p style="font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#2B1F18;margin:0 0 6px;">' . $saleTitle . '</p>
           ' . ($saleDateFmt ? '<p style="font-family:Arial,sans-serif;font-size:13px;color:#6B655C;margin:0 0 28px;">' . $saleDateFmt . '</p>' : '') . '
-          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 28px;">Here&rsquo;s a record of your sale &mdash; what you earned, where things went, and what you learned. Keep this somewhere you can find it.</p>
+          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 28px;">Here&rsquo;s a record of your sale: what you earned, where things went, and what you learned. Keep this somewhere you can find it.</p>
         </td></tr>
 
         <!-- Numbers -->
@@ -161,8 +134,8 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
 
         <!-- Sign off -->
         <tr><td style="padding:0 40px 40px;">
-          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 8px;">You did this. Every item sorted, priced, and moved out the door &mdash; that took real effort. Here&rsquo;s to your next chapter.</p>
-          <p style="font-family:Arial,sans-serif;font-size:14px;color:#6B655C;margin:0;">— Cece</p>
+          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 8px;">Every item sorted, priced and moved out the door. Here&rsquo;s to your next chapter.</p>
+          <p style="font-family:Arial,sans-serif;font-size:14px;color:#6B655C;margin:0;">Cece</p>
         </td></tr>
 
         <!-- Footer -->
@@ -179,7 +152,7 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
 
 mail(
     $email,
-    'Your Sale Summary — ' . $saleTitle,
+    'Your sale summary: ' . $saleTitle,
     $html,
     implode("\r\n", [
         'MIME-Version: 1.0',

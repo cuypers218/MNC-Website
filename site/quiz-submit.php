@@ -25,49 +25,9 @@ if (!in_array($result, ['nester', 'busyer', 'wonderer'])) {
     exit;
 }
 
-$apiToken = REACH_API_KEY;
-$baseUrl  = 'https://developers.hostinger.com/api/reach/v1';
-
-$segments = [
-    'nester'   => 'f599dcb4-7ea9-41cf-9481-f1b71c41d631',
-    'busyer'   => '2e2083ba-2132-4ace-9298-774c22104f13',
-    'wonderer' => '1fcaf85e-1a33-4038-8131-36f276775ae0',
-];
-
-// ── Add to Reach ──────────────────────────────────────────
-$ch = curl_init($baseUrl . '/contacts');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => json_encode(['email' => $email]),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER     => [
-        'Authorization: Bearer ' . $apiToken,
-        'Content-Type: application/json',
-        'Accept: application/json',
-    ],
-]);
-$response    = curl_exec($ch);
-$httpCode    = curl_getinfo($ch, CURLINFO_HTTP_CODE);
-curl_close($ch);
-
-$contact     = json_decode($response, true);
-$contactUuid = $contact['uuid'] ?? null;
-
-if ($contactUuid && isset($segments[$result])) {
-    $ch2 = curl_init($baseUrl . '/segments/' . $segments[$result] . '/contacts');
-    curl_setopt_array($ch2, [
-        CURLOPT_POST           => true,
-        CURLOPT_POSTFIELDS     => json_encode(['contact_uuid' => $contactUuid]),
-        CURLOPT_RETURNTRANSFER => true,
-        CURLOPT_HTTPHEADER     => [
-            'Authorization: Bearer ' . $apiToken,
-            'Content-Type: application/json',
-            'Accept: application/json',
-        ],
-    ]);
-    curl_exec($ch2);
-    curl_close($ch2);
-}
+// ── Add to Reach, tagged with the quiz result ──────────────
+require_once __DIR__ . '/includes/reach.php';
+mnc_reach_add($email, 'quiz-' . $result, '', 'Nester quiz result: ' . $result);
 
 // ── Save result to local DB if user account exists ───────
 try {

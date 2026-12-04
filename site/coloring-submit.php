@@ -20,9 +20,6 @@ if (!filter_var($email, FILTER_VALIDATE_EMAIL)) {
     exit;
 }
 
-$apiToken = REACH_API_KEY;
-$baseUrl  = 'https://developers.hostinger.com/api/reach/v1';
-$segment  = 'cfc1a709-13cf-4071-a970-a5fc8776a380';
 
 $moodFiles = [
     'distraction' => 'https://mynestchapter.com/downloads/mnc-coloring-distraction.pdf',
@@ -39,21 +36,8 @@ $moodLabels = [
 ];
 $moodLabel = $moodLabels[$mood] ?? $mood;
 
-$payload = [
-    'email' => $email,
-    'note'  => 'Coloring widget, mood: ' . $moodLabel,
-];
-if ($firstName) $payload['name'] = $firstName;
-
-$ch = curl_init($baseUrl . '/contacts');
-curl_setopt_array($ch, [
-    CURLOPT_POST           => true,
-    CURLOPT_POSTFIELDS     => json_encode($payload),
-    CURLOPT_RETURNTRANSFER => true,
-    CURLOPT_HTTPHEADER     => ['Authorization: Bearer ' . $apiToken, 'Content-Type: application/json', 'Accept: application/json'],
-]);
-curl_exec($ch);
-curl_close($ch);
+require_once __DIR__ . '/includes/reach.php';
+mnc_reach_add($email, 'coloring', (string)$firstName, 'Coloring widget, mood: ' . $moodLabel);
 
 // ── Send email ────────────────────────────────────────────
 $greeting = $firstName ? "Hi $firstName," : "Hi,";
