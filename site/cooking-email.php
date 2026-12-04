@@ -22,8 +22,8 @@ if (!$email) {
 
 // ── SEND EMAIL ────────────────────────────────────────────────
 $subject = 'Your week plan from My Nest Chapter';
-$headers  = "From: My Nest Chapter <hello@mynestchapter.com>\r\n";
-$headers .= "Reply-To: hello@mynestchapter.com\r\n";
+$headers  = "From: My Nest Chapter <cece@mynestchapter.com>\r\n";
+$headers .= "Reply-To: cece@mynestchapter.com\r\n";
 $headers .= "Content-Type: text/plain; charset=UTF-8\r\n";
 $headers .= "X-Mailer: PHP/" . phpversion();
 

@@ -61,8 +61,8 @@ function mnc_send_email(string $to, string $subject, string $bodyHtml, string $f
     $headers = implode("\r\n", [
         'MIME-Version: 1.0',
         'Content-Type: text/html; charset=UTF-8',
-        'From: Cece at My Nest Chapter <hello@mynestchapter.com>',
-        'Reply-To: hello@mynestchapter.com',
+        'From: Cece at My Nest Chapter <cece@mynestchapter.com>',
+        'Reply-To: cece@mynestchapter.com',
         'X-Mailer: PHP/' . phpversion(),
     ]);
     return mail($to, $subject, $html, $headers);

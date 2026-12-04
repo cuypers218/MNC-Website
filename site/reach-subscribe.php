@@ -41,7 +41,9 @@ try {
 
 // ── Add to Reach ────────────────────────────────────────────
 require_once __DIR__ . '/includes/reach.php';
-mnc_reach_add($email, $freebie === '6pm-cheat-sheet' ? '6pm' : 'newsletter', $firstName, $freebie !== '' ? 'Freebie: ' . $freebie : 'Newsletter signup');
+$tagKey = ['6pm-cheat-sheet' => '6pm', 'hub-member' => 'hub-member'][$freebie] ?? 'newsletter';
+$note   = $freebie === 'hub-member' ? 'Joined the Hub' : ($freebie !== '' ? 'Freebie: ' . $freebie : 'Newsletter signup');
+mnc_reach_add($email, $tagKey, $firstName, $note);
 
 // ── Deliver the freebie itself, if this call is for one ────
 if ($freebie === '6pm-cheat-sheet') {

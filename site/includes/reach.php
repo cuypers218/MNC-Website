@@ -22,6 +22,7 @@ const MNC_REACH_TAGS = [
     'newsletter'    => '25211f66-bd41-417e-a19d-b470ff872d6c',
     'garage-sale'   => '9399cb6d-59cd-4964-b178-2b9cebcb8627',
     'cooking'       => 'e09d0bea-518e-4c19-ab26-cc530597fbf5',
+    'hub-member'    => '9351eb82-a9ce-4eb7-a639-f1274a65d61d',
 ];
 
 /** Adds (or updates) a contact with one tag. Returns true when Reach accepted it. */

@@ -143,12 +143,12 @@ $html = '<!DOCTYPE html>
 
 $to      = $email;
 $subject = $emailData['subject'];
-$from    = 'Cece at My Nest Chapter <hello@mynestchapter.com>';
+$from    = 'Cece at My Nest Chapter <cece@mynestchapter.com>';
 $headers = implode("\r\n", [
     'MIME-Version: 1.0',
     'Content-Type: text/html; charset=UTF-8',
     'From: ' . $from,
-    'Reply-To: hello@mynestchapter.com',
+    'Reply-To: cece@mynestchapter.com',
     'X-Mailer: PHP/' . phpversion(),
 ]);
 

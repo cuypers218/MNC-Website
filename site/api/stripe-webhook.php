@@ -235,8 +235,8 @@ if ($event['type'] === 'checkout.session.completed') {
 
                 $headers  = 'MIME-Version: 1.0' . "\r\n";
                 $headers .= 'Content-Type: text/html; charset=UTF-8' . "\r\n";
-                $headers .= 'From: My Nest Chapter <hello@mynestchapter.com>' . "\r\n";
-                $headers .= 'Reply-To: hello@mynestchapter.com' . "\r\n";
+                $headers .= 'From: My Nest Chapter <cece@mynestchapter.com>' . "\r\n";
+                $headers .= 'Reply-To: cece@mynestchapter.com' . "\r\n";
 
                 mail($customerEmail, $subject, $body, $headers);
                 error_log('Welcome email sent: ' . $customerEmail . ' product=' . $productSlug);

@@ -255,7 +255,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="/privacy">Privacy</a> <span aria-hidden="true">&middot;</span> &copy; <?= date('Y') ?> My Nest Chapter</p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a> <span aria-hidden="true">&middot;</span> <a href="/privacy">Privacy</a> <span aria-hidden="true">&middot;</span> &copy; <?= date('Y') ?> My Nest Chapter</p>
   </div>
 </footer>
 </body>

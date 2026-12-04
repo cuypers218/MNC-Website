@@ -95,8 +95,8 @@ foreach ($previewRows as $row) {
         implode("\r\n", [
             'MIME-Version: 1.0',
             'Content-Type: text/html; charset=UTF-8',
-            'From: Cece at My Nest Chapter <hello@mynestchapter.com>',
-            'Reply-To: hello@mynestchapter.com',
+            'From: Cece at My Nest Chapter <cece@mynestchapter.com>',
+            'Reply-To: cece@mynestchapter.com',
         ])
     );
 
@@ -184,8 +184,8 @@ foreach ($unlockRows as $row) {
         implode("\r\n", [
             'MIME-Version: 1.0',
             'Content-Type: text/html; charset=UTF-8',
-            'From: Cece at My Nest Chapter <hello@mynestchapter.com>',
-            'Reply-To: hello@mynestchapter.com',
+            'From: Cece at My Nest Chapter <cece@mynestchapter.com>',
+            'Reply-To: cece@mynestchapter.com',
         ])
     );
 
