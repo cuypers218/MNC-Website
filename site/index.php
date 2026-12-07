@@ -35,6 +35,8 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <link rel="stylesheet" href="/assets/css/homepage.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261207a" defer></script>
+<!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -53,7 +55,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
       <a class="nav-link hide-sm" href="#possible">The Hub</a>
       <a class="nav-link hide-sm" href="#about">About me</a>
       <a class="nav-link" href="<?= $login ?>">Log in</a>
-      <a class="btn btn-sm" href="<?= $hub ?>">Join the Hub</a>
+      <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
     </nav>
   </div>
 </header>
@@ -70,7 +72,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <p class="lead">This chapter is wide open and full of possibilities.</p>
         <p class="lead hub-line">Start finding yours in the free My Nest Chapter Hub, a place to <b>explore</b>, <b>plan</b>, and <b>talk them over</b> with women who get it.</p>
         <div class="cta-row">
-          <a class="btn" href="<?= $hub ?>">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
           <a class="text-link" href="#possible">Take a peek inside</a>
         </div>
         <p class="free-note">Free to join. No card needed.</p>
@@ -125,7 +127,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
           <p class="script label">Free in the Hub</p>
           <h2 id="someday-h">Start your Someday List.</h2>
           <p class="fp-line">The things you keep saying you&rsquo;ll do someday, written down in one place. It takes about five minutes.</p>
-          <a class="btn" href="<?= $hub ?>">Join free and start yours <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join free and start yours <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="fp-art" aria-hidden="true">
           <div class="fp-paper">
@@ -192,7 +194,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
     <span class="cf cf-b sm" style="bottom:16%;right:19%"><?= $star ?></span>
     <div class="wrap closing-in">
       <h2>Your life is yours. Your next chapter is yours. And you get to decide what happens next.</h2>
-      <a class="btn btn-on-bold" href="<?= $hub ?>">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
+      <a class="btn btn-on-bold" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
       <p class="free-note">Free to join. No card needed.</p>
       <p class="small">Already a member? <a href="<?= $login ?>">Log in</a></p>
     </div>

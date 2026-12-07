@@ -38,6 +38,6 @@ $H = '/assets/images/hub/';
       </div>
       <div class="px-cta">
         <p id="hub-h" class="sparkle-h px-sparkle">Where your possibilities start to <span class="sparkle-word">sparkle</span>.</p>
-        <a class="btn" href="<?= $hub ?>">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
+        <a class="btn" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
       </div>
     </div>

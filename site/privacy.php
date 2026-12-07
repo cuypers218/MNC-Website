@@ -24,7 +24,7 @@ require_once __DIR__ . '/includes/simple-header.php';
 <section class="policy">
   <div class="wrap policy-in">
     <h1>Privacy</h1>
-    <p class="when">Effective November 16, 2026</p>
+    <p class="when">Effective December 7, 2026</p>
     <p class="intro">Your information belongs to you. This page explains what I collect to run My Nest Chapter, this website and the Hub at hub.mynestchapter.com, why I collect it, and the few companies that help me run things.</p>
     <div class="promise"><p>I never sell your information or share it with marketers, advertisers or data brokers.</p></div>
 
@@ -59,6 +59,7 @@ require_once __DIR__ . '/includes/simple-header.php';
     <p>A few companies handle information for me so the website and the Hub can work. They only use it to provide their service to me.</p>
     <ul>
       <li><strong>Hostinger</strong> (Hostinger International Ltd.) hosts this website and the Hub, stores their data, sends my emails and runs my email list (Hostinger Reach). Hostinger also processes the server logs to keep things secure and fast. Depending on the server, data may be processed in the European Union, the United Kingdom, the United States or other data centers Hostinger operates, under data protection safeguards. Hostinger is contractually bound to keep the data confidential and to process it only on my instructions.</li>
+      <li><strong>Umami</strong> counts visits to this website. It receives basic details about a visit, like the page you opened, where you came from, your type of device and your general location.</li>
       <li><strong>Stripe</strong> processes payments when you buy something in the Hub Shop.</li>
       <li><strong>Anthropic</strong>, the company that makes Claude, is used only if you choose the photo feature in the Garage Sale Planner. The photo you pick is sent to Anthropic so it can suggest what the item is. Only the photo is sent, never your name or email address.</li>
     </ul>
@@ -68,6 +69,7 @@ require_once __DIR__ . '/includes/simple-header.php';
 
     <h2>6. Cookies and tracking</h2>
     <p>I only use the cookies the website and the Hub need to work, like the one that keeps you signed in to the Hub. The Hub also remembers on your device whether you've visited before, so it can open the log-in screen for you. That note says nothing about who you are.</p>
+    <p>I count visits to this website with a tool called Umami. It uses no cookies and shows me totals, like how many people came, where they came from and which buttons they clicked, not who you are.</p>
     <p>I don't use advertising trackers, analytics that follow you around the internet, or behavioral profiling.</p>
 
     <h2>7. Your choices and rights</h2>

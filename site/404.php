@@ -12,7 +12,7 @@ require_once __DIR__ . '/includes/simple-header.php';
     <p class="simple-p">Maybe it moved, or maybe the link had a typo. Either way, everything I make lives in one place now.</p>
     <div class="cta-row center-row">
       <a class="btn" href="/">Go to the home page <span aria-hidden="true">&rarr;</span></a>
-      <a class="text-link" href="https://hub.mynestchapter.com/">Join the free Hub</a>
+      <a class="text-link" href="https://hub.mynestchapter.com/" data-umami-event="Join the Hub click">Join the free Hub</a>
     </div>
   </div>
 </section>
