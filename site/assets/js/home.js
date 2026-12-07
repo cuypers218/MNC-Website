@@ -143,3 +143,17 @@
     for (var i = 0; i < 8; i++) spark(e.pageX, e.pageY, 34);
   });
 })();
+
+// Ad labels: when someone arrives from an ad link (utm_source, utm_campaign...),
+// carry those labels onto every Hub link so the Hub can see which ad brought each new member.
+// No cookies, no trackers: the labels only ride along in the link she clicks.
+(function () {
+  var here = new URLSearchParams(window.location.search), keep = [];
+  here.forEach(function (v, k) { if (/^utm_(source|medium|campaign|content|term)$/.test(k) && v) keep.push([k, v.slice(0, 100)]); });
+  if (!keep.length) return;
+  document.querySelectorAll('a[href^="https://hub.mynestchapter.com"]').forEach(function (a) {
+    var u = new URL(a.href);
+    keep.forEach(function (p) { u.searchParams.set(p[0], p[1]); });
+    a.href = u.toString();
+  });
+})();

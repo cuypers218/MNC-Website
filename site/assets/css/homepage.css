@@ -1,0 +1,732 @@
+/* My Nest Chapter homepage, one stylesheet (2026-12-07).
+   Combined from home.css, fresh.css, hub-peeks.css and teal.css: only the rules the homepage uses,
+   with overridden duplicates removed. Those four files stay for the other pages that still use them. */
+/*  ---- from home.css ----  *//* One-page site, Nov 2026. Fresh Horizon palette, matching the Hub. */
+:root{
+  --fresh-white:#FCFCFA;
+  --pure-white:#FFFFFF;
+  --soft-sky:#EAF7FA;
+  --whisper-mint:#E8F7F2;
+  --coral-mist:#FFF1ED;
+  --coral:#F49B8F;
+  --sky-glass:#BFE8F3;
+  --lagoon:#63D1D2;
+  --teal:#1F6F78;
+  --teal-deep:#175860;
+  /* Teal family: Lagoon Light (400) to Deep Teal (700) */
+  --teal-50:#ECF8F8;--teal-100:#D1F7F7;--teal-200:#B7EDED;--teal-300:#8DDEDF;--teal-400:#63D1D2;--teal-600:#368F96;--teal-700:#1F6F78;--teal-800:#02525A;--teal-900:#013D43;
+  /* Coral family around Coral Kiss (400) */
+  --coral-50:#FEF4F3;--coral-100:#FEE7E3;--coral-200:#FFCFC8;--coral-300:#FFB0A5;--coral-400:#F49B8F;
+  --peach:#FF9C63;
+  --raspberry:#B00C60;
+  --melon:#FFE6A0;
+  --melon-pale:#FFF6D9;
+  --celeste:#B6DBE7;
+  --shell:#F8F6EF;
+
+  --serif:'Playfair Display', Georgia, serif;
+  --sans:'Montserrat', system-ui, sans-serif;
+  --script:'Caveat', cursive;
+
+  --r-lg:24px;
+  --r-md:18px;
+}
+
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{margin:0;font-family:var(--sans);font-size:1.0625rem;line-height:1.7;overflow-x:hidden}
+img{max-width:100%;height:auto;display:block}
+h1,h2,h3{font-family:var(--serif);color:var(--ink);line-height:1.15;margin:0;font-weight:600;letter-spacing:-.01em}
+p{margin:0}
+.wrap{width:100%;max-width:1160px;margin:0 auto;padding:0 24px}
+section[id]{scroll-margin-top:72px}
+.script{font-family:var(--script);font-weight:700}
+
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:#fff;padding:10px 16px;border-radius:10px;z-index:50}
+.skip:focus{left:8px}
+:focus-visible{outline:3px solid var(--lagoon);outline-offset:3px;border-radius:6px}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:.5em;color:#fff;font-family:var(--sans);font-weight:600;font-size:1rem;text-decoration:none;padding:15px 28px;border-radius:999px;transition:transform .2s ease, background .2s ease, box-shadow .2s ease;min-height:48px}
+.btn:hover{transform:translateY(-2px)}
+.btn span{transition:transform .2s ease}
+.btn:hover span{transform:translateX(3px)}
+.btn-sm{padding:10px 20px;font-size:.9rem;min-height:44px}
+.text-link{display:inline-flex;align-items:center;min-height:48px;padding:13px 26px;border-radius:999px;border:2px solid var(--teal);font-weight:600;font-size:1rem;text-decoration:none;transition:background .2s ease,transform .2s ease}
+.text-link:hover{transform:translateY(-2px)}
+
+/* Header */
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.top-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
+.brand{font-family:var(--serif);font-weight:700;font-size:1.35rem;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{color:var(--raspberry);font-style:italic}
+.top-nav{display:flex;align-items:center;gap:6px}
+.nav-link{color:var(--ink);text-decoration:none;font-weight:500;font-size:.95rem;padding:12px 12px;border-radius:999px}
+
+/* Hero */
+.hero{padding:64px 0 72px;position:relative;overflow-x:clip}
+.hero-copy{position:relative;z-index:3}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,.9fr);gap:48px;align-items:center}
+h1{font-size:clamp(min(2rem,8.6vw),4.3vw,3.6rem)} /* shrinks only below ~370px so "Solo mom. Empty nest." never gets cut off */
+/* Headline: line one stays together; "Now what?" centers under it (h1 shrinks to line one's width) */
+h1{width:fit-content;max-width:100%}
+h1 .l1{display:block;white-space:nowrap}
+h1 .keep{white-space:nowrap}
+h1 .nw{display:block;margin-top:.08em}
+h1 .q{font-style:normal;margin-left:.04em}
+h1 em{font-style:italic;position:relative;white-space:nowrap}
+h1 em::after{content:"";position:absolute;border-radius:999px;z-index:-1}
+.lead{font-size:1.15rem;max-width:34em;margin-bottom:16px}
+.cta-row{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:28px}
+/* Watercolor washes: soft color with uneven, bleeding edges (SVG filter #wash in index.php) */
+
+/* Plan / Explore / Connect / Discover strip */
+
+/* Chapters: one sentence and a sticky note of possibilities. Nothing here looks tappable. */
+.chapters{position:relative;background-color:var(--teal-50);background-size:22px 22px;background-position:11px 11px}
+.chapters h2{font-size:clamp(1.9rem,4vw,2.9rem);max-width:22em;margin-bottom:40px}
+.note{position:relative;width:min(100%,560px);background:var(--pure-white);padding:30px 34px 30px;border-radius:3px 3px 3px 18px;transform:rotate(-1.5deg);text-align:left;background-image:linear-gradient(180deg,rgba(31,47,51,.035),rgba(31,47,51,0) 26px)}
+.note::after{content:"";position:absolute;right:0;bottom:0;width:38px;height:38px;background:linear-gradient(135deg,#F3F1EA 50%,rgba(0,0,0,0) 50%);border-radius:0 0 3px 0;box-shadow:-2px -2px 4px rgba(31,47,51,.05)}
+.note-title{font-family:var(--script);font-weight:700;font-size:1.9rem;color:var(--ink);line-height:1.2;margin-bottom:8px}
+.note-list{list-style:none;margin:0;padding:0;columns:2;column-gap:28px;font-family:var(--script);font-weight:500;font-size:1.5rem;line-height:1.55;color:var(--ink)}
+.note-list li{display:flex;align-items:center;gap:10px;break-inside:avoid}
+.note-list .raspberry{color:var(--raspberry);font-weight:700;column-span:all;margin-top:10px;justify-content:center}
+.star{flex:none;width:13px;height:13px;clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}.s-rasp{background:var(--raspberry)}
+
+/* Underline under "Now what?" draws itself in */
+.js h1 em::after{transform-origin:left center;animation:draw .9s .5s cubic-bezier(.2,.7,.2,1) both}
+@keyframes draw{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+/* Sparkle trail (made in home.js) */
+.spark{position:absolute;z-index:60;pointer-events:none;width:var(--sz,10px);height:var(--sz,10px);margin:calc(var(--sz,10px)/-2) 0 0 calc(var(--sz,10px)/-2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .9s ease-out forwards}
+@keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,14px)) scale(.3) rotate(90deg)}}
+
+/* Section heads */
+.sec-head{max-width:640px;margin:0 auto 44px;text-align:center}
+.sec-head h2{font-size:clamp(2rem,4.2vw,2.9rem);margin-bottom:14px}
+.label{font-size:1.6rem;line-height:1;margin-bottom:6px}
+
+/* Hub cards */
+
+/* Things I made */
+.products{display:grid}
+.product{display:block;background:#fff;overflow:hidden;text-decoration:none;color:var(--ink);transition:transform .25s ease, box-shadow .25s ease}
+.product:hover{transform:translateY(-6px) rotate(-.6deg);box-shadow:var(--shadow-lift)}
+
+/* About */
+.about-in{display:grid;grid-template-columns:.8fr 1.2fr;gap:56px;align-items:start}
+.about-side h2{font-size:clamp(2.2rem,4.4vw,3.2rem);margin-bottom:28px}
+.about-copy p{margin-bottom:18px;max-width:38em}
+.about-copy p:first-child{font-size:1.18rem;font-weight:500}
+.sign{font-size:2.4rem;margin-top:8px}
+
+/* Closing band */
+.closing{position:relative;background-color:var(--teal);background-size:22px 22px;background-position:11px 11px;color:#fff;text-align:center}
+.closing-in{position:relative;z-index:2;max-width:820px}
+.closing h2{font-size:clamp(1.8rem,4vw,2.8rem);margin-bottom:34px}
+.closing .small{margin-top:20px;font-size:.95rem}
+.closing .small a{font-weight:600}
+
+/* Footer */
+.foot-in{display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;font-size:.92rem}
+.foot .brand{font-size:1.2rem}
+.fine a{display:inline-block;padding:8px 4px}
+
+/* Small extra pages (404, quiz) */
+
+/* Little star divider between sections */
+
+/* Tablet */
+@media (max-width:980px){
+  .products{grid-template-columns:repeat(2,1fr)}
+}
+/* Phone */
+@media (max-width:760px){
+  .wrap{padding:0 16px}
+  .hide-sm{display:none}
+  .top-in{min-height:64px}
+  .brand{font-size:1.15rem}
+  .nav-link{padding:12px 8px;font-size:.9rem}
+  .btn-sm{padding:10px 16px}
+  .hero{padding:36px 0 56px}
+  .hero-in{grid-template-columns:1fr}
+  .lead{font-size:1.05rem}
+  .made,.about{padding:64px 0}
+  .about-in{grid-template-columns:1fr;gap:28px}
+  .note{padding:26px 22px;width:min(100%,380px)}
+  .note-list{columns:1;font-size:1.4rem}
+}
+@media (max-width:380px){
+  .brand{font-size:1.02rem}
+  .nav-link{display:none}
+}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+}
+
+/*  ---- from fresh.css ----  *//* PREVIEW: warm white + flowing bands. Loaded after home.css on fresh.php.
+   One lead color carries the page; the other two brand colors are small sparkle pops. */
+:root{
+  --page:#FFFCF8;
+  --ink:#2B2427; --ink-soft:#5A4D52;
+  --line:#F1E4DE;
+  --shadow:0 14px 30px -18px rgba(90,50,40,.30);
+  --shadow-lift:0 22px 40px -18px rgba(90,50,40,.38);
+  --wave-top:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 80V44C160 10 340 6 520 30S860 76 1040 52 1320 8 1440 26V80Z'/%3E%3C/svg%3E");
+  --wave-bot:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 80' preserveAspectRatio='none'%3E%3Cpath d='M0 0V34C200 70 420 74 640 46S1040 0 1240 22 1400 52 1440 46V0Z'/%3E%3C/svg%3E");
+}
+
+/* Lagoon leads; raspberry and coral sparkle */
+/* Coral leads; lagoon and raspberry sparkle */
+/* Raspberry leads; lagoon and coral sparkle */
+
+body{background:var(--page);color:var(--ink)}
+h1{font-weight:600}
+h2{font-weight:600}
+a{color:var(--btn)}
+:focus-visible{outline-color:var(--btn)}
+.band-bold :focus-visible,.foot :focus-visible{outline-color:var(--on-bold)}
+.top{background:rgba(255,252,248,.9);border-bottom-color:var(--line)}
+.nav-link:hover{background:var(--tint)}
+.btn{background:var(--btn);box-shadow:0 10px 22px -10px color-mix(in srgb,var(--btn) 70%,transparent)}
+.btn:hover{background:var(--btn-h);box-shadow:0 14px 26px -10px color-mix(in srgb,var(--btn) 75%,transparent)}
+.btn-on-bold{background:#fff;color:var(--btn);box-shadow:0 12px 24px -12px rgba(40,10,20,.45)}
+.btn-on-bold:hover{background:#fff;color:var(--btn-h)}
+.text-link{border-color:var(--btn);color:var(--btn);background:transparent}
+.text-link:hover{background:var(--tint)}
+.label{color:var(--label)}
+.lead{color:var(--ink-soft)}
+.sec-head p{color:var(--ink-soft)}
+
+/* Hero */
+h1 em{color:var(--accent)}
+h1{margin-bottom:24px}
+h1 .nw .q{margin-left:0}
+h1 .nw{text-align:center}
+/* a thinner underline that sits evenly under "Anything!" */
+h1 em::after{left:0;right:0;height:.08em;bottom:-.1em}
+/* The answer to "Now what?": big, confident, one word */
+/* Hero art: the handwritten note of possibilities, writing itself as the page opens */
+.hero-note{position:relative;margin:0;justify-self:center;width:min(100%,500px);z-index:2}
+.hero-note .note{width:100%;margin:0}
+.js .hero-note .note-list li{clip-path:inset(-4px 100% -4px 0);animation:pen-write .7s ease forwards}
+.js .hero-note .note-list li:nth-child(1){animation-delay:.5s}.js .hero-note .note-list li:nth-child(2){animation-delay:.72s}
+.js .hero-note .note-list li:nth-child(3){animation-delay:.94s}.js .hero-note .note-list li:nth-child(4){animation-delay:1.16s}
+.js .hero-note .note-list li:nth-child(5){animation-delay:1.38s}.js .hero-note .note-list li:nth-child(6){animation-delay:1.6s}
+.js .hero-note .note-list li:nth-child(7){animation-delay:1.82s}.js .hero-note .note-list li:nth-child(8){animation-delay:2.04s}
+.js .hero-note .note-list li:nth-child(9){animation-delay:2.26s}.js .hero-note .note-list li:nth-child(10){animation-delay:2.48s}
+.js .hero-note .note-list li:nth-child(11){animation-delay:2.7s}.js .hero-note .note-list li:nth-child(12){animation-delay:2.92s}.js .hero-note .note-list li:nth-child(13){animation-delay:3.14s}.js .hero-note .note-list li:nth-child(14){animation-delay:3.36s}.js .hero-note .note-list li:nth-child(15){animation-delay:3.7s}
+@keyframes pen-write{to{clip-path:inset(-4px -4px -4px 0)}}
+@media (prefers-reduced-motion:reduce){.js .hero-note .note-list li{animation:none;clip-path:none}}
+/* Section 2: a peek inside the Hub, its Home page in a browser window that hangs over into the coral band */
+.chapters.peek{padding-top:88px}
+/* The magic: the phone rises, her teal pen writes three ideas on the page's lines, then gold glitter (home.js drives the pen) */
+/* Glitter that looks like glitter: metallic gold that glints, with a soft glow */
+.spark.gold{background:linear-gradient(135deg,#FFF6CC 0%,#F2C230 28%,#C8901A 55%,#FCE48A 78%,#A8740F 100%)!important;animation:spark var(--life,.9s) ease-out forwards,glint .2s ease-in-out infinite alternate}
+.spark.fleck{clip-path:none;border-radius:50%;box-shadow:inset 0 0 0 .6px rgba(140,90,10,.55)}
+@keyframes glint{from{filter:brightness(.95) drop-shadow(0 0 2px rgba(255,226,130,.9)) drop-shadow(0 0 5px rgba(240,190,60,.45))}to{filter:brightness(1.65) drop-shadow(0 0 3px rgba(255,240,180,1)) drop-shadow(0 0 9px rgba(245,200,70,.7))}}
+
+.hub-line{color:var(--ink)}
+.hub-line b{color:var(--btn);font-weight:700}
+h1 em::after{background:var(--und);opacity:.75}
+
+/* Bands that flow: every colored band has a soft wave on top, so nothing is cut off */
+.band{position:relative;background-color:var(--bg);overflow-x:clip}
+.made{overflow-x:clip}
+.band-tint{--bg:var(--tint)}
+.band-bold{--bg:var(--bold);color:var(--on-bold)}
+.band::before,.wave-bottom::after{content:"";position:absolute;left:0;right:0;height:var(--wave-h);background-color:var(--bg);pointer-events:none}
+.band::before{bottom:calc(100% - 1px);-webkit-mask:var(--wave-top) center/100% 100% no-repeat;mask:var(--wave-top) center/100% 100% no-repeat}
+.wave-bottom::after{top:calc(100% - 1px);-webkit-mask:var(--wave-bot) center/100% 100% no-repeat;mask:var(--wave-bot) center/100% 100% no-repeat}
+.band-bold h2{color:var(--on-bold)}
+
+/* Watercolor splashes along the way */
+.splash{position:absolute;pointer-events:none;border-radius:50%;filter:url(#wash);opacity:.7}
+.sp-2{width:380px;height:280px;top:120px;left:-150px;background:radial-gradient(closest-side,var(--sp1),transparent)}
+.sp-3{width:420px;height:300px;bottom:40px;right:-140px;background:radial-gradient(closest-side,var(--sp3),transparent)}
+/* lagoon over pink mixes to gray, so the coral page uses a soft coral wash here */
+
+/* Sparkle confetti, baked into the design (and twinkling, so phones get the fun too) */
+.cf{position:absolute;z-index:4;width:22px;height:22px;color:var(--pop1);pointer-events:none;animation:twinkle 3.4s ease-in-out infinite}
+.cf svg{width:100%;height:100%;fill:currentColor;display:block}
+.cf.sm{width:13px;height:13px;animation-delay:-1.2s}
+.cf-b{color:var(--pop2);animation-delay:-2.1s}
+.cf-c{color:var(--pop3);animation-delay:-.6s}
+.band-bold .cf-c{color:#fff}
+.band-bold .cf svg{filter:drop-shadow(0 0 3px rgba(255,255,255,.7))}
+.closing .cf{width:34px;height:34px}.closing .cf.sm{width:19px;height:19px}
+@keyframes twinkle{0%,100%{transform:scale(.75) rotate(0);opacity:.75}50%{transform:scale(1.1) rotate(25deg);opacity:1}}
+
+/* 2. Possibilities: the note hangs over into the Hub band */
+.chapters{width:100%;margin:0;border-radius:0;padding:96px 0 0;background-image:radial-gradient(var(--dot) 1.3px,transparent 1.6px)}
+.chapters .label{font-size:1.8rem}
+.note{z-index:3;margin-bottom:-90px;box-shadow:0 2px 4px rgba(43,36,39,.08),0 30px 46px -22px rgba(60,30,30,.45)}
+.s-1{background:var(--pop1)}.s-2{background:var(--pop2)}.s-3{background:var(--pop3)}
+
+/* 3. The Hub */
+.sec-head h2{text-wrap:balance}
+/* A real peek inside the Hub, held up like a phone */
+.phone-frame{width:280px;padding:10px;border-radius:42px;background:#2B2427;box-shadow:0 30px 50px -24px rgba(60,20,20,.55),0 2px 0 1px rgba(255,255,255,.18) inset}
+.phone-frame img{display:block;width:100%;height:auto;aspect-ratio:600/971;border-radius:32px;background:#FFFCF8}
+
+/* 4. Things I made: big art */
+.made{position:relative;padding:140px 0 110px}
+.products{grid-template-columns:repeat(2,1fr);gap:28px;max-width:1000px;margin:0 auto}
+.product{border:0;border-radius:22px;box-shadow:var(--shadow)}
+.p-txt{padding:20px 26px 24px}
+.product h3{font-size:1.4rem;margin:0 0 6px}
+.product p{margin:0;font-size:1.02rem;color:var(--ink-soft)}
+.product .p-go{margin-top:12px;font-size:.95rem;font-weight:600;color:var(--btn)}
+.product .p-go .p-price{color:var(--ink);font-weight:700;margin-right:10px}
+.product .p-go span{display:inline-block;transition:transform .2s ease}
+.product:hover .p-go span{transform:translateX(4px)}
+
+/* 5. About */
+.sign{color:var(--accent)}
+/* A second, closer photo fills the side column under the quote */
+.about-photo{margin:40px 0 0;width:min(100%,300px);transform:rotate(-2deg)}
+.about-photo img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border:6px solid #fff;border-radius:22px;box-shadow:var(--shadow-lift)}
+.about-copy p{color:var(--ink)}
+
+/* 6. Closing flows straight into the footer, same color: the page lands softly */
+.closing{width:100%;margin:0;border-radius:0;box-shadow:none;padding:110px 0 56px;overflow:visible;background-image:radial-gradient(color-mix(in srgb,var(--on-bold) 14%,transparent) 1.3px,transparent 1.6px)}
+.closing h2{color:var(--on-bold)}
+.closing .small{color:var(--on-bold-soft)}
+.closing .small a{color:var(--on-bold);display:inline-block;padding:12px 6px;margin:-12px 0}
+.foot{background:var(--bold);border-top:0;padding:8px 0 44px}
+.foot-in{color:var(--on-bold-soft);border-top:1px solid color-mix(in srgb,var(--on-bold) 22%,transparent);padding-top:28px}
+.foot .brand{color:var(--on-bold)}
+.foot .brand span{color:var(--foot-span)}
+.fine a{color:var(--on-bold-soft)}
+@media (max-width:760px){
+  :root{--wave-h:34px}
+  /* phone: a smaller photo so the headline, first line and Join button share the first screen */
+  .hero{padding-top:24px}
+  .hero-in{gap:22px}
+  .hero-note{width:min(100%,380px);margin-top:8px}
+  .chapters{padding:72px 0 0}
+  .phone-frame{width:230px;padding:8px;border-radius:36px}.phone-frame img{border-radius:28px}
+  .about-photo{margin:28px auto 0;width:min(70%,240px)}
+  .closing .cf{width:24px;height:24px}.closing .cf.sm{width:14px;height:14px}
+  /* phone: keep the closing sparkles above the words */
+  .closing .cf{top:auto!important;bottom:auto!important;left:auto!important;right:auto!important}
+  .closing .cf:nth-of-type(1){top:22px!important;left:8%!important}
+  .closing .cf:nth-of-type(2){top:50px!important;left:22%!important}
+  .closing .cf:nth-of-type(3){top:30px!important;right:9%!important}
+  .closing .cf:nth-of-type(4){top:56px!important;right:25%!important}
+  .closing .cf:nth-of-type(n+5){display:none}
+  .made{padding:96px 0 72px}
+  .products{grid-template-columns:1fr;gap:20px}
+  .product h3{font-size:1.25rem;margin:0 0 4px}
+  .product p{margin:0;font-size:1rem}
+  .p-txt{padding:16px 20px 20px}
+  .closing{padding:84px 0 44px}
+  .splash{opacity:.5;transform:scale(.7)}
+}
+
+/* "Where your possibilities start to sparkle." on one line on computers; the word sparkle glints in gold */
+.sparkle-word{position:relative;display:inline-block;color:var(--ink);background:linear-gradient(110deg,var(--ink) 0 40%,#E2A92A 46%,#FFF1B3 50%,#E2A92A 54%,var(--ink) 60% 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;animation:word-glint 4.5s ease-in-out 1.2s infinite}
+@keyframes word-glint{0%{background-position:100% 0}35%,100%{background-position:0 0}}
+@media (prefers-reduced-motion:reduce){.sparkle-word{animation:none;background:none;-webkit-text-fill-color:currentColor}}
+/* two-line heading: keep the small star off "possibilities" on the line above */
+
+/* no word left alone at the end of the hero lines */
+.hero .lead{text-wrap:balance}
+
+/* "Take a peek inside": a plain link like Log in, no outline, so Join stays the main step */
+.cta-row .text-link{border:0;background:none;box-shadow:none;padding:12px 18px;border-radius:999px;transition:background .2s ease;min-height:44px;display:inline-flex;align-items:center;gap:6px;color:var(--btn);font-weight:600;text-decoration:none}
+.cta-row .text-link::after{content:"\2193";font-size:.95em;transition:transform .2s ease}
+.cta-row .text-link:hover{background:var(--tint);text-decoration:none;transform:none}
+.cta-row .text-link:hover::after{transform:translateY(2px)}
+
+/* desktop: phone and words as one centered group, comfortable space between */
+
+/* the three ideas on the phone glint gold like "sparkle", one after another */
+
+/* Hub peek sparkle: "sparkle" shimmers all the time (soft gold); the phone ideas shine one after another, then rest */
+
+/* desktop: the Hub heading as big as it can be while staying on one line beside the phone */
+
+/* phone ideas keep their gold shine; the stars beside them sit still in their sticky-note colors; no stars after "sparkle" */
+/* the Hub label sits one dot-grid row (22px) higher; the sentence stays put */
+
+/* phone ideas: stars sit at the left edge of the paper and a size bigger; the words center in the space beside them */
+/* half a grid row (11px) between the Hub label and the sentence */
+
+/* phone ideas: handwriting as big as the paper allows, so it reads at a glance */
+/* stars pinned to the left margin of the paper, words centered on the paper, so they read as separate */
+/* phone gold words: a very slow, quiet shimmer, one word after another */
+/* phone gold words hold still in gold; "sparkle" shimmers slowly and quietly */
+
+/* Hub peek on deep raspberry: cream sentence, blush label, the phone's white screen glows */
+/* phone stars: teal, coral, light teal (no raspberry) */
+/* "sparkle" in the same cream as the sentence, with a soft beam of light passing through it */
+.peek .sparkle-word{background-size:300% 100%}
+@media (prefers-reduced-motion:reduce){.peek .sparkle-word{background:none;filter:none}}
+/* a quiet text link under the Hub heading, like "Take a peek inside": no second button */
+
+/* Hub peek back on its original pale coral, with raspberry grid dots and raspberry accents */
+.chapters.peek{--bg:var(--tint);--dot:rgba(176,12,96,.2)}
+.peek .sparkle-word{color:var(--raspberry);background-image:linear-gradient(105deg,var(--raspberry) 0 38%,#D9479A 44%,#FFD9EA 50%,#D9479A 56%,var(--raspberry) 62% 100%)}
+@media (prefers-reduced-motion:reduce){.peek .sparkle-word{-webkit-text-fill-color:var(--raspberry)}}
+
+/* waves: every section keeps one, smaller; the last section starts with a straight edge */
+:root{--wave-h:34px}
+.closing::before{display:none}
+
+/* one action color: raspberry for "Anything!", the Join buttons and the links that act like them */
+/* labels, the About quote and the signature in raspberry too */
+.sec-head p.label{color:var(--label)}
+/* Join button sparkles: metallic light teal instead of gold, same burst */
+.spark.teal{background:linear-gradient(135deg,#F2FFFF 0%,var(--teal-300) 28%,#2BB8BA 55%,#C8F4F4 78%,#1F8A8F 100%)!important;animation:spark var(--life,.9s) ease-out forwards,glint .2s ease-in-out infinite alternate}
+.spark.teal.fleck{box-shadow:inset 0 0 0 .6px rgba(20,100,104,.55)}
+
+/* Header Join the Hub button: smaller, so it sits quietly in the corner */
+.top-nav a{white-space:nowrap}
+.top-nav .btn-sm{padding:7px 16px;font-size:.95rem;min-height:40px;box-shadow:0 6px 14px -8px color-mix(in srgb,var(--btn) 60%,transparent)}
+
+/* "sparkle": same speed of light passing through, shorter rest before it starts again (about 1.5s instead of 5s) */
+.peek .sparkle-word{animation:word-light-quick 5.5s ease-in-out infinite}
+@keyframes word-light-quick{
+  0%{background-position:100% 0;filter:drop-shadow(0 0 0 rgba(217,71,154,0))}
+  36%{filter:drop-shadow(0 0 7px rgba(217,71,154,.45))}
+  73%,100%{background-position:0 0;filter:drop-shadow(0 0 0 rgba(217,71,154,0))}}
+@media (prefers-reduced-motion:reduce){.peek .sparkle-word{animation:none}}
+
+/* Hub headline: the dot grid fades away behind the words so "sparkle" reads cleanly; no visible box */
+/* the clear area sits behind the label and both headline lines together, centered on them
+   (the label and headline are nudged up 22-24px, so the area is nudged up to match) */ /* below the phone (z 3) so the clear area never fades the phone */
+
+/* Phone + Hub areas read as one blush section: the six areas are the steps a possibility goes through */
+.chapters.peek{padding-bottom:72px} /* no wave between two blush bands */
+@media (max-width:760px){.chapters.peek{padding-bottom:40px}}
+
+/* Phone section: plain blush, no dot grid */
+.chapters.peek{background-image:none}
+
+/* Bolder Hub (phone + six areas as one piece) */
+@media (max-width:980px){.tiles.path li:nth-child(even){transform:translateY(36px)}.tiles.path li:nth-child(odd)::after{display:block;width:calc(100% + 40px);transform:rotate(4deg);transform-origin:0 0}}
+
+/* Hub section, Cece's order: what's in the free Hub (words left, phone right), the six areas, then the sparkle line */
+.free-line{margin:0 auto;max-width:24em;font-size:clamp(1.1rem,1.5vw,1.3rem);line-height:1.6;color:var(--ink-soft);text-wrap:pretty}
+@media (min-width:981px){.free-line{margin-left:0}}
+/* Cece: headline on one line, phone and words close together, no dotted lines */
+@media (min-width:981px){
+  .free-line{max-width:30em}
+}
+/* Cece: straight rows, straight lead-ins */
+
+/* Audit fixes, Nov 22: one size for every section headline; About columns sit together with less empty space below */
+#free-h,#hub-h,#made-h,#about-h,.closing h2,.about-side h2{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.12}
+.about{padding:88px 0 72px}
+@media (min-width:981px){.about-in{align-items:center}}
+@media (max-width:760px){#free-h,#hub-h,#made-h,#about-h,.closing h2,.about-side h2{font-size:clamp(1.9rem,7.6vw,2.4rem)}.about{padding:64px 0 56px}}
+
+/* Hub section previews (?hub=a|b|c). Small watercolor icons sit straight on the blush, no white circles. */
+
+/* A: Explore / Plan / Talk it over */
+
+/* B: the phone in the middle */
+
+/* C: one calm row of six */
+@media (max-width:760px){
+  .ho-row li:nth-child(odd){border-left:0}
+}
+
+/* Option D (Idea 1): a lined journal page with Cece's floral corners; every line of text sits on a rule */
+/* Option D: Cece's pen-sketch icons in ink, a touch bigger so the line work reads */
+/* Journal page: every line of text sits on a rule. The big handwritten names can't stretch a line,
+   and the icons take exactly one line of height. */
+
+/* Journal page: one line per area, a blank rule between */
+/* Journal page: shorter (lines one after another), on the left, words centered beside it */
+/* Journal page a little longer: wider ruled lines, same icon size */
+/* Journal page: no icons */
+/* Closing sparkle: same space above (from the journal) and below (to the wave) */
+/* Words left, journal page right */
+/* Sub line under the Hub headline on one line */
+/* ===== Hub section as one composition (?hub=d) =====
+   Left column frames the journal page: the headline sits level with the page's title,
+   the sparkle close + button sit level with its last lines. One band, one story:
+   peek -> list -> join. Phones stack: words, page, close. */
+.hub-one{padding-bottom:120px}
+/* About lost .band (and its clip) when it moved above the products: keep its splash inside */
+.about{position:relative;overflow-x:clip}
+/* Cece 11/26: words centered in their column, no pink rule */
+/* Journal page: a real notebook page. Narrower, less blank paper, a margin line the names start from */
+
+/* =====================================================================
+   Hub section: three preview looks (?look=a|b|c)
+   Shared: left stack charcoal only, grouped and centered; the lined
+   floral page keeps its corners and gets real paper depth.
+   ===================================================================== */
+
+/* Left stack: one group, charcoal only */
+/* a quiet seam between the promise and the ask: three tiny stars, no rule */
+
+/* The lined page: real paper depth (contact shadow + lift + ambient) */
+/* a second sheet underneath, so it reads as a pad, not a card */
+
+/* ---------- Option A: warm peach desk mat, dot grid, sparkle trail ---------- */
+
+/* ---------- Option B: open two-page book, botanical endpaper border ---------- */
+
+/* ---------- Option C: stationery folio, watercolor wash, washi tape ---------- */
+
+/* ---------- Preview switcher (preview only, never on the live page) ---------- */
+
+/* ---------- Phones and tablets: stack, keep the layers ---------- */
+
+/* ---------- Idea 1: open book, right page is a Contents page ---------- */
+
+/* ---------- Idea 4: laptop with the real Hub, journal page lying in front ---------- */
+
+/* ---------- Vision board: possibilities thumbtacked to cork, the Hub card pinned in the middle ---------- */
+
+/* every pinned thing */
+
+/* thumbtacks */
+
+/* the pieces */
+
+/* the Hub card, pinned on top in the middle */
+/* phones: the Hub card comes off the board so it stays readable, the board keeps the possibilities */
+/* Preview (?board=1): the possibilities corkboard in the hero */
+/* Board hero: the words take the room they need, the board fills the rest (never overlaps) */
+/* Board hero v2: two even halves; the headline scales to its half so it never reaches the board */
+
+/* =====================================================================
+   Hub section, lighter (?look=pick | ?look=trio)
+   Pictures carry the story; every line is a few words.
+   ===================================================================== */
+.px{max-width:1120px;margin:0 auto}
+.hub-one:has(.px){padding-top:80px;padding-bottom:110px}
+.px-head{text-align:center;max-width:720px;margin:0 auto 44px}
+.px .px-head #free-h{font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.1;margin:0 0 10px;text-wrap:balance;position:static}
+.px .px-head .free-line{margin:0;color:var(--ink-soft);font-size:1.05rem}
+.px-cta{text-align:center;margin-top:56px}
+.px .px-cta #hub-h{position:static;top:auto;white-space:normal;font-size:clamp(1.5rem,2.1vw,1.95rem);line-height:1.2;margin:0 0 20px;text-wrap:balance}
+.px .btn{text-decoration:none}
+
+/* ---- 1 · Pick a possibility ---- */
+
+/* ---- 2 · Explore, plan, talk it over ---- */
+@media (max-width:560px){
+  .hub-one:has(.px){padding-top:56px;padding-bottom:80px}
+  .px-head{margin-bottom:32px}
+}
+.px .px-head .free-line,.px .px-cta #hub-h{text-align:center!important;margin-left:auto!important;margin-right:auto!important;max-width:none}
+/*  ---- from hub-peeks.css ----  *//* Five preview ideas for the "peek at the Hub" section (includes/hub-peeks.php, ?look=stack|close|strip|peek|scene).
+   Loaded only on those previews. Raspberry #B00C60 is the action color; lagoon and coral are quiet tints. */
+
+/* ---------- shared: one wide white container, three squares ---------- */
+.hp-verb{display:block;margin:22px 0 4px;font:600 clamp(1.5rem,2.1vw,1.9rem)/1.1 var(--serif);color:var(--ink)}
+
+/* Hub calendar week, drawn in the Hub's own style */
+
+/* Hub conversation card. Cece's question, no made-up replies. */
+
+/* the two planner covers */
+
+/* ---------- 1 · Paper stack ---------- */
+
+/* ---------- 2 · Close-ups with luggage tags ---------- */
+
+/* ---------- 3 · One picture behind three windows ---------- */
+
+/* ---------- 4 · Tap to peek ---------- */
+
+/* ---------- 5 · Watercolor scenes ---------- */
+
+/* ---------- tablet and phone ---------- */
+
+/* ====== Round 2 (2026-12-01): ideas 3 and 5 rebuilt around new watercolor art ====== */
+/* 3 · One watercolor table behind three windows */
+
+/* 5 · Watercolor scenes, Hub piece lying on the table */
+
+/* ====== Round 3 (2026-12-02): idea 3 shows the WHOLE painting as one picture ======
+   No zoom, no white bars. Three labels sit over three zones: flowers (Explore),
+   open table (Plan), mugs (Talk it over). Pieces sit on the open wood, not on the flowers. */
+
+/* ---------- simple (the live version): one wide white box, two plain boxes, no pictures ---------- */
+/*  ---- from teal.css ----  *//* Homepage look, 2026-12-02 (Cece's call): a crisp white page, color only in contained blocks.
+   One warm family: coral/peach and light pink (the light end of raspberry). Raspberry #B00C60
+   stays the one strong pop for Join buttons and the italic accent word. Straight clean edges, no waves.
+   Loaded last on the homepage. (File name kept from the earlier teal pass.) */
+html[data-lead="blush"]{
+  --page:#FFFFFF;
+  --ink:#2B2427; --ink-soft:#5A4D52; --head:#2B2427;
+  --line:#F3E3DE;
+  --tint:#FFF1ED; --dot:transparent;
+  --peach-50:#FFF1ED; --peach-100:#FFE2D1; --coral:#FC9889; --pink-50:#FFF1ED; --pink-100:#FFE2D1;
+  --bold:#FC9889; --on-bold:#3A1512; --on-bold-soft:#5A2A25; --label-bold:#8D094B;
+  --btn:#B00C60; --btn-h:#8D094B; --accent:#B00C60; --und:#FC9889; --label:#B00C60;
+  --pop1:#FC9889; --pop2:#B00C60; --pop3:#FF9C63;
+  --sp1:transparent; --sp2:transparent; --sp3:transparent;
+  --foot-span:#B00C60; --ico-bg:#FFF1ED;
+}
+html[data-lead="blush"] body{background:#fff;color:var(--ink)}
+html[data-lead="blush"] h1,html[data-lead="blush"] h2,html[data-lead="blush"] h3{color:var(--head)}
+html[data-lead="blush"] .top{background:rgba(255,255,255,.94)}
+html[data-lead="blush"] h1 em{color:var(--btn)}
+
+/* Crisp: no waves, no watercolor blobs, no dot texture */
+html[data-lead="blush"] .band::before,html[data-lead="blush"] .wave-bottom::after,html[data-lead="blush"] .closing::before{display:none}
+html[data-lead="blush"] .splash{display:none}
+html[data-lead="blush"] .chapters,html[data-lead="blush"] .closing{background-image:none}
+
+/* Hero: a soft peach block behind the Possibilities note */
+html[data-lead="blush"] .hero-note::before{content:"";position:absolute;z-index:-1;inset:24px -22px -22px 22px;background:var(--peach-100);border-radius:22px}
+
+/* "Why I'm here": one solid coral box sitting on white */
+.why{padding:24px 0 72px}
+.why-box{max-width:980px;margin:0 auto;background:var(--coral);border-radius:22px;padding:56px 48px 50px;text-align:center}
+.why .label{margin:0 0 10px;color:#8D094B}
+.why h2{margin:0 auto;max-width:760px;color:#3A1512;font-size:clamp(1.6rem,2.6vw,2.2rem);line-height:1.3;text-wrap:balance;font-weight:500}
+@media (max-width:760px){.why{padding:8px 0 48px}.why-box{padding:40px 22px 34px;border-radius:18px}}
+
+/* Inside the Hub: the one pale full-width band, light pink, white tiles */
+html[data-lead="blush"] #possible{--bg:var(--pink-50);padding-bottom:84px}
+.hp-simple .px-head .label{margin:0 0 6px}
+.sm-ico{display:block;width:76px;height:76px;margin:0 auto 14px;border-radius:50%;background:var(--peach-50);padding:12px;object-fit:contain}
+
+/* Someday List: a split card, peach panel beside the note and pen */
+.free-pick{padding:88px 0 80px}
+.fp-split{display:grid;grid-template-columns:1.05fr 1fr;max-width:1000px;margin:0 auto;border-radius:22px;overflow:hidden;
+  box-shadow:0 26px 50px -32px rgba(120,40,60,.35)}
+.fp-text{background:var(--peach-100);padding:56px 48px;display:flex;flex-direction:column;justify-content:center}
+.fp-text .label{margin:0 0 6px}
+.fp-text h2{margin:0 0 12px;font-size:clamp(1.9rem,3vw,2.5rem);line-height:1.12}
+.fp-text p.fp-line{margin:0 0 26px;color:var(--ink-soft);font-size:1.05rem;line-height:1.6;max-width:28em}
+.fp-text .btn{align-self:flex-start}
+.fp-art{background:var(--peach-50);position:relative;display:grid;place-items:center;padding:36px}
+.fp-words{position:absolute;left:12%;right:10%;top:9%;margin:0;padding:0;list-style:none;font-family:Caveat,cursive;color:var(--ink);font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.5}
+.fp-words li:first-child{font-weight:700;font-size:1.2em;color:#8D094B;margin-bottom:4px}
+@media (max-width:820px){.fp-split{grid-template-columns:1fr}.fp-text{padding:40px 24px 36px;text-align:center}.fp-text .btn{align-self:center}.fp-text p.fp-line{margin-left:auto;margin-right:auto}.fp-art{padding:28px}}
+
+/* About on white, peach block behind the photo */
+html[data-lead="blush"] .about-photo{position:relative}
+html[data-lead="blush"] .about-photo::before{content:"";position:absolute;z-index:-1;inset:18px -18px -18px 18px;background:var(--peach-100);border-radius:22px}
+
+/* Products on white */
+html[data-lead="blush"] .made{--bg:#fff;padding-top:96px}
+html[data-lead="blush"] .p-go{color:var(--btn)}
+
+/* Closing band in coral, footer in light pink */
+html[data-lead="blush"] .closing{--bg:var(--coral);--on-bold:#3A1512;--on-bold-soft:#5A2A25;color:#3A1512;padding-top:88px}
+html[data-lead="blush"] .closing h2{color:#3A1512}
+html[data-lead="blush"] .closing .btn-on-bold{color:var(--btn)}
+html[data-lead="blush"] .closing .cf{color:#fff}
+html[data-lead="blush"] .foot{background:var(--pink-50);--on-bold:#2B2427;--on-bold-soft:#5A4D52;padding-top:8px}
+html[data-lead="blush"] .foot-in{border-top:0}
+html[data-lead="blush"] .foot .brand{color:#2B2427}
+html[data-lead="blush"] .foot .brand span{color:var(--btn)}
+html[data-lead="blush"] .foot a{color:#2B2427}
+
+/* Products: compact cards, no paintings (the old watercolors were painted for the teal palette and ran huge) */
+html[data-lead="blush"] .products{grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;max-width:1100px}
+html[data-lead="blush"] .product{background:#fff;border-radius:16px}
+html[data-lead="blush"] .product .p-txt{padding:24px 22px 22px;display:flex;flex-direction:column;height:100%}
+html[data-lead="blush"] .product h3{font-size:1.25rem;margin:0 0 8px}
+html[data-lead="blush"] .product p{font-size:.95rem;line-height:1.5}
+html[data-lead="blush"] .product .p-go{margin-top:auto;padding-top:16px}
+html[data-lead="blush"] .product:hover{transform:translateY(-3px)}
+@media (max-width:980px){html[data-lead="blush"] .products{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){html[data-lead="blush"] .products{grid-template-columns:1fr}}
+
+/* Someday card art: a plain white note with a peach tape strip, drawn in the page's own colors */
+.fp-paper{position:relative;width:min(100%,300px);background:#fff;border-radius:6px;padding:40px 30px 34px;transform:rotate(-2deg);
+  box-shadow:0 2px 4px rgba(43,36,39,.06),0 24px 36px -22px rgba(120,40,60,.35)}
+.fp-tape{position:absolute;top:-12px;left:50%;width:96px;height:26px;transform:translateX(-50%) rotate(3deg);background:var(--coral);opacity:.55;border-radius:3px}
+.fp-paper .fp-words{position:static;font-size:clamp(1.3rem,2vw,1.6rem)}
+.fp-paper .fp-words li{border-bottom:1px solid var(--line);padding:2px 0}
+.fp-paper .fp-words li:first-child{border-bottom:0}
+html[data-lead="blush"] .product .p-go{flex-direction:column;align-items:flex-start;gap:4px;font-size:.9rem;white-space:nowrap}
+html[data-lead="blush"] .product .p-go{display:block}
+html[data-lead="blush"] .product .p-go .p-price{display:block;margin:0 0 4px}
+
+/* About: the turn in Cece's story, set as its own line */
+html[data-lead="blush"] .about-copy .about-turn{font-family:"Playfair Display",Georgia,serif;font-style:italic;font-size:clamp(1.45rem,2.2vw,1.8rem);line-height:1.3;color:#8D094B;margin:26px 0}
+@media (min-width:861px){html[data-lead="blush"] .about-copy{align-self:center}}
+
+/* Depth, 2026-12-03: soft warm shadows and a deeper peach edge so the boxes lift off the page */
+html[data-lead="blush"] .why-box{box-shadow:0 28px 56px -30px rgba(214,96,76,.55)}
+html[data-lead="blush"] #possible{border-top:1px solid #FFE2D1;border-bottom:1px solid #FFE2D1}
+html[data-lead="blush"] .fp-split{box-shadow:0 30px 56px -32px rgba(214,96,76,.5)}
+html[data-lead="blush"] .product{border-color:#FFE2D1;border-top-color:var(--coral);box-shadow:0 18px 36px -26px rgba(214,96,76,.4)}
+html[data-lead="blush"] .foot{border-top:1px solid #FFE2D1}
+
+/* ===== Critique fixes, 2026-12-03 ===== */
+/* Reassurance under the Join buttons */
+.free-note{margin:14px 0 0;font-size:.92rem;color:var(--ink-soft)}
+html[data-lead="blush"] .closing .free-note{color:#3A1512;margin:14px 0 4px}
+/* Headline lines up with the text under it */
+html[data-lead="blush"] h1 .nw{text-align:left}
+/* Cards: drop the thin all-round outline, keep the warm lift and the peach top edge */
+html[data-lead="blush"] .product{border:0;border-top:4px solid var(--coral)}
+/* Footer text large enough for older eyes */
+html[data-lead="blush"] .foot-in{font-size:1rem}
+html[data-lead="blush"] .foot a{display:inline-block;padding:10px 4px}
+
+/* Phone layout */
+@media (max-width:760px){
+  /* Log in stays in the header; every header tap target is at least 44px */
+  html[data-lead="blush"] .top-nav .nav-link:not(.hide-sm){display:inline-flex;align-items:center;min-height:44px}
+  html[data-lead="blush"] .top .brand{display:inline-block;padding:9px 0;line-height:26px}
+  html[data-lead="blush"] .btn-sm{min-height:44px;display:inline-flex;align-items:center}
+  /* Possibilities note in two columns so it isn't a long scroll */
+  html[data-lead="blush"] .note{padding:22px 18px}
+  html[data-lead="blush"] .note-list{columns:2;column-gap:14px;font-size:1.12rem}
+  html[data-lead="blush"] .note-list li{gap:6px}
+  html[data-lead="blush"] .note-list .raspberry{font-size:1.05rem}
+  /* close the empty gap between About and the Shop */
+  html[data-lead="blush"] .about{padding-bottom:40px}
+  html[data-lead="blush"] .made{padding-top:32px}
+}
+@media (max-width:380px){
+  html[data-lead="blush"] .top .wrap{padding-left:16px;padding-right:16px}
+  html[data-lead="blush"] .top-in{gap:8px}
+  html[data-lead="blush"] .top-nav{gap:4px}
+  html[data-lead="blush"] .top-nav .nav-link:not(.hide-sm){display:inline-flex;padding:12px 4px}
+  html[data-lead="blush"] .top-nav .btn-sm{padding:7px 11px;font-size:.875rem}
+}
+@media (max-width:340px){
+  html[data-lead="blush"] .top .brand{font-size:.92rem}
+  html[data-lead="blush"] .top-nav .btn-sm{padding:7px 10px}
+}
+
+/* Inside the Hub: a real look at My Possibilities, with Explore / Plan / Talk it over beside it */
+.sm-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1fr);gap:56px;align-items:center;max-width:1040px;margin:8px auto 0}
+.sm-split.has-desk{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);max-width:1160px}
+.sm-shot{margin:0;display:flex;flex-direction:column;align-items:center}
+.sm-shot figcaption{margin-top:16px;font-family:Caveat,cursive;font-size:1.35rem;color:#8D094B}
+.sm-phone.phone-frame{width:260px;background:#2B2427}
+.sm-phone.phone-frame img{aspect-ratio:600/1154}
+.has-desk .sm-phone{display:none}
+.sm-browser{width:100%;background:#fff;border-radius:14px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(214,96,76,.55),0 2px 6px rgba(43,36,39,.06)}
+.sm-bar{display:flex;align-items:center;gap:7px;padding:11px 16px;background:#FFE2D1}
+.sm-bar span{width:10px;height:10px;border-radius:50%;background:#fff}
+.sm-bar span:first-child{background:#FC9889}
+.sm-bar em{margin-left:10px;font-style:normal;font-size:.78rem;color:#5A4D52;background:#fff;border-radius:9999px;padding:3px 12px}
+.sm-desk{display:block;width:100%;height:auto}
+.sm-list{list-style:none;margin:0;padding:0;display:grid;gap:14px}
+.sm-list li{display:grid;grid-template-columns:64px 1fr;gap:18px;align-items:start;background:#fff;border-radius:16px;padding:20px 22px;box-shadow:0 18px 36px -26px rgba(214,96,76,.45)}
+.sm-list .sm-ico{width:64px;height:64px;margin:0;padding:10px}
+.sm-list .hp-verb{font-size:clamp(1.2rem,1.6vw,1.4rem);margin:2px 0 4px;text-align:left}
+.sm-list p{margin:0;font-size:1rem;line-height:1.55;color:var(--ink-soft);text-align:left}
+.hp-simple .px-cta{margin-top:56px}
+@media (max-width:980px){.sm-split,.sm-split.has-desk{gap:36px}}
+@media (max-width:760px){
+  .sm-split,.sm-split.has-desk{grid-template-columns:1fr;gap:28px}
+  .has-desk .sm-browser{display:none}
+  .has-desk .sm-phone{display:block}
+  .sm-phone.phone-frame{width:min(66vw,240px)}
+  .sm-list li{grid-template-columns:52px 1fr;gap:14px;padding:16px 16px}
+  .sm-list .sm-ico{width:52px;height:52px;padding:8px}
+  .hp-simple .px-cta{margin-top:40px}
+}
+
+/* The sparkle line keeps its headline font now that it is a line, not a second heading */
+.hp-simple .px-sparkle{font-family:"Playfair Display",Georgia,serif;font-weight:500;color:var(--ink);margin:0 0 22px}

@@ -1,22 +1,14 @@
 <?php
 // Homepage (launched Nov 16 2026): warm white page with flowing coral bands.
-// Coral leads; lagoon and raspberry are small sparkle pops. ?lead=lagoon|raspberry previews the other colors.
+// Coral leads; lagoon and raspberry are small sparkle pops.
 // Story order, top to bottom: who I am -> what's possible -> where it lives (the Hub)
 // -> things I made -> my story -> your next step.
 $hub = 'https://hub.mynestchapter.com/';
 $login = $hub . '?mode=login';
 $shop = $hub . '#/shop/';
-$hubOpt = isset($_GET['hub']) && in_array($_GET['hub'], ['a','b','c','d'], true) ? $_GET['hub'] : ''; // preview: ?hub=a|b|c
-$look = isset($_GET['look']) && in_array($_GET['look'], ['a','b','c','toc','desk','board','pick','trio','stack','close','strip','peek','scene','simple'], true) ? $_GET['look'] : '';
-$lookPreview = $look !== '';
-if (!$look && !$hubOpt) { $look = 'simple'; } // the live Hub section: one wide box, Explore and Plan // preview: ?look=a|b|c (three Hub-section looks)
-if ($look) { $hubOpt = 'd'; }
-$peekLook = in_array($look, ['stack','close','strip','peek','scene','simple'], true); // five new Hub-section ideas (includes/hub-peeks.php)
-$board = isset($_GET['board']); // preview: ?board=1 puts the possibilities corkboard in the hero
-$lead = isset($_GET['lead']) && in_array($_GET['lead'], ['lagoon','coral','raspberry','blush'], true) ? $_GET['lead'] : 'blush';
 $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 ?><!DOCTYPE html>
-<html lang="en" data-lead="<?= $lead ?>">
+<html lang="en" data-lead="blush">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -34,12 +26,15 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/home.css?v=20">
-<link rel="stylesheet" href="/assets/css/fresh.css?v=152">
-<?php if ($peekLook): ?><link rel="stylesheet" href="/assets/css/hub-peeks.css?v=25"><?php endif; ?>
-<link rel="stylesheet" href="/assets/css/teal.css?v=14">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@graph":[
+ {"@type":"Organization","@id":"https://mynestchapter.com/#org","name":"My Nest Chapter","url":"https://mynestchapter.com/","logo":"https://mynestchapter.com/assets/images/apple-touch-icon.png","email":"cece@mynestchapter.com","founder":{"@type":"Person","name":"Cece"}},
+ {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
+]}
+</script>
+<link rel="stylesheet" href="/assets/css/homepage.css?v=5">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/home.js?v=20261119a" defer></script>
+<script src="/assets/js/home.js?v=20261207a" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -66,7 +61,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <main id="main">
 
   <!-- 1. Head: who I am, and the question -->
-  <section class="hero<?= $board ? ' has-board' : '' ?>">
+  <section class="hero">
     <div class="wrap hero-in">
       <div class="hero-copy">
         <span class="cf cf-a" style="top:-34px;left:56%"><?= $star ?></span>
@@ -80,14 +75,6 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         </div>
         <p class="free-note">Free to join. No card needed.</p>
       </div>
-<?php if ($board): ?>
-      <figure class="hero-board">
-        <picture>
-          <source media="(max-width:640px)" srcset="/assets/images/hub/possibilities-board-phone.webp?v=5" width="900" height="900">
-          <img src="/assets/images/hub/possibilities-board.webp?v=4" width="1200" height="876" alt="A corkboard pinned around the word Possibilities: travel postcards, van life, new friends, cooking for one, hobbies, adopting a pet, and a garage sale." fetchpriority="high">
-        </picture>
-      </figure>
-<?php else: ?>
       <figure class="hero-note">
         <span class="cf cf-c" style="top:-18px;right:6%"><?= $star ?></span>
         <aside class="note" aria-label="Possibilities">
@@ -112,7 +99,6 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
           </ul>
         </aside>
       </figure>
-<?php endif; ?>
     </div>
   </section>
 
@@ -127,46 +113,9 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
   </section>
 
   <!-- 2. A peek inside the Hub: the phone hangs over into the coral band -->
-  <section class="band band-tint chapters peek<?= $hubOpt === 'd' ? ' wave-bottom hub-one' : '' ?>" id="possible" aria-labelledby="free-h">
-<?php if ($peekLook): include __DIR__ . '/includes/hub-peeks.php'; elseif ($hubOpt): include __DIR__ . '/includes/hub-options.php'; else: ?>
-    <div class="wrap peek-in">
-      <figure class="hub-phone peek-phone">
-        <div class="phone-frame"><div class="phone-screen">
-          <img src="/assets/images/hub/my-possibilities-phone.webp?v=10" alt="My Possibilities in the Hub on a phone, with ideas written on the page: a road trip out west, take a pottery class, have a garage sale." width="600" height="1154" loading="lazy">
-          <div class="phone-writing" aria-hidden="true"><span class="pw pw1"><span class="star s-1"></span><span class="pw-t">a <span class="pw-glint">road</span> trip out west</span></span><span class="pw pw2"><span class="star s-2"></span><span class="pw-t">take a <span class="pw-glint g2">pottery</span> class</span></span><span class="pw pw3"><span class="star s-3"></span><span class="pw-t">have a <span class="pw-glint g3">garage</span> sale</span></span></div>
-        </div></div>
-      </figure>
-      <div class="peek-side">
-        <h2 id="free-h" class="free-h">What you get in the free Hub.</h2>
-        <p class="free-line">More than a place for your possibilities. Freebies, resources, products, and community, all in one spot.</p>
-      </div>
-    </div>
-<?php endif; ?>
+  <section class="band band-tint chapters peek wave-bottom hub-one" id="possible" aria-labelledby="free-h">
+<?php include __DIR__ . '/includes/hub-inside.php'; ?>
   </section>
-
-<?php if ($hubOpt !== 'd'): ?>
-  <!-- 3. The Hub areas as the steps a possibility goes through; same blush band as the phone above -->
-  <section class="band band-tint wave-bottom hub hub-steps" id="hub" aria-labelledby="hub-h">
-    <div class="wrap">
-<?php if (!$hubOpt): ?>
-      <ol class="tiles path">
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/possibilities.webp?v=3" alt="" width="96" height="96" loading="lazy"></span><h3>My Possibilities</h3><p class="verb script">Your someday list.</p><p>The place to write down every maybe: a road trip, a pottery class, a garage sale.</p></li>
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/journal.webp" alt="" width="96" height="96" loading="lazy"></span><h3>My Journal</h3><p class="verb script">Go deeper.</p><p>Dig into a possibility or just write about your day. What&rsquo;s behind you, what&rsquo;s going on now, what you&rsquo;d like next. There are prompts for when the page stares back.</p></li>
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/library-shelf.webp" alt="" width="96" height="96" loading="lazy"></span><h3>My Library</h3><p class="verb script">Your stash.</p><p>Every freebie, plus anything you pick up in the Shop, like my <a href="<?= $shop ?>someday-companion">Someday List</a> or <a href="<?= $shop ?>garage-sale">Garage Sale Planner</a>.</p></li>
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/calendar.webp" alt="" width="96" height="96" loading="lazy"></span><h3>Calendar</h3><p class="verb script">Pencil it in.</p><p>Classes, trips, birthdays, the garage sale. All in one place.</p></li>
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/people.webp" alt="" width="96" height="96" loading="lazy"></span><h3>My People</h3><p class="verb script">Your people.</p><p>Family and friends, their birthdays, and the little things you don&rsquo;t want to forget.</p></li>
-        <li><span class="ico" aria-hidden="true"><img src="/assets/images/hub/icons/living-room-sofa.webp" alt="" width="96" height="96" loading="lazy"></span><h3>The Living Room</h3><p class="verb script">Pull up a chair.</p><p>Talk it over with other women in this same chapter.</p></li>
-      </ol>
-<?php endif; ?>
-      <div class="peek peek-close"><div class="peek-side">
-        <h2 id="hub-h" class="sparkle-h"><span class="hl">Where your possibilities</span> <span class="hl">start to <span class="sparkle-word">sparkle<span class="sw-star sw1" aria-hidden="true"></span><span class="sw-star sw2" aria-hidden="true"></span><span class="sw-star sw3" aria-hidden="true"></span></span>.</span></h2>
-      </div></div>
-      <div class="center mt">
-        <a class="btn" href="<?= $hub ?>">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
-      </div>
-    </div>
-  </section>
-<?php endif; ?>
 
   <!-- 3b. One freebie to start with -->
   <section class="free-pick" aria-labelledby="someday-h">

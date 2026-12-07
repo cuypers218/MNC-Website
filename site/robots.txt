@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /api/
+Disallow: /includes/
+Disallow: /cron/
+
+Sitemap: https://mynestchapter.com/sitemap.xml

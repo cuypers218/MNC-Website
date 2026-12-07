@@ -1,6 +1,7 @@
 <?php
 $pageTitle = 'Privacy';
 $pageDescription = 'What I collect to run My Nest Chapter and the Hub, why, and who helps me run it. I never sell or share your information with marketers.';
+$canonical = 'https://mynestchapter.com/privacy';
 require_once __DIR__ . '/includes/simple-header.php';
 ?>
 <style>
