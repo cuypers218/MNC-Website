@@ -629,3 +629,6 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
   .fp-text{padding:36px 16px 32px}
   .fp-text .btn{padding:14px 20px;font-size:.95rem}
 }
+
+/* Reduce motion: plain raspberry word, no gradient block behind it */
+@media (prefers-reduced-motion:reduce){.peek .sparkle-word{background-image:none}}

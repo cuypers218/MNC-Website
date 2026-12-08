@@ -32,7 +32,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
  {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
 ]}
 </script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=6">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=7">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -70,7 +70,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <span class="cf cf-b sm" style="top:-6px;left:64%"><?= $star ?></span>
         <h1><span class="l1">Solo mom. <span class="keep">Empty nest.</span></span> <span class="nw">Now what<span class="q">?</span> <em>Anything!</em></span></h1>
         <p class="lead">This chapter is wide open and full of possibilities.</p>
-        <p class="lead hub-line">Start finding yours in the free My Nest Chapter Hub, a place to <b>explore</b>, <b>plan</b>, and <b>talk them over</b> with women who get it.</p>
+        <p class="lead hub-line">Start finding yours in the free My Nest Chapter Hub, a place to <b>plan</b>, <b>explore</b>, <b>connect</b>, and <b>discover</b> what&rsquo;s possible with women who get it.</p>
         <div class="cta-row">
           <a class="btn" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
           <a class="text-link" href="#possible">Take a peek inside</a>

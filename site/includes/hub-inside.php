@@ -20,18 +20,18 @@ $H = '/assets/images/hub/';
         </figure>
         <ul class="sm-list">
           <li>
-            <img class="sm-ico" src="<?= $H ?>icons/sketch-possibilities.webp" alt="" width="96" height="96" loading="lazy">
-            <div><h3 class="hp-verb">Explore what&rsquo;s possible.</h3>
-            <p>Freebies, resources and products to try, like the My Possibilities page.</p></div>
-          </li>
-          <li>
             <img class="sm-ico" src="<?= $H ?>icons/sketch-calendar.webp" alt="" width="96" height="96" loading="lazy">
             <div><h3 class="hp-verb">Plan your days.</h3>
             <p>A calendar for your weekends, a journal to write out what you want to do, and your contacts, for when you want to plan a day with a friend.</p></div>
           </li>
           <li>
+            <img class="sm-ico" src="<?= $H ?>icons/sketch-possibilities.webp" alt="" width="96" height="96" loading="lazy">
+            <div><h3 class="hp-verb">Explore what&rsquo;s possible.</h3>
+            <p>Freebies, resources and products to try, like the My Possibilities page.</p></div>
+          </li>
+          <li>
             <img class="sm-ico" src="<?= $H ?>icons/sketch-living-room.webp" alt="" width="96" height="96" loading="lazy">
-            <div><h3 class="hp-verb">Talk it over.</h3>
+            <div><h3 class="hp-verb">Connect and talk it over.</h3>
             <p>The Living Room, where women in this same chapter talk things over together.</p></div>
           </li>
         </ul>
