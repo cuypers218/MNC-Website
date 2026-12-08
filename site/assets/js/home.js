@@ -1,48 +1,14 @@
 // Little moments of fun on the one-page site.
-// 1. The chapters section "writes itself" when it scrolls into view.
-// 2. A trail of tiny stars follows the mouse anywhere on the page.
-//    On phones, a tap makes a small burst instead.
+// A trail of tiny stars follows the mouse anywhere on the page, and sparkles pop off the Join buttons.
+// On phones, a tap makes a small burst instead.
 // Everything is skipped for people who ask their device for less motion.
 (function () {
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  // 1. Reveal the highlighter and the handwritten note.
-  var chapters = document.querySelector('.chapters');
-  if (chapters) {
-    if (reduce || !('IntersectionObserver' in window)) {
-      chapters.classList.add('in');
-    } else {
-      var io = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) { chapters.classList.add('in'); io.disconnect(); }
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -20% 0px' }); // fires on short screens and when zoomed in too
-      io.observe(chapters);
-    }
-  }
-
-  // 1b. The Hub peek: the phone rises, three ideas write themselves, then a little burst of glitter.
-  var peek = document.querySelector('.peek');
-  var burstAt = null, writeIdeas = null;
-  if (peek) {
-    if (reduce || !('IntersectionObserver' in window)) {
-      peek.classList.add('in');
-    } else {
-      var po = new IntersectionObserver(function (entries) {
-        entries.forEach(function (e) {
-          if (e.isIntersecting) {
-            peek.classList.add('in'); po.disconnect();
-          }
-        });
-      }, { threshold: 0, rootMargin: '0px 0px -30% 0px' });
-      po.observe(peek);
-    }
-  }
-
   if (reduce) return;
 
-  // 2. Sparkles.
-  // 'gold' draws metallic, glinting gold (see .spark.gold in fresh.css)
+  // Sparkles.
+  // 'gold' and 'teal' draw metallic, glinting sparkles (see .spark.gold / .spark.teal in homepage.css)
   var colors = ['#63D1D2', '#F49B8F', '#FFB0A5', '#8DDEDF', '#B00C60', '#F49B8F', '#63D1D2', 'gold', 'gold'];
   var live = 0, last = 0, lx = 0, ly = 0;
 
@@ -69,48 +35,6 @@
     s.addEventListener('animationend', done);
     setTimeout(done, (life || 0.9) * 1000 + 400);
   }
-
-  // The glitter burst rises from the last idea written on the phone.
-  burstAt = function (x, y) {
-    var gold = ['gold'];
-    var mix = ['gold', 'gold', 'gold', '#F49B8F', '#63D1D2', '#B00C60'];
-    for (var i = 0; i < 50; i++) {
-      (function (d, k) {
-        setTimeout(function () {
-          if (k < 34) spark(x, y, 240, gold, false, true, 1.4 + Math.random() * 0.6);   // tiny gold flecks
-          else spark(x, y, 260, mix, true, false, 1.3 + Math.random() * 0.4);        // a few bigger stars
-        }, d);
-      })(i * 12, i);
-    }
-  };
-
-  // Her teal pen glides along each line as the words appear, then lifts away and the glitter bursts.
-  writeIdeas = function () {
-    var pen = document.querySelector('.pw-pen');
-    var lines = document.querySelectorAll('.pw');
-    if (!lines.length || !lines[0].animate) { Array.prototype.forEach.call(lines, function (l) { l.style.clipPath = 'none'; }); return; }
-    var i = 0, move = null;
-    function place(x, y) { if (!pen) return; if (move) move.cancel(); pen.style.left = x + 'px'; pen.style.top = y + 'px'; }
-    function next() {
-      if (i >= lines.length) {
-        var r = lines[lines.length - 1].getBoundingClientRect();
-        var tipX = r.right + window.scrollX - 4, tipY = r.top + r.height * 0.6 + window.scrollY;
-        if (pen) pen.animate([{ opacity: 1, translate: '0 0' }, { opacity: 0, translate: '18px -26px' }], { duration: 650, easing: 'ease-in', fill: 'forwards' });
-        burstAt(tipX, tipY);
-        return;
-      }
-      var line = lines[i];
-      var x0 = line.offsetLeft, y = line.offsetTop - line.offsetHeight * 0.18, w = line.offsetWidth;
-      place(x0, y);
-      if (i === 0 && pen) { pen.style.opacity = '1'; pen.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300 }); }
-      var dur = 380 + w * 4.2;
-      if (pen) move = pen.animate([{ left: x0 + 'px', top: y + 'px' }, { left: (x0 + w) + 'px', top: y + 'px' }], { duration: dur, easing: 'linear', fill: 'forwards' });
-      line.animate([{ clipPath: 'inset(-40% 100% -40% 0)' }, { clipPath: 'inset(-40% -6% -40% 0)' }], { duration: dur, easing: 'linear', fill: 'forwards' });
-      i++;
-      setTimeout(next, dur + 260);
-    }
-    next();
-  };
 
   // Metallic light teal sparkles pop off the Join buttons when she hovers (or taps on a phone).
   Array.prototype.forEach.call(document.querySelectorAll('a.btn'), function (btn) {
