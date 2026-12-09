@@ -13,9 +13,9 @@ $H = '/assets/images/hub/';
         <figure class="sm-shot">
           <div class="sm-browser">
             <div class="sm-bar" aria-hidden="true"><span></span><span></span><span></span><em>hub.mynestchapter.com</em></div>
-            <img class="sm-desk" src="<?= $H ?>my-possibilities-hub.webp" width="1452" height="918" alt="The My Possibilities page in the Hub, with spaces for a possibility brain dump, little things to try, bigger someday ideas, what keeps calling to me, and one small step I could take." loading="lazy">
+            <img class="sm-desk" src="<?= $H ?>my-possibilities-hub.webp?v=11" width="1452" height="904" alt="The My Possibilities page in the Hub, with spaces for a possibility brain dump, little things to try, bigger someday ideas, what keeps calling to me, and one small step I could take." loading="lazy">
           </div>
-          <div class="sm-phone phone-frame"><img src="<?= $H ?>my-possibilities-phone.webp?v=10" alt="My Possibilities in the Hub on a phone: a lined page that asks what could I try, learn, revisit, or change." width="600" height="1154" loading="lazy"></div>
+          <div class="sm-phone phone-frame"><img src="<?= $H ?>my-possibilities-phone.webp?v=11" alt="My Possibilities in the Hub on a phone: a Possibility Brain Dump box with lines to write on and a Save an idea button." width="600" height="1154" loading="lazy"></div>
           <figcaption>My Possibilities, inside the Hub</figcaption>
         </figure>
         <ul class="sm-list">
