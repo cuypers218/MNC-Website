@@ -34,9 +34,15 @@ RewriteRule ^about(\.php)?/?$ /#about [R=301,NE,L]
 RewriteRule ^(start-here|connect|blog|blog-post|freebies|resources|coloring|nest-type)(\.php)?/?$ / [R=301,L]
 RewriteRule ^blog/[a-z0-9-]+/?$ / [R=301,L]
 
-# Buying happens in the Hub Shop
-RewriteRule ^(shop|tools|workbook|product|checkout)(\.php)?/?$ https://hub.mynestchapter.com/#/shop [R=301,NE,L]
-RewriteRule ^shop/[a-z0-9-]+/?$ https://hub.mynestchapter.com/#/shop [R=301,NE,L]
+# The Shop has its own readable pages here (Dec 2026). Buying still happens in the Hub.
+RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits)/?$ shop-page.php?item=$1 [L]
+RewriteRule ^shop/?$ shop-page.php [L]
+RewriteRule ^shop/cooking-for-one/?$ /shop/cooking [R=301,L]
+RewriteRule ^shop/goal-habit-tracker/?$ /shop/goals-habits [R=301,L]
+RewriteRule ^workbook(\.php)?/?$ /shop/workbook [R=301,L]
+RewriteRule ^(tools|product|checkout)(\.php)?/?$ /shop [R=301,L]
+RewriteRule ^shop\.php$ /shop [R=301,L]
+RewriteRule ^shop/[a-z0-9-]+/?$ /shop [R=301,L]
 
 # Accounts, freebies and the old dashboard live in the Hub
 RewriteRule ^(login|register|forgot-password|reset-password|dashboard|6pm-cheat-sheet)(\.php)?/?$ https://hub.mynestchapter.com/ [R=301,L]

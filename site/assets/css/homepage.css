@@ -632,3 +632,16 @@ a{text-underline-offset:.18em;text-decoration-thickness:1px}
 
 /* Reduce motion: plain raspberry word, no gradient block behind it */
 @media (prefers-reduced-motion:reduce){.peek .sparkle-word{background-image:none}}
+
+/* ===== Questions and answers, 2026-12-10 ===== */
+.faq{padding:24px 0 88px}
+.faq h2{text-align:center;font-size:clamp(2rem,3.2vw,2.9rem);line-height:1.12;margin-bottom:40px}
+.faq-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 56px;max-width:1000px;margin:0 auto}
+.faq h3{font-size:1.25rem;margin:0 0 8px}
+.faq p{color:var(--ink-soft);font-size:1rem;line-height:1.65}
+/* five products now: three across, then two centered */
+html[data-lead="blush"] .made .products{display:flex;flex-wrap:wrap;justify-content:center}
+html[data-lead="blush"] .made .product{flex:0 1 calc((100% - 36px)/3)}
+@media (max-width:980px){html[data-lead="blush"] .made .product{flex-basis:calc((100% - 18px)/2)}}
+@media (max-width:760px){.faq{padding:8px 0 56px}.faq-grid{grid-template-columns:1fr;gap:24px}.faq h2{font-size:clamp(1.9rem,7.6vw,2.4rem);margin-bottom:28px}}
+@media (max-width:560px){html[data-lead="blush"] .made .product{flex-basis:100%}}

@@ -5,7 +5,7 @@
 // -> things I made -> my story -> your next step.
 $hub = 'https://hub.mynestchapter.com/';
 $login = $hub . '?mode=login';
-$shop = $hub . '#/shop/';
+$shop = '/shop/';
 $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 ?><!DOCTYPE html>
 <html lang="en" data-lead="blush">
@@ -29,10 +29,11 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://mynestchapter.com/#org","name":"My Nest Chapter","url":"https://mynestchapter.com/","logo":"https://mynestchapter.com/assets/images/apple-touch-icon.png","email":"cece@mynestchapter.com","founder":{"@type":"Person","name":"Cece"}},
- {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
+ {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."},
+ {"@type":"FAQPage","@id":"https://mynestchapter.com/#faq","mainEntity":[{"@type": "Question", "name": "What is My Nest Chapter?", "acceptedAnswer": {"@type": "Answer", "text": "A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Single and solo moms whose kids have grown up and moved out, and who are wondering what's next."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Joining the Hub is free, and no card is needed. The planners and workbooks in the Shop cost money, and each one shows its price."}}, {"@type": "Question", "name": "What can I do in the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "Plan your weekends on a calendar, write in a journal, keep your contacts, try the freebies, and talk things over in The Living Room with women in this same chapter."}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Hub opens in the web browser on your phone, tablet, or computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "I'm Cece. I raised my kids mostly on my own. When they grew up and moved out, I didn't know what was next, so I made a place with everything I wanted back then."}}]}
 ]}
 </script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=7">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=8">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -53,6 +54,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
     <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
     <nav class="top-nav" aria-label="Main">
       <a class="nav-link hide-sm" href="#possible">The Hub</a>
+      <a class="nav-link hide-sm" href="/shop">Shop</a>
       <a class="nav-link hide-sm" href="#about">About me</a>
       <a class="nav-link" href="<?= $login ?>">Log in</a>
       <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
@@ -169,17 +171,53 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
       </div>
       <div class="products">
         <a class="product" href="<?= $shop ?>garage-sale">
-          <div class="p-txt"><h3>Garage Sale Planner</h3><p>Their old rooms could be anything now.</p><p class="p-go"><span class="p-price">$27</span> See it in the Hub Shop <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Garage Sale Planner</h3><p>Their old rooms could be anything now.</p><p class="p-go"><span class="p-price">$27</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>cooking">
-          <div class="p-txt"><h3>Cooking for One</h3><p>It&rsquo;s 6pm, and dinner is all yours.</p><p class="p-go"><span class="p-price">$27</span> See it in the Hub Shop <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Cooking for One</h3><p>It&rsquo;s 6pm, and dinner is all yours.</p><p class="p-go"><span class="p-price">$27</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>someday-companion">
-          <div class="p-txt"><h3>The Someday List Companion</h3><p>Goes deeper than the free Someday List, so someday can start now.</p><p class="p-go"><span class="p-price">$7.99</span> See it in the Hub Shop <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>The Someday List Companion</h3><p>Goes deeper than the free Someday List, so someday can start now.</p><p class="p-go"><span class="p-price">$7.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>workbook">
-          <div class="p-txt"><h3>Now What? Workbook</h3><p>For when you want to write out where you are, one page at a time.</p><p class="p-go"><span class="p-price">$14.99</span> See it in the Hub Shop <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Now What? Workbook</h3><p>For when you want to write out where you are, one page at a time.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
+        <a class="product" href="<?= $shop ?>goals-habits">
+          <div class="p-txt"><h3>Empty Nest Goals &amp; Habits Bundle</h3><p>What do you want your days to look like now?</p><p class="p-go"><span class="p-price">$17.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5b. Plain questions and answers: for readers, search engines and AI tools -->
+  <section class="faq" id="questions" aria-labelledby="faq-h">
+    <div class="wrap">
+      <h2 id="faq-h">Questions you might have.</h2>
+      <div class="faq-grid">
+        <div class="faq-item">
+          <h3>What is My Nest Chapter?</h3>
+          <p>A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what&rsquo;s possible.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who is it for?</h3>
+          <p>Single and solo moms whose kids have grown up and moved out, and who are wondering what&rsquo;s next.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Is it free?</h3>
+          <p>Yes. Joining the Hub is free, and no card is needed. The planners and workbooks in the Shop cost money, and each one shows its price.</p>
+        </div>
+        <div class="faq-item">
+          <h3>What can I do in the Hub?</h3>
+          <p>Plan your weekends on a calendar, write in a journal, keep your contacts, try the freebies, and talk things over in The Living Room with women in this same chapter.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Do I need to download an app?</h3>
+          <p>No. The Hub opens in the web browser on your phone, tablet, or computer.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Who made it?</h3>
+          <p>I&rsquo;m Cece. I raised my kids mostly on my own. When they grew up and moved out, I didn&rsquo;t know what was next, so I made a place with everything I wanted back then.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -206,7 +244,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
 </footer>
 </body>

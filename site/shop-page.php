@@ -1,0 +1,174 @@
+<?php
+// The Shop on the website (Dec 2026): one page for all products (/shop) and one for each (/shop/<name>).
+// These exist so search engines and AI tools can read what's for sale. Buying happens in the Hub.
+require __DIR__ . '/includes/shop-data.php';
+
+$site = 'https://mynestchapter.com';
+$hub  = 'https://hub.mynestchapter.com/';
+$slug = isset($_GET['item']) && is_string($_GET['item']) ? $_GET['item'] : '';
+$p    = $products[$slug] ?? null;
+if ($slug !== '' && !$p) { header('Location: /shop', true, 301); exit; }
+
+function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
+$img = '/assets/images/shop/';
+
+if ($p) {
+  $url   = "$site/shop/$slug";
+  $title = $p['title'] . ' (' . $p['label'] . ') | My Nest Chapter';
+  $desc  = $p['moment'] . ' ' . $p['title'] . ', ' . $p['label'] . ', for solo moms in the empty nest chapter.';
+  $share = $site . $img . $slug . '.webp';
+  $ld = ['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'Product', 'name' => $p['title'], 'description' => implode(' ', $p['note']), 'image' => $share, 'url' => $url,
+     'brand' => ['@type' => 'Brand', 'name' => 'My Nest Chapter'],
+     'offers' => ['@type' => 'Offer', 'price' => $p['price'], 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url]],
+    ['@type' => 'BreadcrumbList', 'itemListElement' => [
+      ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "$site/"],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => "$site/shop"],
+      ['@type' => 'ListItem', 'position' => 3, 'name' => $p['title'], 'item' => $url]]],
+  ]];
+} else {
+  $url   = "$site/shop";
+  $title = 'The Shop: planners and workbooks for solo empty nesters | My Nest Chapter';
+  $desc  = 'Planners, workbooks and tools Cece made for single and solo moms in the empty nest chapter, from $7.99.';
+  $share = "$site/assets/images/cece-writing.jpg";
+  $items = []; $n = 0;
+  foreach ($products as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $x['title']];
+  $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'The Shop', 'itemListElement' => $items];
+}
+
+function card($k, $x, $img, $h = 'h2') { ?>
+  <li><a class="s-card" href="/shop/<?= e($k) ?>">
+    <img src="<?= $img . e($k) ?>.webp" alt="" width="800" height="450" loading="lazy">
+    <span class="s-card-txt">
+      <<?= $h ?>><?= e($x['title']) ?></<?= $h ?>>
+      <p><?= e($x['moment']) ?></p>
+      <span class="s-card-go"><b><?= e($x['label']) ?></b> <span>Look inside <span aria-hidden="true">&rarr;</span></span></span>
+    </span>
+  </a></li>
+<?php } ?><!DOCTYPE html>
+<html lang="en" data-lead="blush">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title><?= e($title) ?></title>
+<meta name="description" content="<?= e($desc) ?>">
+<link rel="canonical" href="<?= e($url) ?>">
+<meta property="og:title" content="<?= e($p ? $p['title'] : 'The Shop') ?>">
+<meta property="og:description" content="<?= e($desc) ?>">
+<meta property="og:url" content="<?= e($url) ?>">
+<meta property="og:image" content="<?= e($share) ?>">
+<meta property="og:type" content="<?= $p ? 'product' : 'website' ?>">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+<script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
+<link rel="stylesheet" href="/assets/css/homepage.css?v=7">
+<link rel="stylesheet" href="/assets/css/shop.css?v=1">
+<!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
+<script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
+    <nav class="top-nav" aria-label="Main">
+      <a class="nav-link hide-sm" href="/shop">Shop</a>
+      <a class="nav-link hide-sm" href="/#about">About me</a>
+      <a class="nav-link" href="<?= $hub ?>?mode=login">Log in</a>
+      <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+<?php if (!$p): ?>
+
+  <section class="s-head">
+    <div class="wrap">
+      <h1>The Shop</h1>
+      <p>Things I made for my next chapter. Maybe one of them sparks something in yours.</p>
+    </div>
+  </section>
+  <section class="s-list" aria-label="Products">
+    <div class="wrap">
+      <ul class="s-grid"><?php foreach ($products as $k => $x) card($k, $x, $img); ?></ul>
+    </div>
+  </section>
+
+<?php else: ?>
+
+  <article class="s-item">
+    <div class="wrap">
+      <p class="s-back"><a href="/shop"><span aria-hidden="true">&larr;</span> Back to the Shop</a></p>
+      <div class="s-top">
+        <div class="s-art<?= isset($p['cover']) ? ' s-art-cover' : '' ?>">
+          <?php if (isset($p['cover'])): ?>
+          <img src="<?= $img . e($p['cover']) ?>" alt="<?= e($p['title']) ?> illustrated cover" width="1122" height="1402">
+          <?php else: ?>
+          <img src="<?= $img . e($slug) ?>.webp" alt="" width="1456" height="1088">
+          <?php endif; ?>
+        </div>
+        <div class="s-buy">
+          <h1><?= e($p['title']) ?></h1>
+          <p class="s-moment"><?= e($p['moment']) ?></p>
+          <p class="s-price"><b><?= e($p['label']) ?></b> <span><?= e($p['format']) ?></span></p>
+          <a class="btn" href="<?= $hub ?>#/shop/<?= e($slug) ?>" data-umami-event="Get it in the Hub click">Get it in the Hub <span aria-hidden="true">&rarr;</span></a>
+          <p class="s-after"><?= e($p['after']) ?></p>
+        </div>
+      </div>
+
+      <div class="s-two">
+        <section class="s-note" aria-labelledby="why-h">
+          <h2 id="why-h">Why I made it</h2>
+          <?php foreach ($p['note'] as $line): ?><p><?= e($line) ?></p><?php endforeach; ?>
+          <p class="script s-sign">Cece</p>
+        </section>
+        <section class="s-inside" aria-labelledby="in-h">
+          <h2 id="in-h">What&rsquo;s inside</h2>
+          <ul><?php foreach ($p['inside'] as $line): ?><li><?= e($line) ?></li><?php endforeach; ?></ul>
+        </section>
+      </div>
+
+      <?php if (isset($p['screenshot'])): ?>
+      <section class="s-look" aria-labelledby="look-h">
+        <h2 id="look-h">Look inside</h2>
+        <figure>
+          <a href="<?= $img . e($p['screenshot']) ?>"><img src="<?= $img . e($p['screenshot']) ?>" alt="<?= e($p['screen']) ?>" loading="lazy"></a>
+          <figcaption><?= e($p['screen']) ?></figcaption>
+        </figure>
+      </section>
+      <?php endif; ?>
+    </div>
+  </article>
+
+  <section class="s-more" aria-labelledby="more-h">
+    <div class="wrap">
+      <h2 id="more-h">More in the Shop</h2>
+      <ul class="s-grid s-grid-small"><?php foreach ($products as $k => $x) if ($k !== $slug) card($k, $x, $img, 'h3'); ?></ul>
+    </div>
+  </section>
+
+<?php endif; ?>
+
+  <section class="band band-bold closing">
+    <div class="wrap closing-in">
+      <h2>Your next chapter starts with a free Hub.</h2>
+      <a class="btn btn-on-bold" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
+      <p class="free-note">Free to join. No card needed.</p>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <p class="brand">My Nest <span>Chapter</span></p>
+    <p>Solo mom. Empty nest. Now what?</p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+  </div>
+</footer>
+</body>
+</html>
