@@ -109,7 +109,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
           <?php if (isset($p['cover'])): ?>
           <img src="<?= $img . e($p['cover']) ?>" alt="<?= e($p['title']) ?> illustrated cover" width="1122" height="1402">
           <?php else: ?>
-          <img src="<?= $img . e($slug) ?>.webp" alt="" width="1456" height="1088">
+          <img src="<?= $img . e($slug) ?>.webp" alt="" width="1672" height="941">
           <?php endif; ?>
         </div>
         <div class="s-buy">
