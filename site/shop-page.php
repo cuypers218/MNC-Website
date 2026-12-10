@@ -38,7 +38,7 @@ if ($p) {
 
 function card($k, $x, $img, $h = 'h2') { ?>
   <li><a class="s-card" href="/shop/<?= e($k) ?>">
-    <img src="<?= $img . e($k) ?>.webp" alt="" width="800" height="450" loading="lazy">
+    <img src="<?= $img . e($k) ?>.webp?v=2" alt="" width="800" height="450" loading="lazy">
     <span class="s-card-txt">
       <<?= $h ?>><?= e($x['title']) ?></<?= $h ?>>
       <p><?= e($x['moment']) ?></p>
@@ -109,7 +109,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
           <?php if (isset($p['cover'])): ?>
           <img src="<?= $img . e($p['cover']) ?>" alt="<?= e($p['title']) ?> illustrated cover" width="1122" height="1402">
           <?php else: ?>
-          <img src="<?= $img . e($slug) ?>.webp" alt="" width="1672" height="941">
+          <img src="<?= $img . e($slug) ?>.webp?v=2" alt="" width="1672" height="941">
           <?php endif; ?>
         </div>
         <div class="s-buy">
