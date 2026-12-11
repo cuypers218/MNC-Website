@@ -44,6 +44,11 @@ RewriteRule ^(tools|product|checkout)(\.php)?/?$ /shop [R=301,L]
 RewriteRule ^shop\.php$ /shop [R=301,L]
 RewriteRule ^shop/[a-z0-9-]+/?$ /shop [R=301,L]
 
+# Links used inside Cece's Reach emails (2026-12-10): the 6pm Cheat Sheet
+# download button and the Privacy link in the email footer.
+RewriteRule ^6pm-cheat-sheet\.pdf$ https://drive.google.com/uc?export=download&id=1dVTgwgBjwsg0jz9HCcGkPgif6edNhyQR [R=302,NE,L]
+RewriteRule ^privacy-policy(\.php)?/?$ /privacy [R=301,L]
+
 # Accounts, freebies and the old dashboard live in the Hub
 RewriteRule ^(login|register|forgot-password|reset-password|dashboard|6pm-cheat-sheet)(\.php)?/?$ https://hub.mynestchapter.com/ [R=301,L]
 

@@ -45,16 +45,9 @@ $tagKey = ['6pm-cheat-sheet' => '6pm', 'hub-member' => 'hub-member'][$freebie] ?
 $note   = $freebie === 'hub-member' ? 'Joined the Hub' : ($freebie !== '' ? 'Freebie: ' . $freebie : 'Newsletter signup');
 mnc_reach_add($email, $tagKey, $firstName, $note);
 
-// ── Deliver the freebie itself, if this call is for one ────
-if ($freebie === '6pm-cheat-sheet') {
-    $pdfUrl = 'https://drive.google.com/uc?export=download&id=1dVTgwgBjwsg0jz9HCcGkPgif6edNhyQR';
-    $body = '<p>Here is the 6pm Cheat Sheet. It&rsquo;s yours to keep.</p>'
-        . mnc_email_button($pdfUrl, 'Get Your Free Guide')
-        . '<p>When you\'re ready for more, I\'m here.</p>'
-        . '<p>Cece</p>';
-    mnc_send_email($email, 'Your 6pm Cheat Sheet', $body,
-        'You\'re receiving this because you requested the 6pm Cheat Sheet at <a href="https://mynestchapter.com" style="color:#6B655C;">mynestchapter.com</a>');
-}
+// ── The 6pm Cheat Sheet email itself is sent by Reach (2026-12-10) ──
+// Reach's welcome automation mails it to everyone tagged "6pm Cheat Sheet",
+// so this file no longer sends it too (people were getting it twice).
 
 http_response_code(200);
 echo json_encode(['success' => true]);
