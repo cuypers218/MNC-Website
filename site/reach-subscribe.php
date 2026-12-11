@@ -41,8 +41,13 @@ try {
 
 // ── Add to Reach ────────────────────────────────────────────
 require_once __DIR__ . '/includes/reach.php';
-$tagKey = ['6pm-cheat-sheet' => '6pm', 'hub-member' => 'hub-member'][$freebie] ?? 'newsletter';
+$tagKey = $freebie === '6pm-cheat-sheet' ? '6pm' : (isset(MNC_REACH_TAGS[$freebie]) ? $freebie : 'newsletter');
 $note   = $freebie === 'hub-member' ? 'Joined the Hub' : ($freebie !== '' ? 'Freebie: ' . $freebie : 'Newsletter signup');
+// Ad labels (utm) from the Hub signup, e.g. "facebook / paid / spring", so Cece
+// can see which ad or post brought someone. Letters, numbers and - _ . / only.
+$utm = preg_replace('~[^A-Za-z0-9 _./-]~', '', (string)($data['utm'] ?? ''));
+if ($utm !== '') $note .= ' | ' . $utm;
+$note = mb_substr($note, 0, 75);
 mnc_reach_add($email, $tagKey, $firstName, $note);
 
 // ── The 6pm Cheat Sheet email itself is sent by Reach (2026-12-10) ──
