@@ -33,7 +33,7 @@ require_once __DIR__ . '/includes/simple-header.php';
     <ul>
       <li><strong>When you join the Hub:</strong> your first name or chosen name, your email address and a password. A last name is optional, and I never show it anywhere in the Hub. Your password is scrambled before it's saved, so I can't see it and neither can anyone else.</li>
       <li><strong>What you keep in the Hub:</strong> your journal entries, notes, calendar dates, the people you add, and the details in your planners. These are tied to your account only. No other member can read or change them.</li>
-      <li><strong>What you post in The Living Room:</strong> other members of the Hub can read what you post there.</li>
+      <li><strong>What you post in Community:</strong> other members of the Hub can read what you post there.</li>
       <li><strong>When you ask for a freebie, take a quiz or use a planner on this website:</strong> your email address, your first name if you share it, and what you enter (like your quiz result, your someday list or your garage sale plan) so I can send it to you.</li>
       <li><strong>When you email me:</strong> your name, your email address and your message.</li>
     </ul>
