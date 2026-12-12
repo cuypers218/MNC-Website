@@ -171,16 +171,16 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
       </div>
       <div class="products">
         <a class="product" href="<?= $shop ?>garage-sale">
-          <div class="p-txt"><h3>Garage Sale Planner</h3><p>Their old rooms could be anything now.</p><p class="p-go"><span class="p-price">$27</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Garage Sale Planner</h3><p>Their old rooms could be anything now.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>cooking">
-          <div class="p-txt"><h3>Cooking for One</h3><p>It&rsquo;s 6pm, and dinner is all yours.</p><p class="p-go"><span class="p-price">$27</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Cooking for One</h3><p>It&rsquo;s 6pm, and dinner is all yours.</p><p class="p-go"><span class="p-price">$19.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>someday-companion">
-          <div class="p-txt"><h3>The Someday List Companion</h3><p>Goes deeper than the free Someday List, so someday can start now.</p><p class="p-go"><span class="p-price">$7.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>The Someday List Companion</h3><p>Goes deeper than the free Someday List, so someday can start now.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>workbook">
-          <div class="p-txt"><h3>Now What? Workbook</h3><p>For when you want to write out where you are, one page at a time.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+          <div class="p-txt"><h3>Now What? Workbook</h3><p>For when you want to write out where you are, one page at a time.</p><p class="p-go"><span class="p-price">$9.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
         <a class="product" href="<?= $shop ?>goals-habits">
           <div class="p-txt"><h3>Empty Nest Goals &amp; Habits Bundle</h3><p>What do you want your days to look like now?</p><p class="p-go"><span class="p-price">$17.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>

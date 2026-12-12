@@ -29,7 +29,7 @@ if ($p) {
 } else {
   $url   = "$site/shop";
   $title = 'The Shop: planners and workbooks for solo empty nesters | My Nest Chapter';
-  $desc  = 'Planners, workbooks and tools Cece made for single and solo moms in the empty nest chapter, from $7.99.';
+  $desc  = 'Planners, workbooks and tools Cece made for single and solo moms in the empty nest chapter, from $4.99.';
   $share = "$site/assets/images/cece-writing.jpg";
   $items = []; $n = 0;
   foreach ($products as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $x['title']];

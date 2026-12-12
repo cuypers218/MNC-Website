@@ -3,7 +3,7 @@
 // When a price or description changes in the Hub, change it here too.
 $products = [
   'garage-sale' => [
-    'title' => 'Garage Sale Planner', 'price' => '27.00', 'label' => '$27', 'format' => 'Interactive tool',
+    'title' => 'Garage Sale Planner', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive tool',
     'moment' => 'Their old rooms could be anything now.',
     'note' => [
       'When my kids left, a lot of their things stayed behind. Deciding what to keep took time, and I let it.',
@@ -23,7 +23,7 @@ $products = [
     'screen' => 'Sort + Price screen with sample sale items',
   ],
   'cooking' => [
-    'title' => 'Cooking for One', 'price' => '27.00', 'label' => '$27', 'format' => 'Interactive tool',
+    'title' => 'Cooking for One', 'price' => '19.99', 'label' => '$19.99', 'format' => 'Interactive tool',
     'moment' => 'It\'s 6pm, and dinner is all yours.',
     'note' => [
       'For years I stretched the food budget to feed a whole house. When it got quiet, cooking for one felt strange at first.',
@@ -42,7 +42,7 @@ $products = [
     'screen' => 'My Week with sample meals',
   ],
   'someday-companion' => [
-    'title' => 'The Someday List Companion', 'price' => '7.99', 'label' => '$7.99', 'format' => 'PDF',
+    'title' => 'The Someday List Companion', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
     'moment' => 'That list of things you\'ll do someday. Someday could be now.',
     'note' => [
       'For years my someday list lived in my head, behind everything the kids needed.',
@@ -51,12 +51,13 @@ $products = [
     'inside' => [
       'The paid follow-up to the free Someday List Builder',
       'More room to plan out what\'s next on your list',
-      'A PDF you download here and keep',
+      'Digital Edition, an interactive fillable PDF: type your answers and tick the boxes right on your phone, tablet or computer.',
+      'Print Edition PDF: print it and write by hand.',
     ],
-    'after' => 'Download it right after checkout. It stays in My Library.',
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
   ],
   'workbook' => [
-    'title' => 'Now What? Workbook', 'price' => '14.99', 'label' => '$14.99', 'format' => 'PDF',
+    'title' => 'Now What? Workbook', 'price' => '9.99', 'label' => '$9.99', 'format' => 'PDF',
     'moment' => 'Solo mom. Empty nest. Now what?',
     'note' => [
       'When my Gabby left, I didn\'t know where to start, and I had no one to talk to.',
