@@ -65,8 +65,9 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=7">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=9">
 <link rel="stylesheet" href="/assets/css/shop.css?v=1">
+<script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
 </head>
@@ -77,6 +78,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
     <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
     <nav class="top-nav" aria-label="Main">
       <a class="nav-link hide-sm" href="/shop">Shop</a>
+      <a class="nav-link hide-sm" href="/articles">Articles</a>
       <a class="nav-link hide-sm" href="/#about">About me</a>
       <a class="nav-link" href="<?= $hub ?>?mode=login">Log in</a>
       <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
@@ -167,7 +169,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/articles">Articles</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
 </footer>
 </body>
