@@ -8,6 +8,43 @@
 // 'hub_link' is the freebie the closing button points to.
 
 $articles = [
+  'when-your-kids-arent-home-for-christmas' => [
+    'title'     => 'When your kids aren\'t home for Christmas',
+    'seo_title' => 'When Your Kids Aren\'t Home for Christmas',
+    'dek'       => 'This year I\'ll be alone on Christmas Day. Here\'s how I look at the holidays now, from a solo mom with grown kids and grandkids.',
+    'desc'      => 'This year I\'ll be alone on Christmas Day and see my kids in January. How I look at the holidays now, from a solo mom in the empty nest.',
+    'date'      => '2026-12-19',
+    'image'     => 'christmas-tree-jar.jpg',
+    'image_w'   => 1200,
+    'image_h'   => 800,
+    'image_alt' => 'A colored-pencil drawing of a Christmas tree glowing in a quiet living room at dusk, with a jar of folded paper slips and a mug on the table beside it.',
+    'freebie'   => 'When Your House Gets Quiet',
+    'freebie_note' => 'A free printable I made for the days the house is too quiet. It\'s in my Hub with my other free things.',
+    'hub_link'  => 'https://hub.mynestchapter.com/?utm_source=mynestchapter&utm_medium=article&utm_campaign=christmas-kids-not-home',
+    'body'      => <<<'HTML'
+<p>This year I&rsquo;ll be alone on Christmas Day. My kids and grandkids and I aren&rsquo;t getting together until January 9th. Most years now, we don&rsquo;t get together right at the holidays.</p>
+<p>I know how that sounds. A mom, alone in her house on Christmas. But I don&rsquo;t look at it the way I used to.</p>
+
+<h2>Christmas doesn&rsquo;t get to set the rules</h2>
+<p>Somewhere along the way, I learned that Christmas means gifts, a big meal, and family around the table, all on one day. If that didn&rsquo;t happen, it felt like something went wrong.</p>
+<p>I stopped buying into that. What I want is to see my kids and my grandkids as often as I can. Christmas shouldn&rsquo;t be the one reason we get together. I&rsquo;d rather it be a routine. As often as we can, whenever we can.</p>
+<p>So I give gifts whenever I see them, not only in December. I make them things. If I find something on sale in March that one of them would love, I buy it and give it to them the next time we&rsquo;re together.</p>
+
+<h2>New traditions for a different kind of Christmas</h2>
+<p>I still ask my kids every year: what&rsquo;s your pick for this Christmas? A theme, a color, whatever they want. I ask each one of them, put their answers in a little jar, and draw one out. Then I tell them which one won, and that&rsquo;s the theme I go with for the tree.</p>
+<p>And the tree stays up until I see them. This year it&rsquo;ll be up until January 9th, and I don&rsquo;t care what the calendar says.</p>
+<p>Sometimes I go to them. Sometimes they come to me. And sometimes being together is a video call on Facebook. That still counts. There are still ways to be with your kids, even when they&rsquo;re not physically there.</p>
+
+<h2>Present, not getting through it</h2>
+<p>I don&rsquo;t want to treat Christmas Day as something to get through. I want to be present. Happy. Content. For me, that meant finding new ways, different ways, that bring me some peace.</p>
+<p>To me, the holidays are a chance to show my kids a little extra love. Give a little longer hug. Be a little more grateful. That can happen on the 25th, or it can happen on January 9th.</p>
+
+<h2>When they do come home, and then leave again</h2>
+<p>If your kids are home for the holidays this year, that&rsquo;s beautiful and wonderful.</p>
+<p>And when it&rsquo;s time for them to go, I try not to look at it as a goodbye. I&rsquo;m grateful we were all together, and I stay in that moment. Until next time.</p>
+<p>Maybe your Christmas looks different this year too. Maybe it&rsquo;s quieter than it used to be. If it is, I hope you find one new thing that&rsquo;s yours.</p>
+HTML,
+  ],
   'what-to-do-at-6pm-when-the-house-goes-quiet' => [
     'title'     => 'What to do at 6pm when the house goes quiet',
     'seo_title' => 'What to Do at 6pm When the House Goes Quiet',
