@@ -9,9 +9,9 @@
 
 $articles = [
   'when-your-kids-arent-home-for-christmas' => [
-    'title'     => 'When your kids aren\'t home for Christmas',
+    'title'     => 'When your kids aren’t home for Christmas',
     'seo_title' => 'When Your Kids Aren\'t Home for Christmas',
-    'dek'       => 'This year I\'ll be alone on Christmas Day. Here\'s how I look at the holidays now, from a solo mom with grown kids and grandkids.',
+    'dek'       => 'This year I’ll be alone on Christmas Day. Here’s how I look at the holidays now, from a solo mom with grown kids and grandkids.',
     'desc'      => 'This year I\'ll be alone on Christmas Day and see my kids in January. How I look at the holidays now, from a solo mom in the empty nest.',
     'date'      => '2026-12-19',
     'image'     => 'christmas-tree-jar.jpg',
