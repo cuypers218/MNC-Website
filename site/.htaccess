@@ -57,6 +57,10 @@ RewriteRule ^privacy-policy(\.php)?/?$ /privacy [R=301,L]
 # Accounts, freebies and the old dashboard live in the Hub
 RewriteRule ^(login|register|forgot-password|reset-password|dashboard|6pm-cheat-sheet)(\.php)?/?$ https://hub.mynestchapter.com/ [R=301,L]
 
+# The old site's "6pm Experience" page (retired Dec 21 2026): old pins and links go to the 6pm article.
+# Runs before the "file exists" rule, so the leftover files on the server can't be served.
+RewriteRule ^6pm-experience(/.*)?$ /articles/what-to-do-at-6pm-when-the-house-goes-quiet [R=301,L]
+
 # If the file or directory exists, serve it directly
 RewriteCond %{REQUEST_FILENAME} -f [OR]
 RewriteCond %{REQUEST_FILENAME} -d
