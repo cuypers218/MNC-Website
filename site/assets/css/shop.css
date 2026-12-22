@@ -25,6 +25,8 @@
 .s-price{display:flex;align-items:baseline;gap:14px;margin:0 0 20px;color:var(--ink-soft)}
 .s-price b{font-family:var(--serif);font-size:2.6rem;line-height:1;color:var(--ink)}
 .s-after{margin-top:16px;font-size:.95rem;color:var(--ink-soft)}
+.s-final{margin-top:8px;font-size:.9rem;color:var(--ink-soft)}
+.s-final a{color:inherit;text-decoration:underline}
 
 .s-two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;max-width:1040px;margin:64px auto 0}
 .s-note,.s-inside{border-radius:18px;padding:36px 34px}

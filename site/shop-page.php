@@ -20,7 +20,16 @@ if ($p) {
   $ld = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'Product', 'name' => $p['title'], 'description' => implode(' ', $p['note']), 'image' => $share, 'url' => $url,
      'brand' => ['@type' => 'Brand', 'name' => 'My Nest Chapter'],
-     'offers' => ['@type' => 'Offer', 'price' => $p['price'], 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url]],
+     'offers' => ['@type' => 'Offer', 'price' => $p['price'], 'priceCurrency' => 'USD', 'availability' => 'https://schema.org/InStock', 'url' => $url,
+       // Digital: delivered free and right away. All sales final (Cece, Dec 21 2026).
+       'shippingDetails' => ['@type' => 'OfferShippingDetails',
+         'shippingRate' => ['@type' => 'MonetaryAmount', 'value' => 0, 'currency' => 'USD'],
+         'shippingDestination' => ['@type' => 'DefinedRegion', 'addressCountry' => 'US'],
+         'deliveryTime' => ['@type' => 'ShippingDeliveryTime',
+           'handlingTime' => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY'],
+           'transitTime'  => ['@type' => 'QuantitativeValue', 'minValue' => 0, 'maxValue' => 0, 'unitCode' => 'DAY']]],
+       'hasMerchantReturnPolicy' => ['@type' => 'MerchantReturnPolicy', 'applicableCountry' => 'US',
+         'returnPolicyCategory' => 'https://schema.org/MerchantReturnNotPermitted']]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => [
       ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "$site/"],
       ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => "$site/shop"],
@@ -66,7 +75,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=9">
-<link rel="stylesheet" href="/assets/css/shop.css?v=1">
+<link rel="stylesheet" href="/assets/css/shop.css?v=2">
 <script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -120,6 +129,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
           <p class="s-price"><b><?= e($p['label']) ?></b> <span><?= e($p['format']) ?></span></p>
           <a class="btn" href="<?= $hub ?>#/shop/<?= e($slug) ?>" data-umami-event="Get it in the Hub click">Get it in the Hub <span aria-hidden="true">&rarr;</span></a>
           <p class="s-after"><?= e($p['after']) ?></p>
+          <p class="s-final">All sales are final, since these are digital. If something won&rsquo;t open or doesn&rsquo;t work, <a href="mailto:cece@mynestchapter.com">email me</a> and I&rsquo;ll make it right.</p>
         </div>
       </div>
 
