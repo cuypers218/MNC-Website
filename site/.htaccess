@@ -36,7 +36,7 @@ RewriteRule ^blog\.php$ /blog [R=301,L]
 RewriteRule ^coloring(\.php)?/?$ /freebies [R=301,L]
 
 # The Shop has its own readable pages here (Dec 2026). Buying still happens in the Hub.
-RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits)/?$ shop-page.php?item=$1 [L]
+RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits|room-rental|weekend-jar|when-your-house-gets-quiet)/?$ shop-page.php?item=$1 [L]
 RewriteRule ^shop/?$ shop-page.php [L]
 
 # Articles (Dec 2026): public pages that answer real questions. The words live in includes/articles-data.php.
@@ -58,7 +58,8 @@ RewriteRule ^shop/[a-z0-9-]+/?$ /shop [R=301,L]
 
 # Links used inside Cece's Reach emails (2026-12-10): the 6pm Cheat Sheet
 # download button and the Privacy link in the email footer.
-RewriteRule ^6pm-cheat-sheet\.pdf$ https://drive.google.com/uc?export=download&id=1dVTgwgBjwsg0jz9HCcGkPgif6edNhyQR [R=302,NE,L]
+# Dec 2026: the new-look 6pm Cheat Sheet lives on the site itself (it was on Google Drive).
+RewriteRule ^6pm-cheat-sheet\.pdf$ downloads/6pm-cheat-sheet.pdf [L]
 RewriteRule ^privacy-policy(\.php)?/?$ /privacy [R=301,L]
 
 # Accounts, freebies and the old dashboard live in the Hub

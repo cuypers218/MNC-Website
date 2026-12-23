@@ -85,4 +85,66 @@ HTML,
 <p>Maybe one of these fits your evenings. Maybe none of them do, and yours looks completely different. Either way, if 6pm is the hard hour for you right now, I wrote the rest down.</p>
 HTML,
   ],
+  'when-the-house-gets-quiet' => [
+    'title'     => 'When the house gets quiet after your kids move out',
+    'seo_title' => 'When the House Gets Quiet After Your Kids Move Out',
+    'dek'       => 'What the quiet felt like after my last child left home, and small ways to make the hardest hours a little gentler.',
+    'desc'      => 'Cecilia Ann shares what the quiet felt like after her last child moved out and small ways to make the hardest hours of the empty nest a little gentler.',
+    'date'      => '2026-12-10',
+    'image'     => 'blog-house-gets-quiet.jpg',
+    'image_w'   => 1200,
+    'image_h'   => 800,
+    'image_alt' => 'A colored-pencil drawing of a sunny kitchen in the morning, with a farmhouse sink under the window, plants and flowers on the counter, and a pair of slippers on the floor.',
+    'freebie'   => 'The Nest Is Empty. Your Life Isn’t.',
+    'freebie_note' => 'My free ebook, where I share more of this part of my story. It\'s waiting for you when you join my free Hub.',
+    'hub_link'  => 'https://hub.mynestchapter.com/?utm_source=mynestchapter&utm_medium=article&utm_campaign=house-gets-quiet',
+    'body'      => <<<'HTML'
+<p>I remember standing in my kitchen one Tuesday morning, still in my pajamas, sipping cold coffee and staring out the window. After my last child left home, the quiet I used to wish for felt completely different. I missed hearing &ldquo;Mom!&rdquo; from the other room. I missed the rhythm of a day that used to fill itself before I&rsquo;d even finished my coffee.</p>
+<p>As a single mom, I was also figuring out what it meant to come home to that quiet on my own. I could be proud that my children were building lives of their own and still wish I could hear their shoes hit the floor by the door. Both feelings belonged there.</p>
+
+<h2>Give yourself room to miss the everyday things</h2>
+<p>You might miss the conversations that happened while you were both doing something else. You might miss looking over at the couch and knowing who would be sitting there. And then you might have an evening when you&rsquo;re delighted to eat exactly what you want and watch whatever you please.</p>
+<p>Sadness, relief, and even excitement can all show up in the same week. Give yourself a little room for whatever shows up today.</p>
+
+<h2>Make the hardest part of the day a little gentler</h2>
+<p>Think about when the quiet gets to you most. Is it the first few minutes after you get home? Dinner? Sunday evening, when you used to get ready for the week ahead?</p>
+<p>Pick one small thing that would make that stretch of time feel a little kinder. Put music on while you make dinner. Ask a friend if she has time for a short call. Take a walk around the block. If there&rsquo;s something you wish you could say, try writing it down just for yourself.</p>
+<p>Over time, my morning coffee by the window became a few minutes I looked forward to. I even made sure to keep my favorite creamer on hand. It was a small thing, and there were mornings when a small thing was plenty.</p>
+<p>If the house feels especially quiet today, start with the next hour. What would make it a little easier to be there?</p>
+<p>I share more of this part of my story in my free ebook, <em>The Nest Is Empty. Your Life Isn&rsquo;t.</em></p>
+HTML,
+  ],
+  'making-your-home-yours-after-the-empty-nest' => [
+    'title'     => 'Making your home feel like yours again after the kids move out',
+    'seo_title' => 'Making Your Home Feel Like Yours Again After the Kids Move Out',
+    'dek'       => 'How my purple craft room started, and why you can begin with one drawer, one shelf, or one end of a table.',
+    'desc'      => 'Make your home feel like yours again after your children move out, starting with a small space for the things you enjoy.',
+    'date'      => '2026-12-10',
+    'image'     => 'blog-home-feel-like-yours.jpg',
+    'image_w'   => 1200,
+    'image_h'   => 800,
+    'image_alt' => 'A colored-pencil drawing of a purple craft room with a wooden desk, jars of craft supplies on a shelf, ribbon spools, a lamp, a cutting mat and a vase of lilacs.',
+    'freebie'   => 'The Nest Is Empty. Your Life Isn’t.',
+    'freebie_note' => 'My free ebook, where I wrote about my purple craft room and making my time my own again. It\'s waiting for you when you join my free Hub.',
+    'hub_link'  => 'https://hub.mynestchapter.com/?utm_source=mynestchapter&utm_medium=article&utm_campaign=home-feel-like-yours',
+    'body'      => <<<'HTML'
+<p>It took me months to feel ready to go through my kids&rsquo; belongings after they moved out. Eventually, I made myself a purple craft room and office. I chose thrifted pieces carefully, picking things I liked and could actually use. I finally had a place to keep my craft supplies and papers where I could find them.</p>
+<p>I love that the room became useful to me in such an everyday way. It gave me somewhere to sit down and do something I&rsquo;d chosen for myself.</p>
+<p>If you&rsquo;ve been looking at a room in your house and wondering what to do with it now, you can start much smaller than a room.</p>
+
+<h2>Pick a spot you&rsquo;d actually use</h2>
+<p>Think about something you&rsquo;d enjoy doing more often if it were easier to get started. Maybe you&rsquo;d read more if there were a lamp by the chair. Maybe you&rsquo;d pick up a hobby again if the supplies were within reach. A corner of the kitchen table might be enough space to get out a puzzle or open a notebook.</p>
+<p>Start with a drawer, a shelf, or one end of a table. Put something there that makes the spot useful to you this week. You may already have everything you need.</p>
+
+<h2>Give the sentimental things their own time</h2>
+<p>Sorting through your children&rsquo;s belongings can bring up more than you expected. If you come across something you&rsquo;re unsure about, set it aside to revisit later. If it belongs to one of your kids, ask what they&rsquo;d like to keep before deciding where it goes.</p>
+<p>You can make yourself a space to read, write, or work on a project while you take your time with the rest. One spot can be ready to use even while you&rsquo;re still deciding what you want to do with the room.</p>
+
+<h2>Spend a little time there</h2>
+<p>Once you&rsquo;ve made the spot, use it for ten minutes. Read a few pages. Get out the colored pencils. Drink your coffee while it&rsquo;s still hot. See what you naturally reach for when you have a little space and time of your own.</p>
+<p>If you&rsquo;re wondering where to begin, look around the room you&rsquo;re already in. <strong>What would you enjoy doing here if you gave yourself a little space for it?</strong></p>
+<p>I wrote about my purple craft room and making my time my own again in my free ebook, <em>The Nest Is Empty. Your Life Isn&rsquo;t.</em></p>
+HTML,
+  ],
 ];
+

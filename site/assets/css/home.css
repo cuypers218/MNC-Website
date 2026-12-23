@@ -249,3 +249,11 @@ h1 em::after{content:"";position:absolute;left:-.29em;right:-.19em;bottom:-.16em
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
+
+/* Second menu row on phones only (Dec 2026, same as homepage.css) */
+.sub-nav{display:none}
+.nav-link[aria-current="page"]{color:var(--raspberry,#B00C60);font-weight:600}
+@media (max-width:760px){
+  .sub-nav{display:flex;justify-content:center;gap:4px;border-top:1px solid var(--line,#eee);padding:2px 8px}
+  .sub-nav .nav-link{display:inline-block;padding:10px 14px;font-size:.92rem}
+}

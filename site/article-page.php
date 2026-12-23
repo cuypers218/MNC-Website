@@ -57,8 +57,8 @@ if ($a) {
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=9">
-<link rel="stylesheet" href="/assets/css/shop.css?v=1">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=11">
+<link rel="stylesheet" href="/assets/css/shop.css?v=3">
 <link rel="stylesheet" href="/assets/css/articles.css?v=1">
 <script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -102,7 +102,7 @@ if ($a) {
       <header class="a-head">
         <h1><?= e($a['title']) ?></h1>
         <p class="a-dek"><?= e($a['dek']) ?></p>
-        <p class="a-by">By Cece <span aria-hidden="true">&middot;</span> <time datetime="<?= e($a['date']) ?>"><?= e(nice_date($a['date'])) ?></time></p>
+        <p class="a-by">By Cece</p><?php /* Dates are hidden on purpose (Cece, Dec 23 2026); Google still gets them from the page data above. */ ?>
       </header>
       <figure class="a-hero">
         <img src="<?= $img . e($a['image']) ?>" alt="<?= e($a['image_alt']) ?>" width="<?= (int)$a['image_w'] ?>" height="<?= (int)$a['image_h'] ?>">

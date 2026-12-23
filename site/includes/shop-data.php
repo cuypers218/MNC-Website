@@ -1,5 +1,5 @@
 <?php
-// The five Hub Shop products, with the same words and prices as the Hub (copied Dec 10, 2026).
+// The Hub Shop products, with the same words and prices as the Hub (copied Dec 10, 2026; three added Dec 23).
 // When a price or description changes in the Hub, change it here too.
 $products = [
   'garage-sale' => [
@@ -89,5 +89,63 @@ $products = [
     'cover' => 'goals-habits-cover.webp',
     'screenshot' => 'goals-habits-look-inside.png',
     'screen' => 'My Habit Tracker with three sample habits and a week of checkmarks',
+  ],
+  'room-rental' => [
+    'title' => 'The Room Rental Guide', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive app',
+    'moment' => 'For when you\'re ready to share your home, for a little company or a little extra income.',
+    'note' => [
+      'I walk past their old rooms and I stop. I started wondering what one of those rooms could be now.',
+      'Every guide I found was written for landlords, or for couples doing this together. Not for a mom doing it alone. So I made the one I wanted.',
+    ],
+    'inside' => [
+      'Am I ready? A few honest questions about sharing your home, before anything else.',
+      'Local rules: Google search buttons filled in for your city, county and state, plus the calls to make to your HOA, lender and insurance.',
+      'Your price: look up rooms near you, then see what you\'d keep after costs, and pick what\'s included.',
+      'House rules: a checklist you tick, reword and add to, that prints as one page.',
+      'Who you\'re looking for, where to find them (like Silvernest and SpareRoom), and a listing you can copy.',
+      'Your own interview questions, notes on each person you meet, and a side-by-side view.',
+      'Screening and safety checklists, a roommate agreement to fill in and print, and a plan for the first 30 days.',
+      'Works on your phone and computer and saves to your account. Print any step when you need it on paper.',
+    ],
+    'after' => 'Opens in your Hub after checkout, and stays in My Library.',
+    'cover' => 'room-rental-cover.webp',
+    'screenshot' => 'room-rental-look-inside.webp',
+    'screen' => 'The Room Rental Guide home screen: Next up, and each tool with where you are in it',
+  ],
+  'weekend-jar' => [
+    'title' => 'The Weekend Idea Jar', 'price' => '7.99', 'label' => '$7.99', 'format' => 'Interactive app',
+    'moment' => 'Two jars of weekend ideas, one for going out and one for staying in.',
+    'note' => [
+      'Coming up with something new to do is harder than it sounds. And trying things on your own can feel a little scary at first. I know, because I felt it too.',
+      'So I filled two jars with ideas, one for going out and one for staying in. Some are small and easy. Some ask you to be a little brave. None of them have to be done perfectly.',
+    ],
+    'inside' => [
+      'Tap a jar and a little scroll comes out with one weekend idea and three ways to try it.',
+      'Save the ones you like with a heart, and jot notes right on the card.',
+      'Want a different one? Pull another, or give your phone a little shake.',
+      'Print a whole jar as cut-out strips for a real jar on your counter.',
+      'Works on your phone and computer, with its own icon for your home screen.',
+    ],
+    'after' => 'Opens in your Hub after checkout, and stays in My Library.',
+    'cover' => 'weekend-jar-cover.webp',
+    'screenshot' => 'weekend-jar-look-inside.webp',
+    'screen' => 'The two jars, Going Out and Staying In, ready for a tap',
+  ],
+  'when-your-house-gets-quiet' => [
+    'title' => 'When Your House Gets Quiet', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
+    'moment' => 'A gentle support workbook for the harder days of the empty nest.',
+    'note' => [
+      'This workbook is for the days that feel especially quiet, heavy, lonely, or off. It is not meant to ask a lot from you. It is meant to meet you where you are.',
+      'You can do one page, a few pages, or circle back later. There is no right pace.',
+    ],
+    'inside' => [
+      'Short pages you can do one at a time: an Emotional Check-In, What Feels Hard Today, When I Feel Overwhelmed, Small Comforts for Today, My Support System, A Simple Reach-Out Plan and more.',
+      'Digital Edition, an interactive fillable PDF: type and tap your answers right on your phone, tablet or computer.',
+      'Print Edition PDF: print it and fill it in by hand.',
+    ],
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
+    'cover' => 'when-your-house-gets-quiet-cover.webp',
+    'screenshot' => 'when-your-house-gets-quiet-look-inside.webp',
+    'screen' => 'The Emotional Check-In page from the Digital Edition',
   ],
 ];

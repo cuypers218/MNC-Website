@@ -1,7 +1,8 @@
 <?php
 // The Hub links here. The quiz itself is the widget in /widgets/empty-nester-quiz/.
 $pageTitle = 'What Kind of Empty Nester Are You?';
-$pageDescription = 'Ten questions, three possible types. Find out which one fits where you are right now.';
+$pageDescription = 'Five quick questions, three possible types. Find out which one fits where you are right now.';
+$navCurrent = 'freebies';
 require_once __DIR__ . '/includes/simple-header.php';
 ?>
 <section class="simple-page">

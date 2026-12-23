@@ -655,5 +655,5 @@ html[data-lead="blush"] .made .product{flex:0 1 calc((100% - 36px)/3)}
 .nav-link[aria-current="page"]{color:var(--raspberry);font-weight:600}
 @media (max-width:760px){
   .sub-nav{display:flex;justify-content:center;gap:4px;border-top:1px solid var(--line);padding:2px 8px}
-  .sub-nav .nav-link{padding:10px 14px;font-size:.92rem}
+  .sub-nav .nav-link{display:inline-block;padding:10px 14px;font-size:.92rem}
 }

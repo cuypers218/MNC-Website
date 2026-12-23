@@ -43,11 +43,11 @@ mnc_reach_add($email, 'garage-sale', '', 'Garage Sale Planner summary');
 $saleDateFmt = $saleDate ? date('F j, Y', strtotime($saleDate)) : '';
 $goalRow     = $moneyGoal ? '
   <tr>
-    <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;">
-      <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B655C;">Goal</span>
+    <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;">
+      <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;">Goal</span>
     </td>
-    <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;text-align:right;">
-      <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#2B1F18;">$' . $moneyGoal . ' (' . $goalProgress . '% reached)</span>
+    <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;text-align:right;">
+      <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#1c1c1c;">$' . $moneyGoal . ' (' . $goalProgress . '% reached)</span>
     </td>
   </tr>' : '';
 
@@ -55,57 +55,55 @@ function wrapRow($label, $value) {
     if (!$value) return '';
     return '
   <tr>
-    <td colspan="2" style="padding:12px 0;border-bottom:1px solid #D9C7AC;">
-      <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B655C;margin-bottom:4px;">' . $label . '</div>
-      <div style="font-family:Arial,sans-serif;font-size:14px;color:#2B1F18;line-height:1.6;">' . nl2br($value) . '</div>
+    <td colspan="2" style="padding:12px 0;border-bottom:1px solid #BFE8F3;">
+      <div style="font-family:Arial,sans-serif;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;margin-bottom:4px;">' . $label . '</div>
+      <div style="font-family:Arial,sans-serif;font-size:14px;color:#1c1c1c;line-height:1.6;">' . nl2br($value) . '</div>
     </td>
   </tr>';
 }
 
 $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
-<body style="margin:0;padding:0;background:#FAFAFA;font-family:Arial,sans-serif;">
-  <table width="100%" cellpadding="0" cellspacing="0" style="background:#FAFAFA;padding:40px 0;">
+<body style="margin:0;padding:0;background:#FCFCFA;font-family:Arial,sans-serif;">
+  <table width="100%" cellpadding="0" cellspacing="0" style="background:#FCFCFA;padding:40px 0;">
     <tr><td align="center">
-      <table width="580" cellpadding="0" cellspacing="0" style="background:#FFFFFF;max-width:580px;width:100%;border:1px solid #D9C7AC;">
+      <table width="580" cellpadding="0" cellspacing="0" style="background:#FFFFFF;max-width:580px;width:100%;border:1px solid #BFE8F3;">
 
         <!-- Header -->
-        <tr><td style="background:#0A2F3A;padding:24px 40px;">
-          <p style="margin:0;font-family:Arial,sans-serif;font-weight:800;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:#F6F1E6;">MY NEST CHAPTER</p>
-        </td></tr>
+        <tr><td style="background:#FFF1ED;padding:22px 40px;text-align:center;border-bottom:3px solid #F49B8F;"><img src="https://mynestchapter.com/assets/images/email/my-nest-chapter-logo.jpg" width="240" alt="My Nest Chapter" style="display:inline-block;width:240px;max-width:100%;height:auto;"></td></tr>
 
         <!-- Hero -->
         <tr><td style="padding:40px 40px 28px;">
-          <p style="font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#2B1F18;margin:0 0 6px;">' . $saleTitle . '</p>
-          ' . ($saleDateFmt ? '<p style="font-family:Arial,sans-serif;font-size:13px;color:#6B655C;margin:0 0 28px;">' . $saleDateFmt . '</p>' : '') . '
-          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 28px;">Here&rsquo;s a record of your sale: what you earned, where things went, and what you learned. Keep this somewhere you can find it.</p>
+          <p style="font-family:Georgia,serif;font-size:24px;font-weight:bold;color:#1c1c1c;margin:0 0 6px;">' . $saleTitle . '</p>
+          ' . ($saleDateFmt ? '<p style="font-family:Arial,sans-serif;font-size:13px;color:#1c1c1c;margin:0 0 28px;">' . $saleDateFmt . '</p>' : '') . '
+          <p style="font-family:Arial,sans-serif;font-size:15px;color:#1c1c1c;line-height:1.7;margin:0 0 28px;">Here&rsquo;s a record of your sale: what you earned, where things went, and what you learned. Keep this somewhere you can find it.</p>
         </td></tr>
 
         <!-- Numbers -->
         <tr><td style="padding:0 40px 28px;">
           <table width="100%" cellpadding="0" cellspacing="0">
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;">
-                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B655C;">Total earned</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;">
+                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;">Total earned</span>
               </td>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;text-align:right;">
-                <span style="font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#A35E33;">$' . $totalEarned . '</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;text-align:right;">
+                <span style="font-family:Georgia,serif;font-size:22px;font-weight:bold;color:#1c1c1c;">$' . $totalEarned . '</span>
               </td>
             </tr>
             ' . $goalRow . '
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;">
-                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B655C;">Items</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;">
+                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;">Items</span>
               </td>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;text-align:right;">
-                <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#2B1F18;">' . $totalItems . ' total &nbsp;&middot;&nbsp; ' . $garageSaleItems . ' for sale &nbsp;&middot;&nbsp; ' . $onlineItems . ' online &nbsp;&middot;&nbsp; ' . $donateItems . ' donated</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;text-align:right;">
+                <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#1c1c1c;">' . $totalItems . ' total &nbsp;&middot;&nbsp; ' . $garageSaleItems . ' for sale &nbsp;&middot;&nbsp; ' . $onlineItems . ' online &nbsp;&middot;&nbsp; ' . $donateItems . ' donated</span>
               </td>
             </tr>
             <tr>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;">
-                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#6B655C;">Transactions</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;">
+                <span style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;">Transactions</span>
               </td>
-              <td style="padding:10px 0;border-bottom:1px solid #D9C7AC;text-align:right;">
-                <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#2B1F18;">' . $totalTx . '</span>
+              <td style="padding:10px 0;border-bottom:1px solid #BFE8F3;text-align:right;">
+                <span style="font-family:Arial,sans-serif;font-size:15px;font-weight:700;color:#1c1c1c;">' . $totalTx . '</span>
               </td>
             </tr>
           </table>
@@ -113,7 +111,7 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
 
         <!-- Leftovers + Lessons -->
         <tr><td style="padding:0 40px 28px;">
-          <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#A35E33;margin:0 0 12px;">What Happens Next</p>
+          <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1.5px;color:#1c1c1c;margin:0 0 12px;">What Happens Next</p>
           <table width="100%" cellpadding="0" cellspacing="0">
             ' . wrapRow('Donating', $donate) . '
             ' . wrapRow('Selling online', $sellOnline) . '
@@ -126,22 +124,22 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
         <!-- Purpose -->
         ' . ($moneyPurpose ? '
         <tr><td style="padding:0 40px 28px;">
-          <div style="background:#D9C7AC;padding:20px 24px;">
-            <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#A35E33;margin:0 0 6px;">What the money is for</p>
-            <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.6;margin:0;">' . $moneyPurpose . '</p>
+          <div style="background:#BFE8F3;padding:20px 24px;">
+            <p style="font-family:Arial,sans-serif;font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:1px;color:#1c1c1c;margin:0 0 6px;">What the money is for</p>
+            <p style="font-family:Arial,sans-serif;font-size:15px;color:#1c1c1c;line-height:1.6;margin:0;">' . $moneyPurpose . '</p>
           </div>
         </td></tr>' : '') . '
 
         <!-- Sign off -->
         <tr><td style="padding:0 40px 40px;">
-          <p style="font-family:Arial,sans-serif;font-size:15px;color:#2B1F18;line-height:1.7;margin:0 0 8px;">Every item sorted, priced and moved out the door. Here&rsquo;s to your next chapter.</p>
-          <p style="font-family:Arial,sans-serif;font-size:14px;color:#6B655C;margin:0;">Cece</p>
+          <p style="font-family:Arial,sans-serif;font-size:15px;color:#1c1c1c;line-height:1.7;margin:0 0 8px;">Every item sorted, priced and moved out the door. Here&rsquo;s to your next chapter.</p>
+          <p style="font-family:Arial,sans-serif;font-size:14px;color:#1c1c1c;margin:0;">Cece</p>
         </td></tr>
 
         <!-- Footer -->
-        <tr><td style="padding:20px 40px;border-top:1px solid #D9C7AC;">
-          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;color:#6B655C;line-height:1.6;">
-            You\'re receiving this because you used the Garage Sale Planner at <a href="https://mynestchapter.com" style="color:#6B655C;">mynestchapter.com</a>
+        <tr><td style="padding:20px 40px;border-top:1px solid #BFE8F3;">
+          <p style="margin:0;font-family:Arial,sans-serif;font-size:12px;color:#1c1c1c;line-height:1.6;">
+            You\'re receiving this because you used the Garage Sale Planner at <a href="https://mynestchapter.com" style="color:#1c1c1c;">mynestchapter.com</a>
           </p>
         </td></tr>
 

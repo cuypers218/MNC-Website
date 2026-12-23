@@ -67,3 +67,13 @@
 @media (max-width:560px){
   .s-grid li,.s-grid-small li{flex-basis:100%}
 }
+
+/* Freebies page (Dec 2026): cards use Cece's tall Pinterest pins */
+.f-grid li{flex:0 1 calc((100% - 72px)/4)}
+.f-grid .s-card img{aspect-ratio:2/3}
+.f-kind{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+.f-more{max-width:720px;margin:48px auto 0;text-align:center;background:#EAF7FA;border:1.5px solid #BFE8F3;border-radius:20px;padding:28px 28px 32px}
+.f-more h2{font-size:1.5rem;margin:0 0 10px}
+.f-more p{margin:0 0 18px;line-height:1.6}
+@media (max-width:980px){.f-grid li{flex-basis:calc((100% - 24px)/2)}}
+@media (max-width:560px){.f-grid li{flex-basis:100%}}
