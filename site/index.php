@@ -174,6 +174,15 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <a class="product" href="<?= $shop ?>goals-habits">
           <div class="p-txt"><h3>Empty Nest Goals &amp; Habits Bundle</h3><p>What do you want your days to look like now?</p><p class="p-go"><span class="p-price">$17.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
+        <a class="product" href="<?= $shop ?>room-rental">
+          <div class="p-txt"><h3>The Room Rental Guide</h3><p>For when you&rsquo;re ready to share your home, for a little company or a little extra income.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
+        <a class="product" href="<?= $shop ?>weekend-jar">
+          <div class="p-txt"><h3>The Weekend Idea Jar</h3><p>Two jars of weekend ideas, one for going out and one for staying in.</p><p class="p-go"><span class="p-price">$7.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
+        <a class="product" href="<?= $shop ?>when-your-house-gets-quiet">
+          <div class="p-txt"><h3>When Your House Gets Quiet</h3><p>A gentle support workbook for the harder days of the empty nest.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
       </div>
     </div>
   </section>
