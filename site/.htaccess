@@ -31,17 +31,24 @@ RewriteRule ^downloads/someday-companion\.pdf$ - [F,L]
 RewriteRule ^about(\.php)?/?$ /#about [R=301,NE,L]
 
 # Pages whose job the home page does now
-RewriteRule ^(start-here|connect|blog|blog-post|freebies|resources|coloring|nest-type)(\.php)?/?$ / [R=301,L]
-RewriteRule ^blog/[a-z0-9-]+/?$ / [R=301,L]
+RewriteRule ^(start-here|connect|blog-post|resources|nest-type)(\.php)?/?$ / [R=301,L]
+RewriteRule ^blog\.php$ /blog [R=301,L]
+RewriteRule ^coloring(\.php)?/?$ /freebies [R=301,L]
 
 # The Shop has its own readable pages here (Dec 2026). Buying still happens in the Hub.
 RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits)/?$ shop-page.php?item=$1 [L]
 RewriteRule ^shop/?$ shop-page.php [L]
 
 # Articles (Dec 2026): public pages that answer real questions. The words live in includes/articles-data.php.
-RewriteRule ^articles/([a-z0-9-]+)/?$ article-page.php?a=$1 [L]
-RewriteRule ^articles/?$ article-page.php [L]
-RewriteRule ^article-page\.php$ /articles [R=301,L]
+# Dec 2026: "Articles" became the Blog. Old /articles addresses (pins, Google) forward to /blog.
+RewriteRule ^blog/feed\.json$ blog-feed.php [L]
+RewriteRule ^blog/([a-z0-9-]+)/?$ article-page.php?a=$1 [L]
+RewriteRule ^blog/?$ article-page.php [L]
+RewriteRule ^articles/([a-z0-9-]+)/?$ /blog/$1 [R=301,L]
+RewriteRule ^articles/?$ /blog [R=301,L]
+RewriteRule ^article-page\.php$ /blog [R=301,L]
+# Freebies page (Dec 2026)
+RewriteRule ^freebies(\.php)?/?$ freebies-page.php [L]
 RewriteRule ^shop/cooking-for-one/?$ /shop/cooking [R=301,L]
 RewriteRule ^shop/goal-habit-tracker/?$ /shop/goals-habits [R=301,L]
 RewriteRule ^workbook(\.php)?/?$ /shop/workbook [R=301,L]
@@ -59,7 +66,7 @@ RewriteRule ^(login|register|forgot-password|reset-password|dashboard|6pm-cheat-
 
 # The old site's "6pm Experience" page (retired Dec 21 2026): old pins and links go to the 6pm article.
 # Runs before the "file exists" rule, so the leftover files on the server can't be served.
-RewriteRule ^6pm-experience(/.*)?$ /articles/what-to-do-at-6pm-when-the-house-goes-quiet [R=301,L]
+RewriteRule ^6pm-experience(/.*)?$ /blog/what-to-do-at-6pm-when-the-house-goes-quiet [R=301,L]
 
 # If the file or directory exists, serve it directly
 RewriteCond %{REQUEST_FILENAME} -f [OR]

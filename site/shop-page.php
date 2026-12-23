@@ -82,18 +82,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
-    <nav class="top-nav" aria-label="Main">
-      <a class="nav-link hide-sm" href="/shop">Shop</a>
-      <a class="nav-link hide-sm" href="/articles">Articles</a>
-      <a class="nav-link hide-sm" href="/#about">About me</a>
-      <a class="nav-link" href="<?= $hub ?>?mode=login">Log in</a>
-      <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
-    </nav>
-  </div>
-</header>
+<?php $navCurrent = 'shop'; $navHub = $hub; require __DIR__ . '/includes/site-nav.php'; ?>
 
 <main id="main">
 <?php if (!$p): ?>
@@ -179,7 +168,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/articles">Articles</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
 </footer>
 </body>

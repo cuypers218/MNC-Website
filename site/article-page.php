@@ -1,5 +1,5 @@
 <?php
-// Articles on the website (Dec 2026): the list (/articles) and each article (/articles/<name>).
+// The Blog on the website (Dec 2026, was "Articles"): the list (/blog) and each post (/blog/<name>).
 // Same look as the Shop pages. The words live in includes/articles-data.php.
 require __DIR__ . '/includes/articles-data.php';
 
@@ -7,14 +7,14 @@ $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
 $slug = isset($_GET['a']) && is_string($_GET['a']) ? $_GET['a'] : '';
 $a    = $articles[$slug] ?? null;
-if ($slug !== '' && !$a) { header('Location: /articles', true, 301); exit; }
+if ($slug !== '' && !$a) { header('Location: /blog', true, 301); exit; }
 
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 function nice_date($d) { return date('F j, Y', strtotime($d)); }
 $img = '/assets/images/';
 
 if ($a) {
-  $url   = "$site/articles/$slug";
+  $url   = "$site/blog/$slug";
   $title = $a['seo_title'] . ' | My Nest Chapter';
   $desc  = $a['desc'];
   $share = $site . $img . $a['image'];
@@ -25,17 +25,17 @@ if ($a) {
      'publisher' => ['@type' => 'Organization', 'name' => 'My Nest Chapter', 'url' => "$site/"]],
     ['@type' => 'BreadcrumbList', 'itemListElement' => [
       ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "$site/"],
-      ['@type' => 'ListItem', 'position' => 2, 'name' => 'Articles', 'item' => "$site/articles"],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => 'Blog', 'item' => "$site/blog"],
       ['@type' => 'ListItem', 'position' => 3, 'name' => $a['seo_title'], 'item' => $url]]],
   ]];
 } else {
-  $url   = "$site/articles";
-  $title = 'Articles: real evenings, real questions, from a solo mom in the empty nest | My Nest Chapter';
+  $url   = "$site/blog";
+  $title = 'The My Nest Chapter Blog: real evenings, real questions, from a solo mom in the empty nest | My Nest Chapter';
   $desc  = 'What I tried in my own next chapter after my kids moved out, written down for single and solo moms in the empty nest. From Cece.';
   $share = "$site/assets/images/cece-writing.jpg";
   $items = []; $n = 0;
-  foreach ($articles as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/articles/$k", 'name' => $x['seo_title']];
-  $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Articles', 'itemListElement' => $items];
+  foreach ($articles as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/blog/$k", 'name' => $x['seo_title']];
+  $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Blog', 'itemListElement' => $items];
 }
 ?><!DOCTYPE html>
 <html lang="en" data-lead="blush">
@@ -45,7 +45,7 @@ if ($a) {
 <title><?= e($title) ?></title>
 <meta name="description" content="<?= e($desc) ?>">
 <link rel="canonical" href="<?= e($url) ?>">
-<meta property="og:title" content="<?= e($a ? $a['seo_title'] : 'Articles') ?>">
+<meta property="og:title" content="<?= e($a ? $a['seo_title'] : 'The My Nest Chapter Blog') ?>">
 <meta property="og:description" content="<?= e($desc) ?>">
 <meta property="og:url" content="<?= e($url) ?>">
 <meta property="og:image" content="<?= e($share) ?>">
@@ -66,33 +66,22 @@ if ($a) {
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="top">
-  <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
-    <nav class="top-nav" aria-label="Main">
-      <a class="nav-link hide-sm" href="/shop">Shop</a>
-      <a class="nav-link hide-sm" href="/articles"<?= $a ? '' : ' aria-current="page"' ?>>Articles</a>
-      <a class="nav-link hide-sm" href="/#about">About me</a>
-      <a class="nav-link" href="<?= $hub ?>?mode=login">Log in</a>
-      <a class="btn btn-sm" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join the Hub</a>
-    </nav>
-  </div>
-</header>
+<?php $navCurrent = 'blog'; $navHub = $hub; require __DIR__ . '/includes/site-nav.php'; ?>
 
 <main id="main">
 <?php if (!$a): ?>
 
   <section class="s-head">
     <div class="wrap">
-      <h1>Articles</h1>
+      <h1>Blog</h1>
       <p>What I tried in my own next chapter after my kids moved out, written down for the moms who are where I was.</p>
     </div>
   </section>
-  <section class="a-list" aria-label="All articles">
+  <section class="a-list" aria-label="All blog posts">
     <div class="wrap">
       <ul class="a-cards">
       <?php foreach ($articles as $k => $x): ?>
-        <li><a class="a-card" href="/articles/<?= e($k) ?>">
+        <li><a class="a-card" href="/blog/<?= e($k) ?>">
           <img src="<?= $img . e($x['image']) ?>" alt="" width="<?= (int)$x['image_w'] ?>" height="<?= (int)$x['image_h'] ?>" loading="lazy">
           <span class="a-card-txt">
             <h2><?= e($x['title']) ?></h2>
@@ -109,7 +98,7 @@ if ($a) {
 
   <article class="a-item">
     <div class="wrap">
-      <p class="s-back"><a href="/articles"><span aria-hidden="true">&larr;</span> All articles</a></p>
+      <p class="s-back"><a href="/blog"><span aria-hidden="true">&larr;</span> All blog posts</a></p>
       <header class="a-head">
         <h1><?= e($a['title']) ?></h1>
         <p class="a-dek"><?= e($a['dek']) ?></p>
@@ -140,7 +129,7 @@ if ($a) {
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/articles">Articles</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
 </footer>
 </body>
