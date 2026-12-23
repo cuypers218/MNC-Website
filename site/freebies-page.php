@@ -7,6 +7,7 @@ $hub  = 'https://hub.mynestchapter.com/';
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 $u = fn($c) => $hub . '?utm_source=mynestchapter&utm_medium=freebies-page&utm_campaign=' . $c;
 $free = [
+  ['nest-is-empty', 'The Nest Is Empty. Your Life Isn\'t.', 'Book', 'My little book about the first months after the last one moved out, and everything I tried after. Read it free in my Hub, one chapter at a time, in any order.', 'Read it free in the Hub', $u('nest-is-empty-book')],
   ['nester-quiz', 'What Kind of Nester Are You?', 'Quiz', 'A two-minute quiz. Not a personality test, just a way to see where you\'re at right now.', 'Take the quiz', '/nester-quiz'],
   ['6pm-cheat-sheet', 'The 6pm Cheat Sheet', 'Printable', 'The 6pm hour is the hardest part of the day. Nobody tells you that until you\'re already in it. Seven things that helped me get through it.', 'Get it free in the Hub', $u('6pm-cheat-sheet')],
   ['someday-list', 'The Someday List Builder', 'Tool', 'That list in your head of things you\'ve been saying you\'ll do someday. This is where you write them down. It takes five minutes.', 'Build your list', '/widgets/someday-list/'],
@@ -17,7 +18,7 @@ $free = [
 ];
 $url = "$site/freebies";
 $title = 'Free printables, a quiz and coloring pages for empty nest moms | My Nest Chapter';
-$desc = 'Free things Cece made for single and solo moms in the empty nest: the 6pm Cheat Sheet, a quiz, coloring pages, stickers, a Someday List and more.';
+$desc = 'Free things Cece made for single and solo moms in the empty nest: her book The Nest Is Empty, the 6pm Cheat Sheet, a quiz, coloring pages, stickers, a Someday List and more.';
 $items = []; $n = 0;
 foreach ($free as $f) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'name' => $f[1]];
 $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Freebies', 'itemListElement' => $items];
