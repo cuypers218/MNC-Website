@@ -207,6 +207,7 @@ $products = [
       'My Sewing Studio, 24 pages: plan your supplies and spending, practice stitches right on the page, and keep a record of everything you make',
       'Digital Edition: read on screen and type right into My Sewing Studio',
       'Print Edition: ink-friendly pages to print and fill in by hand',
+      'Sew with me, inside your Hub: the fabric bookmark one step at a time, read aloud, with a place to ask questions as you go',
     ],
     'after' => 'Download both versions right after checkout. They stay in My Library.',
     'cover' => 'discover-sewing-cover.webp',
