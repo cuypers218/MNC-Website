@@ -1,5 +1,6 @@
 <?php
-// The Hub Shop products, with the same words and prices as the Hub (copied Dec 10, 2026; three added Dec 23).
+// The Hub Shop products, with the same words and prices as the Hub (copied Dec 10, 2026; three added Dec 23;
+// My Year, My Way added Dec 23). GOLD STANDARD: every Hub product is added here in the same release.
 // When a price or description changes in the Hub, change it here too.
 $products = [
   'garage-sale' => [
@@ -49,6 +50,7 @@ $products = [
       'Writing it down came first. Planning one of them came next. That\'s what the Companion is for.',
     ],
     'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
       'The paid follow-up to the free Someday List Builder',
       'More room to plan out what\'s next on your list',
       'Digital Edition, an interactive fillable PDF: type your answers and tick the boxes right on your phone, tablet or computer.',
@@ -57,18 +59,20 @@ $products = [
     'after' => 'Download both versions right after checkout. They stay in My Library.',
   ],
   'workbook' => [
-    'title' => 'Now What? Workbook', 'price' => '9.99', 'label' => '$9.99', 'format' => 'PDF',
+    'title' => 'Now What? Workbook', 'price' => '9.99', 'label' => '$9.99', 'format' => 'PDF: digital + print',
     'moment' => 'Solo mom. Empty nest. Now what?',
     'note' => [
       'When my Gabby left, I didn\'t know where to start, and I had no one to talk to.',
       'This workbook is where I started. Writing it out, one page at a time, and looking at what I wanted next.',
     ],
     'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
       'Book 1 of Reclaiming You: Acknowledging the Shift',
       'Activities like What Survived, What Got Buried and Your Core Values',
-      'A PDF you download here, also sold in paperback on Amazon',
+      'Digital Edition, an interactive fillable PDF: type your answers right on your phone, tablet or computer.',
+      'Print Edition PDF: print it and write by hand. It\'s also sold as a paperback on Amazon.',
     ],
-    'after' => 'Download it right after checkout. It stays in My Library.',
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
   ],
   'goals-habits' => [
     'title' => 'Empty Nest Goals & Habits Bundle', 'price' => '17.99', 'label' => '$17.99', 'format' => 'PDF bundle + online tracker',
@@ -139,6 +143,7 @@ $products = [
       'You can do one page, a few pages, or circle back later. There is no right pace.',
     ],
     'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
       'Short pages you can do one at a time: an Emotional Check-In, What Feels Hard Today, When I Feel Overwhelmed, Small Comforts for Today, My Support System, A Simple Reach-Out Plan and more.',
       'Digital Edition, an interactive fillable PDF: type and tap your answers right on your phone, tablet or computer.',
       'Print Edition PDF: print it and fill it in by hand.',
@@ -147,5 +152,26 @@ $products = [
     'cover' => 'when-your-house-gets-quiet-cover.webp',
     'screenshot' => 'when-your-house-gets-quiet-look-inside.webp',
     'screen' => 'The Emotional Check-In page from the Digital Edition',
+  ],
+  'my-year-my-way' => [
+    'title' => 'My Year, My Way', 'price' => '5.99', 'label' => '$5.99', 'format' => 'PDF: digital + print',
+    'moment' => 'A whole year of pages that are about you, not anyone else\'s schedule.',
+    'note' => [
+      'I made this for 2027: a place for my goals, the things I\'m grateful for, and the small daily rhythms that make a week feel like mine.',
+      'The daily pages have no dates printed on them, so you can start on any day of the year.',
+    ],
+    'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
+      'My 2027 Vision, 2027 Goals & Intentions, and a full 2027 calendar',
+      'Daily pages: My Day, My Morning Rhythm, Evening Reflection and a Daily Gratitude Journal',
+      'Trackers for habits, mood and energy, water, meals, movement, sleep and screen time',
+      'My People, How I\'m Really Doing, My Month, and a Year-End Reflection with Possibilities for 2028',
+      'Digital Edition, an interactive fillable PDF: type and tap right on your phone, tablet or computer',
+      'Print Edition PDF: print the pages you want and fill them in by hand',
+    ],
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
+    'cover' => 'my-year-my-way-cover.webp',
+    'screenshot' => 'my-year-my-way-look-inside.webp',
+    'screen' => 'The My Day page from the Digital Edition',
   ],
 ];
