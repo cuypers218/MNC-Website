@@ -192,4 +192,41 @@ $products = [
     'screenshot' => 'my-year-my-way-look-inside.webp',
     'screen' => 'The My Day page from the Digital Edition',
   ],
+  'discover-sewing' => [
+    'title' => 'Discover Sewing', 'price' => '8.99', 'label' => '$8.99', 'format' => 'PDF: digital + print',
+    'moment' => 'One little stitch. One new possibility.',
+    'note' => [
+      'I made this for the hobby that kept getting pushed to later. You can start with a needle, thread and a scrap of fabric. A sewing machine can come later.',
+      'Pick one project you would use, like a bookmark, a set of coasters or a zipper pouch, and learn what that project needs. Nothing more.',
+    ],
+    'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
+      'Beginner Guide, 22 pages: tools, fabric, hand stitches and machine basics, one lesson at a time',
+      'Project & Pattern Book, 29 pages: 12 projects, from a felt winter house and a fabric bookmark to a zipper pouch and a pocket tote bag',
+      '12 full-size printable patterns, one file per project, so you print only what you\'re making',
+      'My Sewing Studio, 24 pages: plan your supplies and spending, practice stitches right on the page, and keep a record of everything you make',
+      'Digital Edition: read on screen and type right into My Sewing Studio',
+      'Print Edition: ink-friendly pages to print and fill in by hand',
+    ],
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
+    'cover' => 'discover-sewing-cover.webp',
+    'screenshot' => 'discover-sewing-look-inside.webp',
+    'screen' => 'Project 01 from the Project & Pattern Book: the felt winter house keepsake',
+  ],
 ];
+
+// The Shop's aisles, the same four as the Hub Shop. Every product sits in exactly one.
+$shop_categories = [
+  'workbooks' => ['name' => 'Workbooks', 'line' => 'Pages to think, write and figure out what comes next.',
+    'slugs' => ['workbook', 'someday-companion', 'when-your-house-gets-quiet']],
+  'everyday-living' => ['name' => 'Everyday Living', 'line' => 'For your meals, your weekends, your habits and the year ahead.',
+    'slugs' => ['my-year-my-way', 'goals-habits', 'cooking', 'weekend-jar']],
+  'home-and-money' => ['name' => 'Home & Money', 'line' => 'Your space, your things, and a little extra money.',
+    'slugs' => ['garage-sale', 'room-rental']],
+  'hobbies-and-crafts' => ['name' => 'Hobbies & Crafts', 'line' => 'Something new to make with your own hands.',
+    'slugs' => ['beautiful-seasons', 'discover-sewing']],
+];
+// Anything not placed above still shows, under More.
+$placed = array_merge(...array_map(fn($c) => $c['slugs'], array_values($shop_categories)));
+$unplaced = array_values(array_diff(array_keys($products), $placed));
+if ($unplaced) $shop_categories['more'] = ['name' => 'More', 'line' => '', 'slugs' => $unplaced];

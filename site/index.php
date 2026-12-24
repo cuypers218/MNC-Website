@@ -189,6 +189,9 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <a class="product" href="<?= $shop ?>my-year-my-way">
           <div class="p-txt"><h3>My Year, My Way</h3><p>A 2027 planner for goals, gratitude and small daily rhythms.</p><p class="p-go"><span class="p-price">$5.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
+        <a class="product" href="<?= $shop ?>discover-sewing">
+          <div class="p-txt"><h3>Discover Sewing</h3><p>A beginner sewing set with 12 projects, full-size patterns and My Sewing Studio.</p><p class="p-go"><span class="p-price">$8.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
       </div>
     </div>
   </section>

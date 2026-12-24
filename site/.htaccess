@@ -36,7 +36,7 @@ RewriteRule ^blog\.php$ /blog [R=301,L]
 RewriteRule ^coloring(\.php)?/?$ /freebies [R=301,L]
 
 # The Shop has its own readable pages here (Dec 2026). Buying still happens in the Hub.
-RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits|room-rental|weekend-jar|when-your-house-gets-quiet|my-year-my-way|beautiful-seasons)/?$ shop-page.php?item=$1 [L]
+RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits|room-rental|weekend-jar|when-your-house-gets-quiet|my-year-my-way|beautiful-seasons|discover-sewing)/?$ shop-page.php?item=$1 [L]
 RewriteRule ^shop/?$ shop-page.php [L]
 
 # Articles (Dec 2026): public pages that answer real questions. The words live in includes/articles-data.php.

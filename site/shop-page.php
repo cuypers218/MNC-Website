@@ -37,8 +37,8 @@ if ($p) {
   ]];
 } else {
   $url   = "$site/shop";
-  $title = 'The Shop: planners and workbooks for solo empty nesters | My Nest Chapter';
-  $desc  = 'Planners, workbooks and tools Cece made for single and solo moms in the empty nest chapter, from $4.99.';
+  $title = 'The Shop: workbooks, everyday tools and hobby books for solo empty nesters | My Nest Chapter';
+  $desc  = 'Workbooks, everyday tools, home and money guides, and hobby books like Discover Sewing, made by Cece for single and solo moms in the empty nest chapter, from $4.99.';
   $share = "$site/assets/images/cece-writing.jpg";
   $items = []; $n = 0;
   foreach ($products as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $x['title']];
@@ -75,7 +75,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=3">
+<link rel="stylesheet" href="/assets/css/shop.css?v=4">
 <script src="/assets/js/home.js?v=20261207b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -95,7 +95,18 @@ function card($k, $x, $img, $h = 'h2') { ?>
   </section>
   <section class="s-list" aria-label="Products">
     <div class="wrap">
-      <ul class="s-grid"><?php foreach ($products as $k => $x) card($k, $x, $img); ?></ul>
+      <nav class="s-aisles" aria-label="Shop categories">
+        <?php foreach ($shop_categories as $cid => $c): ?><a href="#<?= e($cid) ?>"><?= e($c['name']) ?></a><?php endforeach; ?>
+      </nav>
+      <?php foreach ($shop_categories as $cid => $c): ?>
+      <section class="s-aisle" id="<?= e($cid) ?>" aria-labelledby="<?= e($cid) ?>-h">
+        <div class="s-aisle-head">
+          <h2 id="<?= e($cid) ?>-h"><?= e($c['name']) ?></h2>
+          <?php if ($c['line'] !== ''): ?><p><?= e($c['line']) ?></p><?php endif; ?>
+        </div>
+        <ul class="s-grid"><?php foreach ($c['slugs'] as $k) if (isset($products[$k])) card($k, $products[$k], $img, 'h3'); ?></ul>
+      </section>
+      <?php endforeach; ?>
     </div>
   </section>
 
