@@ -153,6 +153,24 @@ $products = [
     'screenshot' => 'when-your-house-gets-quiet-look-inside.webp',
     'screen' => 'The Emotional Check-In page from the Digital Edition',
   ],
+  'beautiful-seasons' => [
+    'title' => 'Beautiful Seasons Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'moment' => 'Sometimes you feel like coloring because you can.',
+    'note' => [
+      'I personally love coloring, and I hope you\'ll enjoy these seasonal images as much as I do.',
+      'There\'s coffee in a snowy gazebo, a flower stand with a bicycle out front, a chair by the lake, and a covered bridge in the fall. Start with your favorite.',
+    ],
+    'inside' => [
+      '20 full-page scenes, five each for winter, spring, summer, and fall',
+      'Clear lines and big open spaces to color',
+      'Letter size (8.5 x 11), ready to print at home',
+      'Print any page again, as many times as you like, for yourself',
+    ],
+    'after' => 'Download it right after checkout. It stays in My Library.',
+    'cover' => 'beautiful-seasons-cover.webp',
+    'screenshot' => 'beautiful-seasons-look-inside.webp',
+    'screen' => 'Four of the 20 pages, one from each season: a winter window seat, a spring picnic, a summer sundae shop, and a fall fire',
+  ],
   'my-year-my-way' => [
     'title' => 'My Year, My Way', 'price' => '5.99', 'label' => '$5.99', 'format' => 'PDF: digital + print',
     'moment' => 'A whole year of pages that are about you, not anyone else\'s schedule.',

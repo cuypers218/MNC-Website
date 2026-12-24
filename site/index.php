@@ -183,6 +183,9 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <a class="product" href="<?= $shop ?>when-your-house-gets-quiet">
           <div class="p-txt"><h3>When Your House Gets Quiet</h3><p>A gentle support workbook for the harder days of the empty nest.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
+        <a class="product" href="<?= $shop ?>beautiful-seasons">
+          <div class="p-txt"><h3>Beautiful Seasons Coloring Book</h3><p>Twenty cozy scenes to print and color, from a snowy cabin to a camper in the woods.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
         <a class="product" href="<?= $shop ?>my-year-my-way">
           <div class="p-txt"><h3>My Year, My Way</h3><p>A 2027 planner for goals, gratitude and small daily rhythms.</p><p class="p-go"><span class="p-price">$5.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
