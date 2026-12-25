@@ -14,8 +14,8 @@ $img = '/assets/images/shop/';
 
 if ($p) {
   $url   = "$site/shop/$slug";
-  $title = $p['title'] . ' (' . $p['label'] . ') | My Nest Chapter';
-  $desc  = $p['moment'] . ' ' . $p['title'] . ', ' . $p['label'] . ', for solo moms in the empty nest chapter.';
+  $title = $p['seo_title'] ?? $p['title'] . ' (' . $p['label'] . ') | My Nest Chapter';
+  $desc  = $p['seo_desc'] ?? $p['moment'] . ' ' . $p['title'] . ', ' . $p['label'] . ', for solo moms in the empty nest chapter.';
   $share = $site . $img . $slug . '.webp';
   $ld = ['@context' => 'https://schema.org', '@graph' => [
     ['@type' => 'Product', 'name' => $p['title'], 'description' => implode(' ', $p['note']), 'image' => $share, 'url' => $url,
