@@ -2,7 +2,7 @@
 // Homepage (launched Nov 16 2026): warm white page with flowing coral bands.
 // Coral leads; lagoon and raspberry are small sparkle pops.
 // Story order, top to bottom: who I am -> what's possible -> where it lives (the Hub)
-// -> things I made -> my story -> your next step.
+// -> my story -> one free thing to start -> things I made -> your next step. Questions live on /questions.
 $hub = 'https://hub.mynestchapter.com/';
 $login = $hub . '?mode=login';
 require __DIR__ . '/includes/shop-data.php'; // the four Shop categories shown under "Things I made"
@@ -29,8 +29,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
  {"@type":"Organization","@id":"https://mynestchapter.com/#org","name":"My Nest Chapter","url":"https://mynestchapter.com/","logo":"https://mynestchapter.com/assets/images/apple-touch-icon.png","email":"cece@mynestchapter.com","founder":{"@type":"Person","name":"Cece"}},
- {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."},
- {"@type":"FAQPage","@id":"https://mynestchapter.com/#faq","mainEntity":[{"@type": "Question", "name": "What is My Nest Chapter?", "acceptedAnswer": {"@type": "Answer", "text": "A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Single and solo moms whose kids have grown up and moved out, and who are wondering what's next."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Joining the Hub is free, and no card is needed. The planners and workbooks in the Shop cost money, and each one shows its price."}}, {"@type": "Question", "name": "What can I do in the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "Plan your weekends on a calendar, write in a journal, keep your contacts, try the freebies, and talk things over in The Living Room with women in this same chapter."}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Hub opens in the web browser on your phone, tablet, or computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "I'm Cece. I raised my kids mostly on my own. When they grew up and moved out, I didn't know what was next, so I made a place with everything I wanted back then."}}]}
+ {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
 ]}
 </script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=12">
@@ -110,6 +109,24 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <?php include __DIR__ . '/includes/hub-inside.php'; ?>
   </section>
 
+  <!-- 4. My story -->
+  <section class="about" id="about" aria-labelledby="about-h">
+    <span class="splash sp-3" aria-hidden="true"></span>
+    <div class="wrap about-in">
+      <div class="about-side">
+        <p class="script label">About me</p>
+        <h2 id="about-h">Hi, I&rsquo;m Cece.</h2>
+        <figure class="about-photo"><img src="/assets/images/cece-portrait.jpg" alt="Portrait of Cece, with her red hair pinned up and her glasses on" width="640" height="800" loading="lazy"></figure>
+      </div>
+      <div class="about-copy">
+        <p>I raised my kids mostly on my own. When they grew up and moved out, I didn&rsquo;t know what to do with myself. I didn&rsquo;t know who I was anymore, and I didn&rsquo;t know what was next.</p>
+        <p class="about-turn">Then it dawned on me. Everything was possible.</p>
+        <p>I don&rsquo;t want other single moms to be left wondering where to start after their kids leave. So I made a place with everything I wanted back then, all in one spot, to help you start on your next possibility.</p>
+        <p class="script sign">Cece</p>
+      </div>
+    </div>
+  </section>
+
   <!-- 3b. One freebie to start with -->
   <section class="free-pick" aria-labelledby="someday-h">
     <div class="wrap">
@@ -127,24 +144,6 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
           </div>
         </div>
       </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 4. My story -->
-  <section class="about" id="about" aria-labelledby="about-h">
-    <span class="splash sp-3" aria-hidden="true"></span>
-    <div class="wrap about-in">
-      <div class="about-side">
-        <p class="script label">About me</p>
-        <h2 id="about-h">Hi, I&rsquo;m Cece.</h2>
-        <figure class="about-photo"><img src="/assets/images/cece-portrait.jpg" alt="Portrait of Cece, with her red hair pinned up and her glasses on" width="640" height="800" loading="lazy"></figure>
-      </div>
-      <div class="about-copy">
-        <p>I raised my kids mostly on my own. When they grew up and moved out, I didn&rsquo;t know what to do with myself. I didn&rsquo;t know who I was anymore, and I didn&rsquo;t know what was next.</p>
-        <p class="about-turn">Then it dawned on me. Everything was possible.</p>
-        <p>I don&rsquo;t want other single moms to be left wondering where to start after their kids leave. So I made a place with everything I wanted back then, all in one spot, to help you start on your next possibility.</p>
-        <p class="script sign">Cece</p>
       </div>
     </div>
   </section>
@@ -174,39 +173,6 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
     </div>
   </section>
 
-  <!-- 5b. Plain questions and answers: for readers, search engines and AI tools -->
-  <section class="faq" id="questions" aria-labelledby="faq-h">
-    <div class="wrap">
-      <h2 id="faq-h">Questions you might have.</h2>
-      <div class="faq-grid">
-        <div class="faq-item">
-          <h3>What is My Nest Chapter?</h3>
-          <p>A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what&rsquo;s possible.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Who is it for?</h3>
-          <p>Single and solo moms whose kids have grown up and moved out, and who are wondering what&rsquo;s next.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Is it free?</h3>
-          <p>Yes. Joining the Hub is free, and no card is needed. The planners and workbooks in the Shop cost money, and each one shows its price.</p>
-        </div>
-        <div class="faq-item">
-          <h3>What can I do in the Hub?</h3>
-          <p>Plan your weekends on a calendar, write in a journal, keep your contacts, try the freebies, and talk things over in The Living Room with women in this same chapter.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Do I need to download an app?</h3>
-          <p>No. The Hub opens in the web browser on your phone, tablet, or computer.</p>
-        </div>
-        <div class="faq-item">
-          <h3>Who made it?</h3>
-          <p>I&rsquo;m Cece. I raised my kids mostly on my own. When they grew up and moved out, I didn&rsquo;t know what was next, so I made a place with everything I wanted back then.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
   <!-- 6. Feet: your next step -->
   <section class="band band-bold closing">
     <span class="cf cf-a" style="top:18%;left:9%"><?= $star ?></span>
@@ -229,7 +195,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
   <div class="wrap foot-in">
     <p class="brand">My Nest <span>Chapter</span></p>
     <p>Solo mom. Empty nest. Now what?</p>
-    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
+    <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/questions">Questions</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
 </footer>
 </body>

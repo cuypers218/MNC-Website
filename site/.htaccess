@@ -86,6 +86,8 @@ RewriteRule ^nester-quiz/?$ nester-quiz.php [L]
 
 # Privacy policy (website and Hub)
 RewriteRule ^privacy/?$ privacy.php [L]
+# Questions people ask (moved off the homepage Dec 2026)
+RewriteRule ^questions/?$ questions.php [L]
 
 # Download with token
 RewriteRule ^download/([a-zA-Z0-9]+)/?$ download.php?token=$1 [L]
