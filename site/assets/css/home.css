@@ -145,6 +145,12 @@ h1 em::after{content:"";position:absolute;left:-.29em;right:-.19em;bottom:-.16em
 /* Sparkle trail (made in home.js) */
 .spark{position:absolute;z-index:60;pointer-events:none;width:var(--sz,10px);height:var(--sz,10px);margin:calc(var(--sz,10px)/-2) 0 0 calc(var(--sz,10px)/-2);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:spark .9s ease-out forwards}
 @keyframes spark{0%{opacity:1;transform:translate(0,0) scale(1) rotate(0)}100%{opacity:0;transform:translate(var(--dx,0),var(--dy,14px)) scale(.3) rotate(90deg)}}
+/* Metallic gold and teal glitter, same as homepage.css */
+.spark.gold{background:linear-gradient(135deg,#FFF6CC 0%,#F2C230 28%,#C8901A 55%,#FCE48A 78%,#A8740F 100%)!important;animation:spark var(--life,.9s) ease-out forwards,glint .2s ease-in-out infinite alternate}
+.spark.fleck{clip-path:none;border-radius:50%;box-shadow:inset 0 0 0 .6px rgba(140,90,10,.55)}
+@keyframes glint{from{filter:brightness(.95) drop-shadow(0 0 2px rgba(255,226,130,.9)) drop-shadow(0 0 5px rgba(240,190,60,.45))}to{filter:brightness(1.65) drop-shadow(0 0 3px rgba(255,240,180,1)) drop-shadow(0 0 9px rgba(245,200,70,.7))}}
+.spark.teal{background:linear-gradient(135deg,#F2FFFF 0%,var(--teal-300) 28%,#2BB8BA 55%,#C8F4F4 78%,#1F8A8F 100%)!important;animation:spark var(--life,.9s) ease-out forwards,glint .2s ease-in-out infinite alternate}
+.spark.teal.fleck{box-shadow:inset 0 0 0 .6px rgba(20,100,104,.55)}
 
 /* Section heads */
 .sec-head{max-width:640px;margin:0 auto 44px;text-align:center}

@@ -76,7 +76,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
 <link rel="stylesheet" href="/assets/css/shop.css?v=4">
-<script src="/assets/js/home.js?v=20261207b" defer></script>
+<script src="/assets/js/home.js?v=20261225a" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
 </head>

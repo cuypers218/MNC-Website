@@ -54,17 +54,35 @@
     btn.addEventListener('pointerdown', pop);
   });
 
-  document.addEventListener('pointermove', function (e) {
-    if (e.pointerType !== 'mouse') return;
+  function trail(x, y) {
     var now = performance.now();
-    var moved = Math.abs(e.pageX - lx) + Math.abs(e.pageY - ly);
-    if (now - last < 38 || moved < 10) return;
-    last = now; lx = e.pageX; ly = e.pageY;
-    spark(e.pageX, e.pageY, 0);
+    if (now - last < 38 || Math.abs(x - lx) + Math.abs(y - ly) < 10) return;
+    last = now; lx = x; ly = y;
+    spark(x, y, 0);
+  }
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType === 'mouse') trail(e.pageX, e.pageY);
   });
   document.addEventListener('pointerdown', function (e) {
     if (e.pointerType === 'mouse') return;
     for (var i = 0; i < 8; i++) spark(e.pageX, e.pageY, 34);
+  });
+
+  // The quiz sits in a frame that keeps the mouse to itself, so the trail listens inside it too.
+  Array.prototype.forEach.call(document.querySelectorAll('iframe.quiz-frame'), function (frame) {
+    function listen() {
+      var doc;
+      try { doc = frame.contentDocument; } catch (err) { return; }
+      if (!doc || doc.glitterOn) return;
+      doc.glitterOn = true;
+      doc.addEventListener('pointermove', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        var r = frame.getBoundingClientRect();
+        trail(r.left + window.scrollX + e.clientX, r.top + window.scrollY + e.clientY);
+      });
+    }
+    frame.addEventListener('load', listen);
+    listen();
   });
 })();
 
