@@ -38,7 +38,7 @@ $hub = 'https://hub.mynestchapter.com/';
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=3">
+<link rel="stylesheet" href="/assets/css/shop.css?v=5">
 <style>
 .r-box{max-width:560px;margin:0 auto;padding:48px 0 88px}
 .r-box label{display:block;font-weight:600;font-size:1.15rem;margin:0 0 10px}

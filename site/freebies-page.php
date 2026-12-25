@@ -47,7 +47,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=3">
+<link rel="stylesheet" href="/assets/css/shop.css?v=5">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -78,9 +78,18 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
       <?php endforeach; ?>
       </ul>
       <aside class="f-more">
-        <h2>There&rsquo;s more inside the Hub.</h2>
-        <p>When you join, you get exclusive access to monthly freebies I make for members. <b>The 6pm Survival Plan</b> and <b>Who Am I Now</b> are in there now. Joining is free. No card needed.</p>
+        <h2>Freebies are only part of it.</h2>
+        <p>Join the free Hub and you get all of this too:</p>
+        <ul class="f-list">
+          <li><b>A whole calendar</b> for your weekends and the days that matter to you.</li>
+          <li><b>My Notebook</b> for your to-dos, shopping lists and notes. You can print it too.</li>
+          <li><b>A journal</b> to write out whatever is on your mind.</li>
+          <li><b>My Possibilities</b>, a place for everything you want to try.</li>
+          <li><b>The Living Room</b>, where you can talk with women in this same chapter.</li>
+          <li><b>Exclusive freebies</b> for members, with new ones every month.</li>
+        </ul>
         <a class="btn" href="<?= e($u('freebies-join')) ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
+        <p class="f-fine">Joining is free. No card needed.</p>
       </aside>
     </div>
   </section>

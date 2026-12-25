@@ -58,7 +58,7 @@ if ($a) {
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=3">
+<link rel="stylesheet" href="/assets/css/shop.css?v=5">
 <link rel="stylesheet" href="/assets/css/articles.css?v=1">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->

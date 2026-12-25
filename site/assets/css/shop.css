@@ -87,3 +87,12 @@
 .f-more p{margin:0 0 18px;line-height:1.6}
 @media (max-width:980px){.f-grid li{flex-basis:calc((100% - 24px)/2)}}
 @media (max-width:560px){.f-grid li{flex-basis:100%}}
+
+/* Freebies page: what else is in the Hub */
+.f-more:has(.f-list){max-width:860px;padding:36px 40px 32px}
+.f-more:has(.f-list) h2{font-size:clamp(1.6rem,2.6vw,2rem)}
+.f-list{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 36px;text-align:left}
+.f-list li{position:relative;padding-left:30px;line-height:1.55;color:var(--ink)}
+.f-list li::before{content:"";position:absolute;left:0;top:.25em;width:17px;height:17px;background:var(--btn);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
+.f-more p.f-fine{margin:14px 0 0;font-size:.95rem}
+@media (max-width:640px){.f-more:has(.f-list){padding:28px 22px}.f-list{grid-template-columns:1fr;gap:14px}}
