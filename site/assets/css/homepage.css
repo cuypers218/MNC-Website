@@ -657,3 +657,19 @@ html[data-lead="blush"] .made .product{flex:0 1 calc((100% - 36px)/3)}
   .sub-nav{display:flex;justify-content:center;gap:4px;border-top:1px solid var(--line);padding:2px 8px}
   .sub-nav .nav-link{display:inline-block;padding:10px 14px;font-size:.92rem}
 }
+
+/* Homepage "Things I made": the four Shop categories instead of every product (Dec 2026) */
+.cats{list-style:none;margin:0 auto;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px;max-width:1160px}
+.cats li{display:flex}
+.cat{display:flex;flex-direction:column;width:100%;background:#fff;border-radius:20px;overflow:hidden;text-decoration:none;color:var(--ink);box-shadow:var(--shadow);transition:transform .25s ease,box-shadow .25s ease}
+.cat:hover{transform:translateY(-5px);box-shadow:var(--shadow-lift)}
+.cat img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.cat-txt{display:flex;flex-direction:column;flex:1;padding:18px 20px 20px}
+.cat h3{font-size:1.35rem;margin:0 0 6px}
+.cat-line{font-size:1rem;line-height:1.5;color:var(--ink)}
+.cat-go{margin-top:auto;padding-top:14px;font-weight:600;color:var(--btn)}
+.cats-all{margin:32px 0 0;text-align:center}
+.cats-all a{display:inline-block;padding:12px 8px;font-weight:600}
+@media (max-width:980px){.cats{grid-template-columns:repeat(2,1fr);max-width:720px}}
+@media (max-width:560px){.cats{gap:14px}.cat-txt{padding:12px 12px 14px}.cat h3{font-size:1.1rem;margin:0}.cat-line{display:none}.cat-go{padding-top:6px;font-size:.95rem}}
+@media (prefers-reduced-motion:reduce){.cat,.cat:hover{transition:none;transform:none}}

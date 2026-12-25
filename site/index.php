@@ -5,7 +5,7 @@
 // -> things I made -> my story -> your next step.
 $hub = 'https://hub.mynestchapter.com/';
 $login = $hub . '?mode=login';
-$shop = '/shop/';
+require __DIR__ . '/includes/shop-data.php'; // the four Shop categories shown under "Things I made"
 $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 12l-9.4 2.6L12 24l-2.6-9.4L0 12l9.4-2.6z"/></svg>';
 ?><!DOCTYPE html>
 <html lang="en" data-lead="blush">
@@ -33,7 +33,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
  {"@type":"FAQPage","@id":"https://mynestchapter.com/#faq","mainEntity":[{"@type": "Question", "name": "What is My Nest Chapter?", "acceptedAnswer": {"@type": "Answer", "text": "A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}}, {"@type": "Question", "name": "Who is it for?", "acceptedAnswer": {"@type": "Answer", "text": "Single and solo moms whose kids have grown up and moved out, and who are wondering what's next."}}, {"@type": "Question", "name": "Is it free?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Joining the Hub is free, and no card is needed. The planners and workbooks in the Shop cost money, and each one shows its price."}}, {"@type": "Question", "name": "What can I do in the Hub?", "acceptedAnswer": {"@type": "Answer", "text": "Plan your weekends on a calendar, write in a journal, keep your contacts, try the freebies, and talk things over in The Living Room with women in this same chapter."}}, {"@type": "Question", "name": "Do I need to download an app?", "acceptedAnswer": {"@type": "Answer", "text": "No. The Hub opens in the web browser on your phone, tablet, or computer."}}, {"@type": "Question", "name": "Who made it?", "acceptedAnswer": {"@type": "Answer", "text": "I'm Cece. I raised my kids mostly on my own. When they grew up and moved out, I didn't know what was next, so I made a place with everything I wanted back then."}}]}
 ]}
 </script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=11">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=12">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -158,53 +158,19 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <h2 id="made-h">Roadmaps for some of your possibilities.</h2>
         <p>Planners and guides I made, each one a way into a possibility on that list. They live in the Hub Shop, so anything you buy stays in your Library.</p>
       </div>
-      <div class="products">
-        <a class="product" href="<?= $shop ?>garage-sale">
-          <div class="p-txt"><h3>Garage Sale Planner</h3><p>Their old rooms could be anything now.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>cooking">
-          <div class="p-txt"><h3>Cooking for One</h3><p>It&rsquo;s 6pm, and dinner is all yours.</p><p class="p-go"><span class="p-price">$19.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>someday-companion">
-          <div class="p-txt"><h3>The Someday List Companion</h3><p>Goes deeper than the free Someday List, so someday can start now.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>workbook">
-          <div class="p-txt"><h3>Now What? Workbook</h3><p>For when you want to write out where you are, one page at a time.</p><p class="p-go"><span class="p-price">$9.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>goals-habits">
-          <div class="p-txt"><h3>Empty Nest Goals &amp; Habits Bundle</h3><p>What do you want your days to look like now?</p><p class="p-go"><span class="p-price">$17.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>room-rental">
-          <div class="p-txt"><h3>The Room Rental Guide</h3><p>For when you&rsquo;re ready to share your home, for a little company or a little extra income.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>weekend-jar">
-          <div class="p-txt"><h3>The Weekend Idea Jar</h3><p>Two jars of weekend ideas, one for going out and one for staying in.</p><p class="p-go"><span class="p-price">$7.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>where-to-next">
-          <div class="p-txt"><h3>Where to Next?</h3><p>A weekend getaway planner for one, from picking a place to packing your bag.</p><p class="p-go"><span class="p-price">$14.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>when-your-house-gets-quiet">
-          <div class="p-txt"><h3>When Your House Gets Quiet</h3><p>A gentle support workbook for the harder days of the empty nest.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>beautiful-seasons">
-          <div class="p-txt"><h3>Beautiful Seasons Coloring Book</h3><p>Twenty cozy scenes to print and color, from a snowy cabin to a camper in the woods.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>gen-x-girls-we-used-to-be">
-          <div class="p-txt"><h3>Gen X: The Girls We Used to Be Coloring Book</h3><p>Thirty scenes from the 70s, 80s and 90s, from the roller rink to the record store.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>a-world-of-possibilities">
-          <div class="p-txt"><h3>A World of Possibilities Coloring Book</h3><p>Twenty scenes of things you might love to try, from a pottery studio to a night of stargazing.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>my-year-my-way">
-          <div class="p-txt"><h3>My Year, My Way</h3><p>A 2027 planner for goals, gratitude and small daily rhythms.</p><p class="p-go"><span class="p-price">$5.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>discover-sewing">
-          <div class="p-txt"><h3>Discover Sewing</h3><p>A beginner sewing set with 12 projects, full-size patterns and My Sewing Studio.</p><p class="p-go"><span class="p-price">$8.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-        <a class="product" href="<?= $shop ?>discover-crochet">
-          <div class="p-txt"><h3>Discover Crochet</h3><p>A beginner crochet set with 12 easy projects, printable patterns and My Crochet Studio.</p><p class="p-go"><span class="p-price">$8.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
-        </a>
-      </div>
+      <ul class="cats">
+        <?php foreach ($shop_categories as $cid => $c): if ($cid === 'more') continue; ?>
+        <li><a class="cat" href="/shop#<?= $cid ?>" data-umami-event="Homepage category: <?= htmlspecialchars($c['name']) ?>">
+          <img src="/assets/images/categories/<?= $cid ?>.webp" alt="" width="800" height="600" loading="lazy">
+          <span class="cat-txt">
+            <h3><?= htmlspecialchars($c['name']) ?></h3>
+            <span class="cat-line"><?= htmlspecialchars($c['line']) ?></span>
+            <span class="cat-go">Take a look <span aria-hidden="true">&rarr;</span></span>
+          </span>
+        </a></li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="cats-all"><a href="/shop">See everything in the Shop <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
