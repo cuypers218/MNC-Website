@@ -171,6 +171,25 @@ $products = [
     'screenshot' => 'beautiful-seasons-look-inside.webp',
     'screen' => 'Four of the 20 pages, one from each season: a winter window seat, a spring picnic, a summer sundae shop, and a fall fire',
   ],
+  'a-world-of-possibilities' => [
+    'title' => 'A World of Possibilities Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'moment' => '20 moments of discovery to make your own.',
+    'note' => [
+      'I personally love coloring, and I hope you enjoy exploring these little moments and new possibilities as much as I enjoyed imagining them.',
+      'There\'s a knitting corner, a pottery studio, a scenic train ride, a little bookshop and a night of stargazing. Pick a page that speaks to you and make it your own.',
+    ],
+    'inside' => [
+      '20 full-page scenes of hobbies, outings and little adventures',
+      'Clear lines and big open spaces to color',
+      'Every page also comes as its own file, so you can print just the one you want',
+      'Letter size (8.5 x 11), ready to print at home',
+      'Print any page again, as many times as you like, for yourself',
+    ],
+    'after' => 'Download it right after checkout. It stays in My Library.',
+    'cover' => 'a-world-of-possibilities-cover.webp',
+    'screenshot' => 'a-world-of-possibilities-look-inside.webp',
+    'screen' => 'Four of the 20 pages: a sewing room, kayaking at the lake, a little bookshop and a night of stargazing',
+  ],
   'my-year-my-way' => [
     'title' => 'My Year, My Way', 'price' => '5.99', 'label' => '$5.99', 'format' => 'PDF: digital + print',
     'moment' => 'A whole year of pages that are about you, not anyone else\'s schedule.',
@@ -247,7 +266,7 @@ $shop_categories = [
   'home-and-money' => ['name' => 'Home & Money', 'line' => 'Your space, your things, and a little extra money.',
     'slugs' => ['garage-sale', 'room-rental']],
   'hobbies-and-crafts' => ['name' => 'Hobbies & Crafts', 'line' => 'Something new to make with your own hands.',
-    'slugs' => ['beautiful-seasons', 'discover-sewing', 'discover-crochet']],
+    'slugs' => ['beautiful-seasons', 'a-world-of-possibilities', 'discover-sewing', 'discover-crochet']],
 ];
 // Anything not placed above still shows, under More.
 $placed = array_merge(...array_map(fn($c) => $c['slugs'], array_values($shop_categories)));
