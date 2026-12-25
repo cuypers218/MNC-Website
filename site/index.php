@@ -189,6 +189,9 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         <a class="product" href="<?= $shop ?>beautiful-seasons">
           <div class="p-txt"><h3>Beautiful Seasons Coloring Book</h3><p>Twenty cozy scenes to print and color, from a snowy cabin to a camper in the woods.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>
+        <a class="product" href="<?= $shop ?>gen-x-girls-we-used-to-be">
+          <div class="p-txt"><h3>Gen X: The Girls We Used to Be Coloring Book</h3><p>Thirty scenes from the 70s, 80s and 90s, from the roller rink to the record store.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
+        </a>
         <a class="product" href="<?= $shop ?>a-world-of-possibilities">
           <div class="p-txt"><h3>A World of Possibilities Coloring Book</h3><p>Twenty scenes of things you might love to try, from a pottery studio to a night of stargazing.</p><p class="p-go"><span class="p-price">$4.99</span> See what&rsquo;s inside <span aria-hidden="true">&rarr;</span></p></div>
         </a>

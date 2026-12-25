@@ -197,6 +197,25 @@ $products = [
     'screenshot' => 'beautiful-seasons-look-inside.webp',
     'screen' => 'Four of the 20 pages, one from each season: a winter window seat, a spring picnic, a summer sundae shop, and a fall fire',
   ],
+  'gen-x-girls-we-used-to-be' => [
+    'title' => 'Gen X: The Girls We Used to Be Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'moment' => '30 nostalgic scenes from the 1970s, 1980s and 1990s.',
+    'note' => [
+      'I personally love coloring, and I hope these pages bring back some of the little things that made growing up Gen X so memorable.',
+      'There\'s riding our bikes until dark, sleepovers, the roller rink, the record store and our first cars. Pick a page that takes you right back and make it your own.',
+    ],
+    'inside' => [
+      '30 full-page scenes, from a childhood bedroom to your first apartment and beyond',
+      'Clear lines and big open spaces to color',
+      'Every page also comes as its own file, so you can print just the one you want',
+      'Letter size (8.5 x 11), ready to print at home',
+      'Print any page again, as many times as you like, for yourself',
+    ],
+    'after' => 'Download it right after checkout. It stays in My Library.',
+    'cover' => 'gen-x-girls-we-used-to-be-cover.webp',
+    'screenshot' => 'gen-x-girls-we-used-to-be-look-inside.webp',
+    'screen' => 'Four of the 30 pages: a teenage bedroom, getting ready with big hair, the record store and waiting for the internet',
+  ],
   'a-world-of-possibilities' => [
     'title' => 'A World of Possibilities Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
     'moment' => '20 moments of discovery to make your own.',
@@ -292,7 +311,7 @@ $shop_categories = [
   'home-and-money' => ['name' => 'Home & Money', 'line' => 'Your space, your things, and a little extra money.',
     'slugs' => ['garage-sale', 'room-rental']],
   'hobbies-and-crafts' => ['name' => 'Hobbies & Crafts', 'line' => 'Something new to make with your own hands.',
-    'slugs' => ['beautiful-seasons', 'a-world-of-possibilities', 'discover-sewing', 'discover-crochet']],
+    'slugs' => ['beautiful-seasons', 'a-world-of-possibilities', 'gen-x-girls-we-used-to-be', 'discover-sewing', 'discover-crochet']],
 ];
 // Anything not placed above still shows, under More.
 $placed = array_merge(...array_map(fn($c) => $c['slugs'], array_values($shop_categories)));
