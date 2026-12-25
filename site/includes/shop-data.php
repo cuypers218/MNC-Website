@@ -214,6 +214,28 @@ $products = [
     'screenshot' => 'discover-sewing-look-inside.webp',
     'screen' => 'Project 01 from the Project & Pattern Book: the felt winter house keepsake',
   ],
+  'discover-crochet' => [
+    'title' => 'Discover Crochet', 'price' => '8.99', 'label' => '$8.99', 'format' => 'PDF: digital + print',
+    'moment' => 'One little stitch. One new possibility.',
+    'note' => [
+      'I made this for the hobby that kept getting pushed to later. A hook, a ball of yarn and a little space are enough to begin.',
+      'Pick one project you would use, like a dishcloth, a set of coasters or a classic granny square, and learn what that project needs. Nothing more.',
+    ],
+    'inside' => [
+      'You get two versions: an interactive Digital Edition and a Print Edition.',
+      'Beginner Guide, 29 pages: tools, yarn, first stitches, reading a pattern and finishing, one lesson at a time',
+      'Project & Pattern Book, 29 pages: 12 easy projects, from a kitchen dishcloth and a bookmark to a first scarf and a classic granny square',
+      '12 printable patterns, one file per project, so you print only what you\'re making',
+      'My Crochet Studio, 31 pages: plan your supplies and spending, practice stitches with guided pages, and keep a record of everything you make',
+      'Digital Edition: read on screen and type right into My Crochet Studio',
+      'Print Edition: ink-friendly pages to print and fill in by hand',
+      'Crochet with me, inside your Hub: the kitchen dishcloth one step at a time, read aloud, with a place to ask questions as you go',
+    ],
+    'after' => 'Download both versions right after checkout. They stay in My Library.',
+    'cover' => 'discover-crochet-cover.webp',
+    'screenshot' => 'discover-crochet-look-inside.webp',
+    'screen' => 'Project 01 from the Project & Pattern Book: the reusable kitchen dishcloth',
+  ],
 ];
 
 // The Shop's aisles, the same four as the Hub Shop. Every product sits in exactly one.
@@ -225,7 +247,7 @@ $shop_categories = [
   'home-and-money' => ['name' => 'Home & Money', 'line' => 'Your space, your things, and a little extra money.',
     'slugs' => ['garage-sale', 'room-rental']],
   'hobbies-and-crafts' => ['name' => 'Hobbies & Crafts', 'line' => 'Something new to make with your own hands.',
-    'slugs' => ['beautiful-seasons', 'discover-sewing']],
+    'slugs' => ['beautiful-seasons', 'discover-sewing', 'discover-crochet']],
 ];
 // Anything not placed above still shows, under More.
 $placed = array_merge(...array_map(fn($c) => $c['slugs'], array_values($shop_categories)));
