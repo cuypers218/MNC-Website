@@ -39,7 +39,7 @@ if ($p) {
   $url   = "$site/shop";
   $title = 'The Shop: workbooks, everyday tools and hobby books for solo empty nesters | My Nest Chapter';
   $desc  = 'Workbooks, everyday tools, home and money guides, and hobby books like Discover Sewing, made by Cece for single and solo moms in the empty nest chapter, from $4.99.';
-  $share = "$site/assets/images/cece-writing.jpg";
+  $share = "$site/assets/images/share-my-nest-chapter.jpg";
   $items = []; $n = 0;
   foreach ($products as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $x['title']];
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'The Shop', 'itemListElement' => $items];

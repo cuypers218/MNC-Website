@@ -18,7 +18,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <meta property="og:title" content="Solo mom. Empty nest. Now what?">
 <meta property="og:description" content="A free Hub for single and solo moms in the empty nest chapter.">
 <meta property="og:url" content="https://mynestchapter.com/">
-<meta property="og:image" content="https://mynestchapter.com/assets/images/cece-writing.jpg">
+<meta property="og:image" content="https://mynestchapter.com/assets/images/share-my-nest-chapter.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFFFFF">
 <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">

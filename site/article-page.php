@@ -32,7 +32,7 @@ if ($a) {
   $url   = "$site/blog";
   $title = 'The My Nest Chapter Blog: real evenings, real questions, from a solo mom in the empty nest | My Nest Chapter';
   $desc  = 'What I tried in my own next chapter after my kids moved out, written down for single and solo moms in the empty nest. From Cece.';
-  $share = "$site/assets/images/cece-writing.jpg";
+  $share = "$site/assets/images/share-my-nest-chapter.jpg";
   $items = []; $n = 0;
   foreach ($articles as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/blog/$k", 'name' => $x['seo_title']];
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Blog', 'itemListElement' => $items];
