@@ -14,8 +14,12 @@ $free = [
   ['coloring', 'Pick Your Mood Coloring Pages', 'Coloring pages', 'Sometimes you don\'t need to talk about it. You just need something to do with your hands. Pick your mood and get a page made for exactly where you are.', 'Pick your mood', '/widgets/coloring-widget/'],
   ['sticker-pack', 'The Sticker Pack', 'Stickers', 'Twelve little digital stickers to dress up your Hub or your own journal. Pick the ones that feel like you. You can print them too, if you\'d like.', 'Get them free in the Hub', $u('sticker-pack')],
   ['new-rhythm', 'Finding My New Rhythm', 'Printable', 'The house runs on your schedule now. Fifteen fill-in pages for mornings, evenings, friends and everything in between.', 'Get it free in the Hub', $u('new-rhythm')],
-  ['new-chapter-year', 'My New Chapter Year', 'Printable', '12 possibilities for the year ahead. It opens in the Hub on December 31.', 'Get it free in the Hub', $u('new-chapter-year')],
+  ['new-chapter-year', 'My New Chapter Year', 'Printable', '12 possibilities for the year ahead.', 'Get it free in the Hub', $u('new-chapter-year')],
 ];
+// Freebies that wait for their day: hidden here until the Hub unlocks them (same moment as
+// FREEBIE_OPENS_AT in the Hub: midnight Eastern, December 31, 2026). They appear by themselves.
+$opens = ['new-chapter-year' => '2026-12-31T05:00:00Z'];
+$free = array_values(array_filter($free, fn($f) => !isset($opens[$f[0]]) || time() >= strtotime($opens[$f[0]])));
 $url = "$site/freebies";
 $title = 'Free printables, a quiz and coloring pages for empty nest moms | My Nest Chapter';
 $desc = 'Free things Cece made for single and solo moms in the empty nest: her book The Nest Is Empty, the 6pm Cheat Sheet, a quiz, coloring pages, stickers, a Someday List and more.';
@@ -74,8 +78,8 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
       <?php endforeach; ?>
       </ul>
       <aside class="f-more">
-        <h2>When you join the Hub, you also get</h2>
-        <p>My ebook <em>The Nest Is Empty. Your Life Isn&rsquo;t.</em> as a welcome gift, plus two members-only printables: <b>The 6pm Survival Plan</b> and <b>Who Am I Now</b>. Joining is free. No card needed.</p>
+        <h2>There&rsquo;s more inside the Hub.</h2>
+        <p>When you join, you get exclusive access to monthly freebies I make for members. <b>The 6pm Survival Plan</b> and <b>Who Am I Now</b> are in there now. Joining is free. No card needed.</p>
         <a class="btn" href="<?= e($u('freebies-join')) ?>" data-umami-event="Join the Hub click">Join the free Hub <span aria-hidden="true">&rarr;</span></a>
       </aside>
     </div>
