@@ -7,18 +7,19 @@ function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 // This repo is public: only a fingerprint of the word is here, and the PDF is NOT in git.
 // The PDF was uploaded straight to the web host at includes/reader/.
 const READER_WORD_HASH = '8f398886c326b5f8f07b20ac250c87de6723e062474465273fe1524f2b9092fa';
-$file = __DIR__ . '/includes/reader/now-what-workbook-digital.pdf';
+// Stored in two pieces (upload size limit) and joined here.
+$parts = [__DIR__ . '/includes/reader/now-what-workbook-digital.part0.pdf', __DIR__ . '/includes/reader/now-what-workbook-digital.part1.pdf'];
 $given = $_POST['word'] ?? $_GET['word'] ?? '';
 $given = is_string($given) ? strtolower(preg_replace('/[^a-z]/i', '', $given)) : '';
 $open = hash_equals(READER_WORD_HASH, hash('sha256', $given));
 header('X-Robots-Tag: noindex');
 header('Cache-Control: no-store');
-if ($open && isset($_GET['download']) && is_file($file)) {
+if ($open && isset($_GET['download']) && is_file($parts[0]) && is_file($parts[1])) {
   while (ob_get_level()) ob_end_clean();
   header('Content-Type: application/pdf');
   header('Content-Disposition: attachment; filename="Now-What-Workbook-Digital.pdf"');
-  header('Content-Length: ' . filesize($file));
-  readfile($file);
+  header('Content-Length: ' . (filesize($parts[0]) + filesize($parts[1])));
+  foreach ($parts as $part) readfile($part);
   exit;
 }
 $missed = !$open && $_SERVER['REQUEST_METHOD'] === 'POST';
