@@ -35,7 +35,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 </script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
 <script>document.documentElement.classList.add('js')</script>
-<script src="/assets/js/home.js?v=20261225a" defer></script>
+<script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
 </head>
