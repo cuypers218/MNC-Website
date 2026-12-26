@@ -20,8 +20,8 @@ $articles = [
     'image_w'   => 1200,
     'image_h'   => 800,
     'image_alt' => 'A cozy living room at dusk with a small lit Christmas tree, wrapped gifts in kraft paper, a teal blanket on the sofa, a mug on the coffee table and snow outside the window.',
-    'freebie'   => 'When Your House Gets Quiet',
-    'freebie_note' => 'A free printable I made for the days the house is too quiet. It\'s in my Hub with my other free things.',
+    'freebie'   => 'Finding My New Rhythm',
+    'freebie_note' => 'The house runs on your schedule now. Fifteen fill-in pages for mornings, evenings, friends and everything in between. It\'s in my Hub with my other free things.',
     'hub_link'  => 'https://hub.mynestchapter.com/?utm_source=mynestchapter&utm_medium=article&utm_campaign=christmas-kids-not-home',
     'body'      => <<<'HTML'
 <p>This year I&rsquo;ll be alone on Christmas Day. My kids and grandkids and I aren&rsquo;t getting together until January 9th. Most years now, we don&rsquo;t get together right at the holidays.</p>
