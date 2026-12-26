@@ -54,6 +54,7 @@ RewriteRule ^coloring(\.php)?/?$ widgets/coloring-widget/index.html [L]
 RewriteRule ^quiz/?$ nester-quiz.php [L]
 # Freebies page (Dec 2026)
 RewriteRule ^freebies(\.php)?/?$ freebies-page.php [L]
+RewriteRule ^freebies/([a-z0-9-]+)/?$ freebie-page.php?item=$1 [L]
 RewriteRule ^shop/cooking-for-one/?$ /shop/cooking [R=301,L]
 RewriteRule ^shop/goal-habit-tracker/?$ /shop/goals-habits [R=301,L]
 RewriteRule ^workbook(\.php)?/?$ /shop/workbook [R=301,L]

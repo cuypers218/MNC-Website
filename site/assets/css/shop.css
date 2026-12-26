@@ -96,3 +96,6 @@
 .f-list li::before{content:"";position:absolute;left:0;top:.25em;width:17px;height:17px;background:var(--btn);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 .f-more p.f-fine{margin:14px 0 0;font-size:.95rem}
 @media (max-width:640px){.f-more:has(.f-list){padding:28px 22px}.f-list{grid-template-columns:1fr;gap:14px}}
+
+/* "Who it is for" line on product and freebie pages */
+.s-for { margin: 0 0 1.25rem; }

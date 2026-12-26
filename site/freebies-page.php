@@ -5,26 +5,12 @@
 $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
-$u = fn($c) => $hub . '?utm_source=mynestchapter&utm_medium=freebies-page&utm_campaign=' . $c;
-$free = [
-  ['nest-is-empty', 'The Nest Is Empty. Your Life Isn\'t.', 'Book', 'My little book about the first months after the last one moved out, and everything I tried after. Read it free in my Hub, one chapter at a time, in any order.', 'Read it free in the Hub', $u('nest-is-empty-book')],
-  ['nester-quiz', 'What Kind of Nester Are You?', 'Quiz', 'A two-minute quiz. Not a personality test, just a way to see where you\'re at right now.', 'Take the quiz', '/nester-quiz'],
-  ['6pm-cheat-sheet', 'The 6pm Cheat Sheet', 'Printable', 'The 6pm hour is the hardest part of the day. Nobody tells you that until you\'re already in it. Seven things that helped me get through it.', 'Get it free in the Hub', $u('6pm-cheat-sheet')],
-  ['someday-list', 'The Someday List Builder', 'Tool', 'That list in your head of things you\'ve been saying you\'ll do someday. This is where you write them down. It takes five minutes.', 'Build your list', '/someday-list'],
-  ['coloring', 'Pick Your Mood Coloring Pages', 'Coloring pages', 'Sometimes you don\'t need to talk about it. You just need something to do with your hands. Pick your mood and get a page made for exactly where you are.', 'Pick your mood', '/coloring'],
-  ['sticker-pack', 'The Sticker Pack', 'Stickers', 'Twelve little digital stickers to dress up your Hub or your own journal. Pick the ones that feel like you. You can print them too, if you\'d like.', 'Get them free in the Hub', $u('sticker-pack')],
-  ['new-rhythm', 'Finding My New Rhythm', 'Printable', 'The house runs on your schedule now. Fifteen fill-in pages for mornings, evenings, friends and everything in between.', 'Get it free in the Hub', $u('new-rhythm')],
-  ['new-chapter-year', 'My New Chapter Year', 'Printable', '12 possibilities for the year ahead.', 'Get it free in the Hub', $u('new-chapter-year')],
-];
-// Freebies that wait for their day: hidden here until the Hub unlocks them (same moment as
-// FREEBIE_OPENS_AT in the Hub: midnight Eastern, December 31, 2026). They appear by themselves.
-$opens = ['new-chapter-year' => '2026-12-31T05:00:00Z'];
-$free = array_values(array_filter($free, fn($f) => !isset($opens[$f[0]]) || time() >= strtotime($opens[$f[0]])));
+require __DIR__ . '/includes/freebies-data.php';
 $url = "$site/freebies";
 $title = 'Free Empty Nest Printables, Quiz & Coloring | My Nest Chapter';
 $desc = 'Free things I made for single and solo moms in the empty nest: my book, the 6pm Cheat Sheet, a quiz, coloring pages, stickers and a Someday List.';
 $items = []; $n = 0;
-foreach ($free as $f) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'name' => $f[1]];
+foreach ($free as $f) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'name' => $f[1], 'url' => "$site/freebies/{$f[0]}"];
 $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Freebies', 'itemListElement' => $items];
 ?><!DOCTYPE html>
 <html lang="en" data-lead="blush">
@@ -47,7 +33,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=5">
+<link rel="stylesheet" href="/assets/css/shop.css?v=6">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -66,13 +52,13 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
     <div class="wrap">
       <ul class="s-grid f-grid">
       <?php foreach ($free as [$img, $t, $kind, $body, $cta, $href]): ?>
-        <li><a class="s-card" href="<?= e($href) ?>" data-umami-event="Freebie click: <?= e($t) ?>">
+        <li><a class="s-card" href="/freebies/<?= e($img) ?>">
           <img src="/assets/images/freebies/<?= e($img) ?>.jpg" alt="" width="600" height="900" loading="lazy">
           <span class="s-card-txt">
             <span class="f-kind"><?= e($kind) ?></span>
             <h2><?= e($t) ?></h2>
             <p><?= e($body) ?></p>
-            <span class="s-card-go"><b>Free</b> <span><?= e($cta) ?> <span aria-hidden="true">&rarr;</span></span></span>
+            <span class="s-card-go"><b>Free</b> <span>Look inside <span aria-hidden="true">&rarr;</span></span></span>
           </span>
         </a></li>
       <?php endforeach; ?>

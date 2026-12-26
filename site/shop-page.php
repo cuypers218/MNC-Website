@@ -75,7 +75,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=5">
+<link rel="stylesheet" href="/assets/css/shop.css?v=6">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -126,6 +126,7 @@ function card($k, $x, $img, $h = 'h2') { ?>
         <div class="s-buy">
           <h1><?= e($p['title']) ?></h1>
           <p class="s-moment"><?= e($p['moment']) ?></p>
+          <?php if (!empty($p['for'])): ?><p class="s-for"><b>Who it&rsquo;s for:</b> <?= e($p['for']) ?></p><?php endif; ?>
           <p class="s-price"><b><?= e($p['label']) ?></b> <span><?= e($p['format']) ?></span></p>
           <a class="btn" href="<?= $hub ?>#/shop/<?= e($slug) ?>" data-umami-event="Get it in the Hub click">Get it in the Hub <span aria-hidden="true">&rarr;</span></a>
           <p class="s-after"><?= e($p['after']) ?></p>
