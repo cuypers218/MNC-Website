@@ -673,3 +673,15 @@ html[data-lead="blush"] .made .product{flex:0 1 calc((100% - 36px)/3)}
 @media (max-width:980px){.cats{grid-template-columns:repeat(2,1fr);max-width:720px}}
 @media (max-width:560px){.cats{gap:14px}.cat-txt{padding:12px 12px 14px}.cat h3{font-size:1.1rem;margin:0}.cat-line{display:none}.cat-go{padding-top:6px;font-size:.95rem}}
 @media (prefers-reduced-motion:reduce){.cat,.cat:hover{transition:none;transform:none}}
+
+/* ===== Lace on the coral box and the Someday List box, 2026-12-26 =====
+   One small see-through tile (Cece's Canva lace), faded behind the words. */
+.why-box,.fp-art{position:relative;isolation:isolate}
+.why-box{overflow:hidden;padding-top:76px;padding-bottom:72px}
+.why-box::before,.fp-art::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:url("/assets/images/lace-tile.webp") center/326px}
+.why-box::before{opacity:.58;-webkit-mask-image:radial-gradient(ellipse 58% 72% at center,rgba(0,0,0,.28) 45%,#000 100%);mask-image:radial-gradient(ellipse 58% 72% at center,rgba(0,0,0,.28) 45%,#000 100%)}
+html[data-lead="blush"] .fp-art{background:var(--coral)}
+.fp-art::before{opacity:.58}
+html[data-lead="blush"] .fp-tape{background:#FFE2D1;opacity:1}
+@media (max-width:760px){.why-box{padding-top:58px;padding-bottom:54px}.why-box::before,.fp-art::before{background-size:270px}}

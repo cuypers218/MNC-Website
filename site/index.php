@@ -33,7 +33,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
  {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
 ]}
 </script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=12">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=14">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
