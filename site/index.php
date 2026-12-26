@@ -132,10 +132,10 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
     <div class="wrap">
       <div class="fp-split">
         <div class="fp-text">
-          <p class="script label">Free in the Hub</p>
+          <p class="script label">Free to try</p>
           <h2 id="someday-h">Start your Someday List.</h2>
           <p class="fp-line">The things you keep saying you&rsquo;ll do someday, written down in one place. It takes about five minutes.</p>
-          <a class="btn" href="<?= $hub ?>" data-umami-event="Join the Hub click">Join free and start yours <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/widgets/someday-list/" data-umami-event="Someday List start">Start my list <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="fp-art" aria-hidden="true">
           <div class="fp-paper">

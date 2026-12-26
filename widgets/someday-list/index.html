@@ -309,11 +309,18 @@ function openSomedayList() {
   document.getElementById('sdl-overlay').classList.add('open');
   document.body.style.overflow = 'hidden';
 }
+// On its own page there is nothing behind the list, so the X goes home instead of leaving a blank page.
+const ownPage = window.self === window.top;
 function closeSomedayList() {
+  if (ownPage) {
+    if (somedays.length && !confirm("Leave your list? It isn't saved unless you email it to yourself.")) return;
+    location.href = memberMode ? 'https://hub.mynestchapter.com/' : '/';
+    return;
+  }
   document.getElementById('sdl-overlay').classList.remove('open');
   document.body.style.overflow = '';
 }
-document.getElementById('sdl-overlay').addEventListener('click', function(e) { if (e.target === this) closeSomedayList(); });
+document.getElementById('sdl-overlay').addEventListener('click', function(e) { if (e.target === this && !ownPage) closeSomedayList(); });
 document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSomedayList(); });
 if (window.self === window.top) openSomedayList();
 
