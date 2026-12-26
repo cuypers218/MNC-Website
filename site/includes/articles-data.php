@@ -6,9 +6,11 @@
 //
 // 'body' is written here by hand (trusted). Allowed: <p>, <h2>, <ul>/<li>, <strong>, <em>, <a>.
 // 'hub_link' is the freebie the closing button points to.
+// 'shop' is the one or two products shown under the post (names from shop-data.php).
 
 $articles = [
   'when-your-kids-arent-home-for-christmas' => [
+    'shop'      => ['my-year-my-way', 'where-to-next'],
     'title'     => 'When your kids aren’t home for Christmas',
     'seo_title' => 'When Your Kids Aren\'t Home for Christmas',
     'dek'       => 'This year I’ll be alone on Christmas Day. Here’s how I look at the holidays now, from a solo mom with grown kids and grandkids.',
@@ -46,6 +48,7 @@ $articles = [
 HTML,
   ],
   'what-to-do-at-6pm-when-the-house-goes-quiet' => [
+    'shop'      => ['cooking', 'weekend-jar'],
     'title'     => 'What to do at 6pm when the house goes quiet',
     'seo_title' => 'What to Do at 6pm When the House Goes Quiet',
     'dek'       => 'The hour that got me after my kids moved out, and the small things I started doing with it.',
@@ -86,6 +89,7 @@ HTML,
 HTML,
   ],
   'when-the-house-gets-quiet' => [
+    'shop'      => ['when-your-house-gets-quiet', 'workbook'],
     'title'     => 'When the house gets quiet after your kids move out',
     'seo_title' => 'When the House Gets Quiet After Your Kids Move Out',
     'dek'       => 'What the quiet felt like after my last child left home, and small ways to make the hardest hours a little gentler.',
@@ -115,6 +119,7 @@ HTML,
 HTML,
   ],
   'making-your-home-yours-after-the-empty-nest' => [
+    'shop'      => ['garage-sale', 'discover-sewing'],
     'title'     => 'Making your home feel like yours again after the kids move out',
     'seo_title' => 'Making Your Home Feel Like Yours Again After the Kids Move Out',
     'dek'       => 'How my purple craft room started, and why you can begin with one drawer, one shelf, or one end of a table.',

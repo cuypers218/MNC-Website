@@ -12,7 +12,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Solo mom. Empty nest. Now what? | My Nest Chapter</title>
+<title>Empty Nest Ideas &amp; Planners for Solo Moms | My Nest Chapter</title>
 <meta name="description" content="My Nest Chapter is a free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible.">
 <link rel="canonical" href="https://mynestchapter.com/">
 <meta property="og:title" content="Solo mom. Empty nest. Now what?">
@@ -135,7 +135,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
           <p class="script label">Free to try</p>
           <h2 id="someday-h">Start your Someday List.</h2>
           <p class="fp-line">The things you keep saying you&rsquo;ll do someday, written down in one place. It takes about five minutes.</p>
-          <a class="btn" href="/widgets/someday-list/" data-umami-event="Someday List start">Start my list <span aria-hidden="true">&rarr;</span></a>
+          <a class="btn" href="/someday-list" data-umami-event="Someday List start">Start my list <span aria-hidden="true">&rarr;</span></a>
         </div>
         <div class="fp-art" aria-hidden="true">
           <div class="fp-paper">

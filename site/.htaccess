@@ -33,7 +33,6 @@ RewriteRule ^about(\.php)?/?$ /#about [R=301,NE,L]
 # Pages whose job the home page does now
 RewriteRule ^(start-here|connect|blog-post|resources|nest-type)(\.php)?/?$ / [R=301,L]
 RewriteRule ^blog\.php$ /blog [R=301,L]
-RewriteRule ^coloring(\.php)?/?$ /freebies [R=301,L]
 
 # The Shop has its own readable pages here (Dec 2026). Buying still happens in the Hub.
 RewriteRule ^shop/(garage-sale|cooking|someday-companion|workbook|goals-habits|where-to-next|room-rental|weekend-jar|when-your-house-gets-quiet|my-year-my-way|beautiful-seasons|a-world-of-possibilities|gen-x-girls-we-used-to-be|discover-sewing|discover-crochet)/?$ shop-page.php?item=$1 [L]
@@ -49,6 +48,10 @@ RewriteRule ^articles/?$ /blog [R=301,L]
 RewriteRule ^article-page\.php$ /blog [R=301,L]
 # Digital copy for readers of the Now What? paperback. This address is PRINTED in the Amazon book: never remove it.
 RewriteRule ^now-what-book(\.php)?/?$ now-what-book.php [L]
+# Short addresses for pins and posts (Dec 2026). They open the page itself, no forwarding.
+RewriteRule ^someday-list/?$ widgets/someday-list/index.html [L]
+RewriteRule ^coloring(\.php)?/?$ widgets/coloring-widget/index.html [L]
+RewriteRule ^quiz/?$ nester-quiz.php [L]
 # Freebies page (Dec 2026)
 RewriteRule ^freebies(\.php)?/?$ freebies-page.php [L]
 RewriteRule ^shop/cooking-for-one/?$ /shop/cooking [R=301,L]

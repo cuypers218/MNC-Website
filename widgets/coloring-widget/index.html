@@ -3,7 +3,13 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pick Your Mood | My Nest Chapter</title>
+<title>Free Printable Coloring Pages: Pick Your Mood</title>
+<meta name="description" content="Pick the mood you're in and I'll send you free coloring pages to print. Made for single and solo moms in the empty nest.">
+<link rel="canonical" href="https://mynestchapter.com/coloring">
+<meta property="og:title" content="Free Printable Coloring Pages: Pick Your Mood">
+<meta property="og:description" content="Pick the mood you're in and I'll send you free coloring pages to print. Made for single and solo moms in the empty nest.">
+<meta property="og:url" content="https://mynestchapter.com/coloring">
+<meta property="og:image" content="https://mynestchapter.com/assets/images/share-my-nest-chapter.jpg">
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Montserrat:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
@@ -48,7 +54,7 @@
     to   { opacity: 1; transform: translateY(0); }
   }
 
-  h2 {
+  h1, h2 {
     font-family: 'Playfair Display', Georgia, serif;
     font-weight: 800;
     font-size: 14pt;
@@ -229,7 +235,7 @@
   body { background: #FCFCFA; font-size: 11.5pt; }
   .widget-container { border-radius: 18px; border-color: #D9ECEF; box-shadow: 0 14px 34px -18px rgba(31,111,120,0.35); }
   .brand-tag { font-family: 'Montserrat', sans-serif; font-weight: 700; }
-  h2, .confirm-heading { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 18pt; }
+  h1, h2, .confirm-heading { font-family: 'Playfair Display', Georgia, serif; font-weight: 600; text-transform: none; letter-spacing: 0; font-size: 18pt; }
   .mood-btn { font-family: 'Montserrat', sans-serif; font-weight: 600; border-radius: 14px; }
   .mood-selected, label { font-family: 'Montserrat', sans-serif; font-weight: 600; text-transform: none; letter-spacing: 0; }
   input[type="text"], input[type="email"] { border-radius: 12px; background: #FCFCFA; }
@@ -246,7 +252,7 @@
 
     <!-- SCREEN 1: Pick Your Mood -->
     <div class="screen active" id="screen-mood" role="region" aria-label="Pick your mood">
-      <h2>Pick your mood</h2>
+      <h1>Pick your mood</h1>
       <p class="intro-text">Some nights you don't need advice. Pick where you are right now and I'll send you a free coloring page that fits.</p>
       <button class="mood-btn" onclick="selectMood('distraction')" aria-label="I need a distraction">I need a distraction</button>
       <button class="mood-btn" onclick="selectMood('unwind')" aria-label="I want to unwind">I want to unwind</button>

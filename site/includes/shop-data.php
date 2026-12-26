@@ -5,6 +5,8 @@
 $products = [
   'garage-sale' => [
     'title' => 'Garage Sale Planner', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive tool',
+    'seo_title' => 'Garage Sale Planner: Pricing Guide, Signs & Checklist',
+    'seo_desc' => 'Plan your garage sale in one place: a pricing guide, printable signs, help with your ad, sale-day checklists and a sales log. $14.99, on your phone or computer.',
     'moment' => 'Their old rooms could be anything now.',
     'note' => [
       'When my kids left, a lot of their things stayed behind. Deciding what to keep took time, and I let it.',
@@ -25,6 +27,8 @@ $products = [
   ],
   'cooking' => [
     'title' => 'Cooking for One', 'price' => '19.99', 'label' => '$19.99', 'format' => 'Interactive tool',
+    'seo_title' => 'Cooking for One: Weekly Meal Planner & Grocery List',
+    'seo_desc' => 'A meal planner for one: a week of breakfasts, lunches, dinners and snacks, a grocery list that fills in from your plan, and meal ideas. $19.99.',
     'moment' => 'It\'s 6pm, and dinner is all yours.',
     'note' => [
       'For years I stretched the food budget to feed a whole house. When it got quiet, cooking for one felt strange at first.',
@@ -44,6 +48,8 @@ $products = [
   ],
   'someday-companion' => [
     'title' => 'The Someday List Companion', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'Bucket List Planner: The Someday List Companion',
+    'seo_desc' => 'A bucket list planner for the things you said you\'d do someday. Pick one and plan it out. Fillable PDF plus a print version, $4.99.',
     'moment' => 'That list of things you\'ll do someday. Someday could be now.',
     'note' => [
       'For years my someday list lived in my head, behind everything the kids needed.',
@@ -60,6 +66,8 @@ $products = [
   ],
   'workbook' => [
     'title' => 'Now What? Workbook', 'price' => '9.99', 'label' => '$9.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'Now What? An Empty Nest Workbook for Solo Moms',
+    'seo_desc' => 'The workbook I started with when my youngest left. Look at what changed, what still matters to you, and what you want next. Fillable PDF plus print, $9.99.',
     'moment' => 'Solo mom. Empty nest. Now what?',
     'note' => [
       'When my Gabby left, I didn\'t know where to start, and I had no one to talk to.',
@@ -76,6 +84,8 @@ $products = [
   ],
   'goals-habits' => [
     'title' => 'Empty Nest Goals & Habits Bundle', 'price' => '17.99', 'label' => '$17.99', 'format' => 'PDF bundle + online tracker',
+    'seo_title' => '30-Day Goals & Habits Workbook for Empty Nest Moms',
+    'seo_desc' => 'Choose three goals and three habits that support them over 30 days. Print and fillable workbook, plus an online habit tracker for your phone. $17.99.',
     'moment' => 'What do you want your days to look like now that the kids have moved out?',
     'note' => [
       'This 30-day workbook helps you choose three meaningful goals, build three habits that support them, and find a rhythm that feels like yours.',
@@ -96,7 +106,7 @@ $products = [
   ],
   'where-to-next' => [
     'title' => 'Where to Next?', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive app',
-    'seo_title' => 'Where to Next? Weekend Getaway Planner for One ($14.99) | My Nest Chapter',
+    'seo_title' => 'Weekend Getaway Planner for One: Where to Next?',
     'seo_desc' => 'A weekend getaway planner app for solo moms, $14.99. Pick a place, follow a to-do list by date, pack, budget, and know what to do if something goes wrong.',
     'moment' => 'A weekend away, planned one step at a time.',
     'note' => [
@@ -122,6 +132,8 @@ $products = [
   ],
   'room-rental' => [
     'title' => 'The Room Rental Guide', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive app',
+    'seo_title' => 'How to Rent Out a Room in Your House: Guide for Moms',
+    'seo_desc' => 'Thinking about renting out a room? Local rules to check, your price, house rules, interview questions and a roommate agreement to print. $14.99.',
     'moment' => 'For when you\'re ready to share your home, for a little company or a little extra income.',
     'note' => [
       'I walk past their old rooms and I stop. I started wondering what one of those rooms could be now.',
@@ -144,6 +156,8 @@ $products = [
   ],
   'weekend-jar' => [
     'title' => 'The Weekend Idea Jar', 'price' => '7.99', 'label' => '$7.99', 'format' => 'Interactive app',
+    'seo_title' => 'Things to Do Alone on the Weekend: Weekend Idea Jar',
+    'seo_desc' => 'Two jars of weekend ideas for one: going out and staying in. Tap a jar, get an idea and three ways to try it, or print the strips. $7.99.',
     'moment' => 'Two jars of weekend ideas, one for going out and one for staying in.',
     'note' => [
       'Coming up with something new to do is harder than it sounds. And trying things on your own can feel a little scary at first. I know, because I felt it too.',
@@ -163,6 +177,8 @@ $products = [
   ],
   'when-your-house-gets-quiet' => [
     'title' => 'When Your House Gets Quiet', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'When Your House Gets Quiet: Empty Nest Workbook',
+    'seo_desc' => 'A gentle workbook for the harder days of the empty nest. Short pages you can do one at a time, in any order. Fillable PDF plus a print version, $4.99.',
     'moment' => 'A gentle support workbook for the harder days of the empty nest.',
     'note' => [
       'This workbook is for the days that feel especially quiet, heavy, lonely, or off. It is not meant to ask a lot from you. It is meant to meet you where you are.',
@@ -181,6 +197,8 @@ $products = [
   ],
   'beautiful-seasons' => [
     'title' => 'Beautiful Seasons Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'seo_title' => 'Printable Adult Coloring Book PDF: Beautiful Seasons',
+    'seo_desc' => 'A printable adult coloring book with 20 cozy scenes, five for each season. Clear lines and big open spaces. Print any page again for yourself. $4.99.',
     'moment' => 'Sometimes you feel like coloring because you can.',
     'note' => [
       'I personally love coloring, and I hope you\'ll enjoy these seasonal images as much as I do.',
@@ -199,6 +217,8 @@ $products = [
   ],
   'gen-x-girls-we-used-to-be' => [
     'title' => 'Gen X: The Girls We Used to Be Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'seo_title' => 'Gen X Coloring Book (70s, 80s & 90s), Printable PDF',
+    'seo_desc' => '30 printable scenes from growing up Gen X: the roller rink, the record store, sleepovers, big hair and first cars. Print one page or all of them. $4.99.',
     'moment' => '30 nostalgic scenes from the 1970s, 1980s and 1990s.',
     'note' => [
       'I personally love coloring, and I hope these pages bring back some of the little things that made growing up Gen X so memorable.',
@@ -218,6 +238,8 @@ $products = [
   ],
   'a-world-of-possibilities' => [
     'title' => 'A World of Possibilities Coloring Book', 'price' => '4.99', 'label' => '$4.99', 'format' => 'Printable PDF',
+    'seo_title' => 'Printable Coloring Book: A World of Possibilities',
+    'seo_desc' => 'A printable adult coloring book with 20 scenes of hobbies, outings and little adventures: a pottery studio, a train ride, a bookshop, stargazing. $4.99.',
     'moment' => '20 moments of discovery to make your own.',
     'note' => [
       'I personally love coloring, and I hope you enjoy exploring these little moments and new possibilities as much as I enjoyed imagining them.',
@@ -237,6 +259,8 @@ $products = [
   ],
   'my-year-my-way' => [
     'title' => 'My Year, My Way', 'price' => '5.99', 'label' => '$5.99', 'format' => 'PDF: digital + print',
+    'seo_title' => '2027 Planner for Women: My Year, My Way (PDF)',
+    'seo_desc' => 'A 2027 planner with goals, daily pages, gratitude and trackers for habits, mood and sleep. Undated daily pages, so start any day. Fillable PDF plus print, $5.99.',
     'moment' => 'A whole year of pages that are about you, not anyone else\'s schedule.',
     'note' => [
       'I made this for 2027: a place for my goals, the things I\'m grateful for, and the small daily rhythms that make a week feel like mine.',
@@ -258,6 +282,8 @@ $products = [
   ],
   'discover-sewing' => [
     'title' => 'Discover Sewing', 'price' => '8.99', 'label' => '$8.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'Beginner Sewing Projects & Patterns: Discover Sewing',
+    'seo_desc' => 'Sewing for beginners: a guide, 12 small projects with full-size printable patterns, and a studio book to track what you make. No machine to start. $8.99.',
     'moment' => 'One little stitch. One new possibility.',
     'note' => [
       'I made this for the hobby that kept getting pushed to later. You can start with a needle, thread and a scrap of fabric. A sewing machine can come later.',
@@ -280,6 +306,8 @@ $products = [
   ],
   'discover-crochet' => [
     'title' => 'Discover Crochet', 'price' => '8.99', 'label' => '$8.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'Easy Crochet Patterns for Beginners: Discover Crochet',
+    'seo_desc' => 'Crochet for beginners: a guide to first stitches, 12 easy projects with printable patterns, and a studio book to track what you make. $8.99.',
     'moment' => 'One little stitch. One new possibility.',
     'note' => [
       'I made this for the hobby that kept getting pushed to later. A hook, a ball of yarn and a little space are enough to begin.',

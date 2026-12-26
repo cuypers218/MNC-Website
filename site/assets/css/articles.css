@@ -43,3 +43,9 @@
   .a-body{font-size:1.06rem}
   .a-freebie{padding:28px 20px 24px}
 }
+
+/* The product cards under a post */
+.a-shop{max-width:680px;margin:56px auto 0}
+.a-shop h2{font-size:clamp(1.6rem,3vw,2rem);margin:0 0 22px;text-align:center}
+.a-shop .s-grid li{flex:0 1 calc((100% - 24px)/2)}
+@media (max-width:620px){.a-shop .s-grid li{flex-basis:100%}}

@@ -2,6 +2,7 @@
 // The Blog on the website (Dec 2026, was "Articles"): the list (/blog) and each post (/blog/<name>).
 // Same look as the Shop pages. The words live in includes/articles-data.php.
 require __DIR__ . '/includes/articles-data.php';
+require __DIR__ . '/includes/shop-data.php'; // the product card under each post
 
 $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
@@ -30,7 +31,7 @@ if ($a) {
   ]];
 } else {
   $url   = "$site/blog";
-  $title = 'The My Nest Chapter Blog: real evenings, real questions, from a solo mom in the empty nest | My Nest Chapter';
+  $title = 'Empty Nest Blog for Single & Solo Moms | My Nest Chapter';
   $desc  = 'What I tried in my own next chapter after my kids moved out, written down for single and solo moms in the empty nest. From Cece.';
   $share = "$site/assets/images/share-my-nest-chapter.jpg";
   $items = []; $n = 0;
@@ -59,7 +60,7 @@ if ($a) {
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
 <link rel="stylesheet" href="/assets/css/shop.css?v=5">
-<link rel="stylesheet" href="/assets/css/articles.css?v=1">
+<link rel="stylesheet" href="/assets/css/articles.css?v=2">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -119,6 +120,24 @@ if ($a) {
         <a class="btn" href="<?= e($a['hub_link']) ?>" data-umami-event="Article freebie click">Get it in the free Hub <span aria-hidden="true">&rarr;</span></a>
         <p class="a-free-note">Free to join. No card needed.</p>
       </aside>
+
+      <?php $shop = array_intersect_key($products, array_flip($a['shop'] ?? [])); if ($shop): ?>
+      <section class="a-shop" aria-labelledby="shop-h">
+        <h2 id="shop-h">From my Shop</h2>
+        <ul class="s-grid">
+        <?php foreach ($shop as $k => $x): ?>
+          <li><a class="s-card" href="/shop/<?= e($k) ?>" data-umami-event="Article product click" data-umami-event-product="<?= e($k) ?>">
+            <img src="<?= $img ?>shop/<?= e($k) ?>.webp?v=3" alt="" width="800" height="450" loading="lazy">
+            <span class="s-card-txt">
+              <h3><?= e($x['title']) ?></h3>
+              <p><?= e($x['moment']) ?></p>
+              <span class="s-card-go"><b><?= e($x['label']) ?></b> <span>Look inside <span aria-hidden="true">&rarr;</span></span></span>
+            </span>
+          </a></li>
+        <?php endforeach; ?>
+        </ul>
+      </section>
+      <?php endif; ?>
     </div>
   </article>
 
