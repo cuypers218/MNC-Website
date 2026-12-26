@@ -12,6 +12,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p:domain_verify" content="b4b2a258c0910e6fdc757099b96e7789"/>
 <title>Empty Nest Ideas &amp; Planners for Solo Moms | My Nest Chapter</title>
 <meta name="description" content="My Nest Chapter is a free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible.">
 <link rel="canonical" href="https://mynestchapter.com/">
