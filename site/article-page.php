@@ -127,7 +127,7 @@ if ($a) {
         <ul class="s-grid">
         <?php foreach ($shop as $k => $x): ?>
           <li><a class="s-card" href="/shop/<?= e($k) ?>" data-umami-event="Article product click" data-umami-event-product="<?= e($k) ?>">
-            <img src="<?= $img ?>shop/<?= e($k) ?>.webp?v=3" alt="" width="800" height="450" loading="lazy">
+            <img src="<?= $img ?>shop/<?= e($k) ?>.webp?v=4" alt="" width="800" height="450" loading="lazy">
             <span class="s-card-txt">
               <h3><?= e($x['title']) ?></h3>
               <p><?= e($x['moment']) ?></p>
