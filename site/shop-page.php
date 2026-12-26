@@ -79,7 +79,7 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=7">
+<link rel="stylesheet" href="/assets/css/shop.css?v=8">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <?php if ($p): ?><script src="/assets/js/shop.js?v=1" defer></script>
 <?php endif; ?><!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -92,16 +92,22 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 <main id="main">
 <?php if (!$p): ?>
 
-  <section class="s-head">
+  <section class="s-head s-head-lace">
     <div class="wrap">
       <h1>The Shop</h1>
-      <p>Things I made for my next chapter. Maybe one of them sparks something in yours.</p>
     </div>
   </section>
   <section class="s-list" aria-label="Products">
     <div class="wrap">
-      <nav class="s-aisles" aria-label="Shop categories">
-        <?php foreach ($shop_categories as $cid => $c): ?><a href="#<?= e($cid) ?>"><?= e($c['name']) ?></a><?php endforeach; ?>
+      <nav aria-label="Shop categories">
+        <ul class="cats s-cats">
+          <?php foreach ($shop_categories as $cid => $c): if ($cid === 'more') continue; ?>
+          <li><a class="cat" href="#<?= e($cid) ?>">
+            <img src="/assets/images/categories/<?= e($cid) ?>.webp" alt="" width="800" height="600">
+            <span class="cat-txt"><span class="s-cat-name"><?= e($c['name']) ?></span></span>
+          </a></li>
+          <?php endforeach; ?>
+        </ul>
       </nav>
       <?php foreach ($shop_categories as $cid => $c): ?>
       <section class="s-aisle" id="<?= e($cid) ?>" aria-labelledby="<?= e($cid) ?>-h">

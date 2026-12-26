@@ -131,3 +131,15 @@
 .p-big img{display:block;max-width:96vw;max-height:94vh;width:auto;height:auto;border-radius:8px}
 .p-big button{position:fixed;top:14px;right:14px;width:48px;height:48px;border:0;border-radius:50%;background:#fff;color:#222;font-size:1.8rem;line-height:1;cursor:pointer}
 @media (max-width:760px){.s-top:has(.p-pics){grid-template-columns:minmax(0,1fr)}.p-row img{padding:14px 14px 4px}.p-thumbs{gap:8px}.p-thumbs button{width:60px;height:60px}}
+
+/* The Shop front (Dec 26 2026): the homepage's coral and lace, and its picture squares for the four categories */
+.s-head-lace{position:relative;isolation:isolate;overflow:hidden;background:var(--coral);border-bottom:0;padding:84px 0 80px}
+.s-head-lace::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.58;background:url("/assets/images/lace-tile.webp") center/326px;-webkit-mask-image:radial-gradient(ellipse 34% 90% at center,rgba(0,0,0,.16) 45%,#000 100%);mask-image:radial-gradient(ellipse 34% 90% at center,rgba(0,0,0,.16) 45%,#000 100%)}
+.s-head-lace h1{margin-bottom:0;font-size:clamp(2.6rem,5.4vw,4rem)}
+.s-cats{max-width:1100px}
+.s-cats .cat img{aspect-ratio:1/1}
+.s-cats .cat-txt{padding:16px 14px 18px;text-align:center}
+.s-cat-name{font-family:var(--serif);font-size:1.3rem;font-weight:600;line-height:1.2}
+.s-list .s-pic,.s-list .s-card .s-pic .s-over{background:#FFE9E3}
+@media (max-width:760px){.s-head-lace{padding:52px 0 50px}.s-head-lace::before{background-size:270px}}
+@media (max-width:560px){.s-cats .cat-txt{padding:12px 8px 14px}.s-cat-name{font-size:1.1rem}}
