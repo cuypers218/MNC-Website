@@ -2,6 +2,7 @@
 // The Shop on the website (Dec 2026): one page for all products (/shop) and one for each (/shop/<name>).
 // These exist so search engines and AI tools can read what's for sale. Buying happens in the Hub.
 require __DIR__ . '/includes/shop-data.php';
+require __DIR__ . '/includes/shop-pictures.php';
 
 $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
@@ -45,9 +46,12 @@ if ($p) {
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'The Shop', 'itemListElement' => $items];
 }
 
-function card($k, $x, $img, $h = 'h2') { ?>
+function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); ?>
   <li><a class="s-card" href="/shop/<?= e($k) ?>">
-    <img src="<?= $img . e($k) ?>.webp?v=4" alt="" width="800" height="450" loading="lazy">
+    <span class="s-pic">
+      <img src="<?= $img . e(pic_cover($k, $x)) ?>" alt="" loading="lazy">
+      <?php if ($over): ?><img class="s-over" src="<?= $img . e($over) ?>?v=<?= $pics_v ?>" alt="" loading="lazy"><?php endif; ?>
+    </span>
     <span class="s-card-txt">
       <<?= $h ?>><?= e($x['title']) ?></<?= $h ?>>
       <p><?= e($x['moment']) ?></p>
@@ -75,9 +79,10 @@ function card($k, $x, $img, $h = 'h2') { ?>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=6">
+<link rel="stylesheet" href="/assets/css/shop.css?v=7">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
-<!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
+<?php if ($p): ?><script src="/assets/js/shop.js?v=1" defer></script>
+<?php endif; ?><!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
 </head>
 <body>
@@ -116,12 +121,32 @@ function card($k, $x, $img, $h = 'h2') { ?>
     <div class="wrap">
       <p class="s-back"><a href="/shop"><span aria-hidden="true">&larr;</span> Back to the Shop</a></p>
       <div class="s-top">
-        <div class="s-art<?= isset($p['cover']) ? ' s-art-cover' : '' ?>">
-          <?php if (isset($p['cover'])): ?>
-          <img src="<?= $img . e($p['cover']) ?>" alt="<?= e($p['title']) ?> illustrated cover" width="1122" height="1402">
-          <?php else: ?>
-          <img src="<?= $img . e($slug) ?>.webp?v=4" alt="" width="1672" height="941">
+        <?php
+          $slides = array_merge([[pic_cover($slug, $p), $p['title'] . ' cover']], array_map(fn($x) => [$x[0] . '?v=' . $pics_v, $x[1]], $shop_pictures[$slug]['slides'] ?? []));
+        ?>
+        <div class="p-pics" data-pics role="group" aria-label="Pictures of <?= e($p['title']) ?>">
+          <div class="p-stage">
+            <div class="p-row" tabindex="0">
+              <?php foreach ($slides as $i => [$file, $cap]): ?>
+              <figure>
+                <a href="<?= $img . e($file) ?>"><img src="<?= $img . e($file) ?>" alt="<?= e($cap) ?>"<?= $i ? ' loading="lazy"' : ' fetchpriority="high"' ?>></a>
+                <?php if ($i): ?><figcaption><?= e($cap) ?></figcaption><?php endif; ?>
+              </figure>
+              <?php endforeach; ?>
+            </div>
+            <?php if (count($slides) > 1): ?>
+            <button class="p-arrow p-prev" type="button" data-step="-1" aria-label="Previous picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+            <button class="p-arrow p-next" type="button" data-step="1" aria-label="Next picture"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+            <?php endif; ?>
+          </div>
+          <?php if (count($slides) > 1): ?>
+          <div class="p-thumbs">
+            <?php foreach ($slides as $i => [$file, $cap]): ?>
+            <button type="button" aria-label="Show picture <?= $i + 1 ?>: <?= e($cap) ?>" aria-current="<?= $i ? 'false' : 'true' ?>"><img src="<?= $img . e($file) ?>" alt="" loading="lazy"></button>
+            <?php endforeach; ?>
+          </div>
           <?php endif; ?>
+          <dialog class="p-big" aria-label="Larger picture"><form method="dialog"><button aria-label="Close">&times;</button></form><img alt=""></dialog>
         </div>
         <div class="s-buy">
           <h1><?= e($p['title']) ?></h1>
@@ -146,15 +171,6 @@ function card($k, $x, $img, $h = 'h2') { ?>
         </section>
       </div>
 
-      <?php if (isset($p['screenshot'])): ?>
-      <section class="s-look" aria-labelledby="look-h">
-        <h2 id="look-h">Look inside</h2>
-        <figure>
-          <a href="<?= $img . e($p['screenshot']) ?>"><img src="<?= $img . e($p['screenshot']) ?>" alt="<?= e($p['screen']) ?>" loading="lazy"></a>
-          <figcaption><?= e($p['screen']) ?></figcaption>
-        </figure>
-      </section>
-      <?php endif; ?>
     </div>
   </article>
 
