@@ -105,7 +105,7 @@ $products = [
       'The tracker lives in your Hub and saves to your account, so your checkmarks are on your phone, tablet, and computer. No app to download.',
     ],
     'after' => 'Download or read the workbook right after checkout. It stays in My Library.',
-    'cover' => 'goals-habits-cover.webp',
+    'cover' => 'goals-habits-cover.webp?v=2',
     'screenshot' => 'goals-habits-look-inside.png',
     'screen' => 'My Habit Tracker with three sample habits and a week of checkmarks',
   ],

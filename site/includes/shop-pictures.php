@@ -3,7 +3,7 @@
 // 'hover'  = what shows when she rolls over the card.
 // 'slides' = the pictures after the cover on the product page: [file, caption].
 // These are real pages and real screens. When you change a file, bump $pics_v.
-$pics_v = '3';
+$pics_v = '4';
 $pages = fn($s, $cap) => [$s . '-pages.webp', $cap];
 $shop_pictures = [
   'discover-sewing' => ['hover' => 'discover-sewing-made.webp', 'slides' => [
@@ -27,7 +27,7 @@ $shop_pictures = [
   'goals-habits' => ['slides' => [
     $pages('goals-habits', 'The workbook cover and seven of the pages inside'),
     ['goals-habits-look-inside.png', 'My Habit Tracker with three sample habits']]],
-  'workbook' => ['cover' => 'workbook-cover.webp', 'slides' => [$pages('workbook', 'The cover and seven of the pages inside')]],
+  'workbook' => ['cover' => 'workbook-cover.webp?v=2', 'slides' => [$pages('workbook', 'The cover and seven of the pages inside')]],
   'someday-companion' => ['cover' => 'someday-companion-cover.webp', 'slides' => [$pages('someday-companion', 'Eight of the pages inside')]],
 ];
 // Apps show their own screen.
@@ -36,7 +36,7 @@ foreach (['garage-sale', 'cooking', 'where-to-next', 'room-rental', 'weekend-jar
 }
 function pic_cover($k, $x) {
   global $shop_pictures;
-  return $shop_pictures[$k]['cover'] ?? $x['cover'] ?? $k . '.webp?v=6';
+  return $shop_pictures[$k]['cover'] ?? $x['cover'] ?? $k . '.webp?v=7';
 }
 function pic_hover($k) {
   global $shop_pictures;
