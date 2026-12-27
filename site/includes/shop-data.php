@@ -289,7 +289,7 @@ $products = [
       'Print Edition PDF: print the pages you want and fill them in by hand',
     ],
     'after' => 'Download both versions right after checkout. They stay in My Library.',
-    'cover' => 'my-year-my-way-cover.webp',
+    'cover' => 'my-year-my-way-cover.webp?v=2',
     'screenshot' => 'my-year-my-way-look-inside.webp',
     'screen' => 'The My Day page from the Digital Edition',
   ],
