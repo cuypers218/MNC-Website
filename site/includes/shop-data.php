@@ -49,14 +49,14 @@ $products = [
     'screen' => 'My Week with sample meals',
   ],
   'someday-companion' => [
-    'title' => 'The Someday List Companion', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
-    'seo_title' => 'Bucket List Planner: The Someday List Companion',
+    'title' => 'The Someday List', 'price' => '4.99', 'label' => '$4.99', 'format' => 'PDF: digital + print',
+    'seo_title' => 'Bucket List Planner: The Someday List Workbook',
     'seo_desc' => 'A bucket list planner for the things you said you\'d do someday. Pick one and plan it out. Fillable PDF plus a print version, $4.99.',
     'moment' => 'That list of things you\'ll do someday. Someday could be now.',
     'for' => 'For a mom who has a list of somedays and wants to pick one and plan it out.',
     'note' => [
       'For years my someday list lived in my head, behind everything the kids needed.',
-      'Writing it down came first. Planning one of them came next. That\'s what the Companion is for.',
+      'Writing it down came first. Planning one of them came next. That\'s what this workbook is for.',
     ],
     'inside' => [
       'You get two versions: an interactive Digital Edition and a Print Edition.',
@@ -200,8 +200,8 @@ $products = [
       'Print Edition PDF: print it and fill it in by hand.',
     ],
     'after' => 'Download both versions right after checkout. They stay in My Library.',
-    'cover' => 'when-your-house-gets-quiet-cover.webp',
-    'screenshot' => 'when-your-house-gets-quiet-look-inside.webp',
+    'cover' => 'when-your-house-gets-quiet-cover.webp?v=2',
+    'screenshot' => 'when-your-house-gets-quiet-look-inside.webp?v=2',
     'screen' => 'The Emotional Check-In page from the Digital Edition',
   ],
   'beautiful-seasons' => [

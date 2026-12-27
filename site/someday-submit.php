@@ -45,8 +45,8 @@ $html = mnc_email_wrapper('
           <table width="100%" cellpadding="0" cellspacing="0">
             ' . $listRows . '
           </table>
-          <p style="margin:32px 0 8px;">Now that they\'re written down, the Someday Companion is one way to look at them, one item at a time. No pressure to do everything. It\'s a way to figure out where to start.</p>
-          ' . mnc_email_button('https://hub.mynestchapter.com/#/shop/someday-companion', 'See the Someday Companion') . mnc_email_sign(),
+          <p style="margin:32px 0 8px;">Now that they\'re written down, The Someday List workbook is one way to look at them, one item at a time. No pressure to do everything. It\'s a way to figure out where to start.</p>
+          ' . mnc_email_button('https://hub.mynestchapter.com/#/shop/someday-companion', 'See The Someday List') . mnc_email_sign(),
     'You\'re receiving this because you built a Someday List at <a href="https://mynestchapter.com" style="color:#1c1c1c;">mynestchapter.com</a>');
 
 mail(
