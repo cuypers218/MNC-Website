@@ -44,7 +44,7 @@ $products = [
       'Saved to your Hub, so it\'s on your phone at the store',
     ],
     'after' => 'Opens in your Hub after checkout, and stays in My Library.',
-    'cover' => 'cooking-cover.webp',
+    'cover' => 'cooking-cover.webp?v=2',
     'screenshot' => 'cooking-look-inside.png',
     'screen' => 'My Week with sample meals',
   ],
