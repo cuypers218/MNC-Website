@@ -87,9 +87,9 @@ $products = [
     'after' => 'Download both versions right after checkout. They stay in My Library.',
   ],
   'goals-habits' => [
-    'title' => 'Empty Nest Goals & Habits Bundle', 'price' => '17.99', 'label' => '$17.99', 'format' => 'PDF bundle + online tracker',
+    'title' => 'Empty Nest Goals & Habits Bundle', 'price' => '9.99', 'label' => '$9.99', 'format' => 'PDF bundle + online tracker',
     'seo_title' => '30-Day Goals & Habits Workbook for Empty Nest Moms',
-    'seo_desc' => 'Choose three goals and three habits that support them over 30 days. Print and fillable workbook, plus an online habit tracker for your phone. $17.99.',
+    'seo_desc' => 'Choose three goals and three habits that support them over 30 days. Print and fillable workbook, plus an online habit tracker for your phone. $9.99.',
     'moment' => 'What do you want your days to look like now that the kids have moved out?',
     'for' => 'For a mom who wants to choose a few goals and habits of her own and try them for 30 days.',
     'note' => [
