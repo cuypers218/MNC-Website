@@ -179,7 +179,7 @@ $products = [
       'Works on your phone and computer, with its own icon for your home screen.',
     ],
     'after' => 'Opens in your Hub after checkout, and stays in My Library.',
-    'cover' => 'weekend-jar-cover.webp',
+    'cover' => 'weekend-jar-cover.webp?v=2',
     'screenshot' => 'weekend-jar-look-inside.webp',
     'screen' => 'The two jars, Going Out and Staying In, ready for a tap',
   ],
