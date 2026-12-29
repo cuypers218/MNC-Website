@@ -22,7 +22,7 @@ $products = [
       'Where to sell what\'s left, and a place to keep the memories that went with it',
     ],
     'after' => 'Opens in your Hub after checkout, and stays in My Library.',
-    'cover' => 'garage-sale-cover.webp?v=4',
+    'cover' => 'garage-sale-cover.webp?v=5',
     'screenshot' => 'garage-sale-look-inside.png',
     'screen' => 'Sort + Price screen with sample sale items',
   ],
