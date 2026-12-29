@@ -168,8 +168,8 @@ $products = [
     'moment' => 'Two jars of weekend ideas, one for going out and one for staying in.',
     'for' => 'For a mom looking at an open weekend who wants an idea to try, out of the house or at home.',
     'note' => [
-      'Coming up with something new to do is harder than it sounds. And trying things on your own can feel a little scary at first. I know, because I felt it too.',
-      'So I filled two jars with ideas, one for going out and one for staying in. Some are small and easy. Some ask you to be a little brave. None of them have to be done perfectly.',
+      'The first time I went to the movies by myself, I picked the showing right at dusk. I guess I thought if it was dark, nobody would see me. No one even looked twice, and now I go at least once a month.',
+      'So I filled two jars with things to do. Pull from Going Out when you want to get out of the house. Pull from Staying In when it\'s cold or rainy, or you don\'t feel like dealing with people.',
     ],
     'inside' => [
       'Tap a jar and a little scroll comes out with one weekend idea and three ways to try it.',
