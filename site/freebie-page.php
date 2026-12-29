@@ -46,7 +46,7 @@ $desc = $d['seo_desc'];
       <p class="s-back"><a href="/freebies"><span aria-hidden="true">&larr;</span> Back to Freebies</a></p>
       <div class="s-top">
         <div class="s-art s-art-cover">
-          <img src="/assets/images/freebies/<?= e($img) ?>.jpg" alt="" width="600" height="900">
+          <img src="/assets/images/freebies/<?= e($img) ?>.jpg?v=2" alt="" width="600" height="900">
         </div>
         <div class="s-buy">
           <h1><?= e($t) ?></h1>

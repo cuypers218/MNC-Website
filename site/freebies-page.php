@@ -53,7 +53,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
       <ul class="s-grid f-grid">
       <?php foreach ($free as [$img, $t, $kind, $body, $cta, $href]): ?>
         <li><a class="s-card" href="/freebies/<?= e($img) ?>">
-          <img src="/assets/images/freebies/<?= e($img) ?>.jpg" alt="" width="600" height="900" loading="lazy">
+          <img src="/assets/images/freebies/<?= e($img) ?>.jpg?v=2" alt="" width="600" height="900" loading="lazy">
           <span class="s-card-txt">
             <span class="f-kind"><?= e($kind) ?></span>
             <h2><?= e($t) ?></h2>
