@@ -3,7 +3,7 @@
 // 'hover'  = what shows when she rolls over the card.
 // 'slides' = the pictures after the cover on the product page: [file, caption].
 // These are real pages and real screens. When you change a file, bump $pics_v.
-$pics_v = '10';
+$pics_v = '11';
 $pages = fn($s, $cap) => [$s . '-pages.webp', $cap];
 $shop_pictures = [
   'discover-sewing' => ['hover' => 'discover-sewing-made.webp', 'slides' => [
