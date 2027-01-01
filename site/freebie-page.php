@@ -4,6 +4,7 @@ $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 require __DIR__ . '/includes/freebies-data.php';
+require __DIR__ . '/includes/tags.php';
 $slug = isset($_GET['item']) && is_string($_GET['item']) ? $_GET['item'] : '';
 $f = null; foreach ($free as $row) if ($row[0] === $slug) $f = $row;
 if (!$f || !isset($free_detail[$slug])) { header('Location: /freebies', true, 302); exit; }
@@ -32,7 +33,7 @@ $desc = $d['seo_desc'];
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=6">
+<link rel="stylesheet" href="/assets/css/shop.css?v=10">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -46,12 +47,15 @@ $desc = $d['seo_desc'];
       <p class="s-back"><a href="/freebies"><span aria-hidden="true">&larr;</span> Back to Freebies</a></p>
       <div class="s-top">
         <div class="s-art s-art-cover">
-          <img src="/assets/images/freebies/<?= e($img) ?>.jpg?v=4" alt="" width="600" height="900">
+          <img src="/assets/images/freebies/covers/<?= e($img) ?>.webp" alt="" width="800" height="1000">
         </div>
         <div class="s-buy">
           <h1><?= e($t) ?></h1>
           <p class="s-moment"><?= e($body) ?></p>
-          <p class="s-price"><b>Free</b> <span><?= e($kind) ?></span></p>
+          <p class="s-price"><b>Free</b></p>
+          <?php tags($d); ?>
+          <p class="s-for"><b>What you get:</b> <?= e($d['what']) ?></p>
+          <p class="s-for"><b>How to use it:</b> <?= e($d['how']) ?></p>
           <p class="s-for"><b>Who it&rsquo;s for:</b> <?= e($d['for']) ?></p>
           <a class="btn" href="<?= e($href) ?>" data-umami-event="Freebie click: <?= e($t) ?>"><?= e($cta) ?> <span aria-hidden="true">&rarr;</span></a>
         </div>

@@ -13,6 +13,8 @@
 .s-card-txt{display:flex;flex-direction:column;flex:1;padding:20px 22px 22px}
 .s-card h2,.s-card h3{font-size:1.25rem;margin:0 0 8px;text-wrap:balance}
 .s-card p{font-size:.95rem;line-height:1.55;color:var(--ink-soft)}
+.s-card p+p{margin-top:8px}
+.s-card p b{color:var(--ink)}
 .s-card-go{display:flex;justify-content:space-between;align-items:baseline;gap:12px;margin-top:auto;padding-top:18px;font-size:.95rem;font-weight:600;color:var(--btn)}
 .s-card-go b{font-size:1.2rem;color:var(--ink)}
 
@@ -78,15 +80,10 @@
   .s-grid li,.s-grid-small li{flex-basis:100%}
 }
 
-/* Freebies page (Dec 2026): cards use Cece's tall Pinterest pins */
-.f-grid li{flex:0 1 calc((100% - 72px)/4)}
-.f-grid .s-card img{aspect-ratio:2/3}
-.f-kind{font-size:.8rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px}
+/* Freebies page: the same cards as the Shop */
 .f-more{max-width:720px;margin:48px auto 0;text-align:center;background:#EAF7FA;border:1.5px solid #BFE8F3;border-radius:20px;padding:28px 28px 32px}
 .f-more h2{font-size:1.5rem;margin:0 0 10px}
 .f-more p{margin:0 0 18px;line-height:1.6}
-@media (max-width:980px){.f-grid li{flex-basis:calc((100% - 24px)/2)}}
-@media (max-width:560px){.f-grid li{flex-basis:100%}}
 
 /* Freebies page: what else is in the Hub */
 .f-more:has(.f-list){max-width:860px;padding:36px 40px 32px}
@@ -148,14 +145,14 @@
 .s-tags{display:flex;flex-wrap:wrap;gap:6px}
 .s-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px rgba(43,36,39,.16)}
 .s-tag svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
-.s-tag-app{background:var(--btn);color:#fff}
+.s-tag-main{background:var(--btn);color:#fff}
 .s-pic .s-tags{position:absolute;left:10px;right:10px;bottom:12px;justify-content:center}
 .s-card .s-pic img:not(.s-over){padding-bottom:54px}
 .s-grid-small .s-card .s-pic{aspect-ratio:1/1}
 .s-grid-small .s-card .s-pic img:not(.s-over){padding-bottom:78px}
 .s-buy .s-tags{gap:8px;margin:0 0 22px}
 .s-buy .s-tag{padding:7px 14px 7px 11px;font-size:.95rem;border:1px solid #FFD3C4;box-shadow:none}
-.s-buy .s-tag-app{border-color:var(--btn)}
+.s-buy .s-tag-main{border-color:var(--btn)}
 .s-buy .s-price{margin-bottom:14px}
 
 /* Four tags (sewing and crochet) take two lines at every size */

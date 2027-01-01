@@ -4,7 +4,6 @@
 // When a price or description changes in the Hub, change it here too.
 // 'gets' = the little tags on the cover, so she knows what she's buying: 'app' (is one or comes with one), 'help' (she can ask a question on any step),
 // 'type' (a PDF with boxes to type in) and 'print' (a PDF made to print). Same list as `gets` in the Hub's shop-items.ts.
-$shop_tags = ['app' => 'App', 'help' => 'Help as you go', 'type' => 'Fillable PDF', 'print' => 'Printable PDF'];
 $products = [
   'garage-sale' => [
     'title' => 'Garage Sale Planner', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive tool', 'gets' => ['app'],
@@ -135,7 +134,7 @@ $products = [
       'Works on your phone and computer and saves to your account. Put it on your phone\'s home screen, open it there once, and your trips open without internet too.',
     ],
     'after' => 'Opens in your Hub after checkout, and stays in My Library.',
-    'cover' => 'where-to-next-cover.webp?v=2',
+    'cover' => 'where-to-next-cover.webp?v=3',
     'screenshot' => 'where-to-next-look-inside.webp',
     'screen' => 'A trip in the app, with its five steps: Pick it, Book it, Pack it, Go and Remember it',
   ],

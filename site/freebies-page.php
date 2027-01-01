@@ -1,14 +1,15 @@
 <?php
 // Freebies on the website (Dec 2026): every free thing Cece made, in one place, so Google and
 // Pinterest can find them. The quiz, Someday List and coloring pages open right here; the
-// printables live in the free Hub. Card pictures are her Pinterest pins.
+// rest lives in the free Hub. Cards show the cover, what it is, what she gets and how to use it.
 $site = 'https://mynestchapter.com';
 $hub  = 'https://hub.mynestchapter.com/';
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 require __DIR__ . '/includes/freebies-data.php';
+require __DIR__ . '/includes/tags.php';
 $url = "$site/freebies";
 $title = 'Free Empty Nest Printables, Quiz & Coloring | My Nest Chapter';
-$desc = 'Free things I made for single and solo moms in the empty nest: my book, the 6pm Cheat Sheet, a quiz, coloring pages, stickers and a Someday List.';
+$desc = 'Free things I made for single and solo moms in the empty nest: my ebook, the 6pm Cheat Sheet, a quiz, coloring pages, stickers and a Someday List.';
 $items = []; $n = 0;
 foreach ($free as $f) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'name' => $f[1], 'url' => "$site/freebies/{$f[0]}"];
 $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Freebies', 'itemListElement' => $items];
@@ -33,7 +34,7 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=6">
+<link rel="stylesheet" href="/assets/css/shop.css?v=10">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
 <script defer src="https://cloud.umami.is/script.js" data-website-id="035bea77-146e-4093-99c3-b75c4420ad9b" data-domains="mynestchapter.com"></script>
@@ -45,19 +46,22 @@ $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'Fre
   <section class="s-head">
     <div class="wrap">
       <h1>Freebies</h1>
-      <p>Free things I made for this chapter. Take what you like. The printables are waiting in my free Hub.</p>
+      <p>Free things I made for this chapter. Take what you like. Each one says what it is and how you can use it.</p>
     </div>
   </section>
   <section class="s-list" aria-label="Free things">
     <div class="wrap">
-      <ul class="s-grid f-grid">
-      <?php foreach ($free as [$img, $t, $kind, $body, $cta, $href]): ?>
+      <ul class="s-grid">
+      <?php foreach ($free as [$img, $t]): $d = $free_detail[$img]; ?>
         <li><a class="s-card" href="/freebies/<?= e($img) ?>">
-          <img src="/assets/images/freebies/<?= e($img) ?>.jpg?v=4" alt="" width="600" height="900" loading="lazy">
+          <span class="s-pic">
+            <img src="/assets/images/freebies/covers/<?= e($img) ?>.webp" alt="" width="800" height="1000" loading="lazy">
+            <?php tags($d); ?>
+          </span>
           <span class="s-card-txt">
-            <span class="f-kind"><?= e($kind) ?></span>
             <h2><?= e($t) ?></h2>
-            <p><?= e($body) ?></p>
+            <p><b>What you get:</b> <?= e($d['what']) ?></p>
+            <p><b>How to use it:</b> <?= e($d['how']) ?></p>
             <span class="s-card-go"><b>Free</b> <span>Look inside <span aria-hidden="true">&rarr;</span></span></span>
           </span>
         </a></li>
