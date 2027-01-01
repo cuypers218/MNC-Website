@@ -143,3 +143,32 @@
 .s-list .s-pic,.s-list .s-card .s-pic .s-over{background:#FFE9E3}
 @media (max-width:760px){.s-head-lace{padding:52px 0 50px}.s-head-lace::before{background-size:270px}}
 @media (max-width:560px){.s-cats .cat-txt{padding:12px 8px 14px}.s-cat-name{font-size:1.1rem}}
+
+/* What you get (Dec 31 2026): little tags along the bottom of the picture, under the cover so they never hide it */
+.s-tags{display:flex;flex-wrap:wrap;gap:6px}
+.s-tag{display:inline-flex;align-items:center;gap:5px;padding:5px 10px 5px 8px;border-radius:999px;background:#fff;color:var(--ink);font-size:.8rem;font-weight:600;line-height:1.2;white-space:nowrap;box-shadow:0 1px 3px rgba(43,36,39,.16)}
+.s-tag svg{flex:none;width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.s-tag-app{background:var(--btn);color:#fff}
+.s-pic .s-tags{position:absolute;left:10px;right:10px;bottom:12px;justify-content:center}
+.s-card .s-pic img:not(.s-over){padding-bottom:54px}
+.s-grid-small .s-card .s-pic{aspect-ratio:1/1}
+.s-grid-small .s-card .s-pic img:not(.s-over){padding-bottom:78px}
+.s-buy .s-tags{gap:8px;margin:0 0 22px}
+.s-buy .s-tag{padding:7px 14px 7px 11px;font-size:.95rem;border:1px solid #FFD3C4;box-shadow:none}
+.s-buy .s-tag-app{border-color:var(--btn)}
+.s-buy .s-price{margin-bottom:14px}
+
+/* Category pages: one category at a time, with the others a tap away */
+.s-head-cat{padding:56px 0 52px}
+.s-aisles a[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}
+.s-aisle:not(section){padding-top:28px}
+.s-cat-line{margin:0 auto 32px;text-align:center;font-size:1.15rem;color:var(--ink)}
+.s-cats .s-cat-name{margin:0;font-size:1.3rem}
+.s-cats .cat-line{margin-top:6px}
+@media (max-width:760px){.s-head-cat{padding:36px 0 34px}}
+@media (max-width:560px){.s-aisles{gap:8px}.s-aisles a{padding:10px 14px;font-size:.9rem}.s-cats .s-cat-name{font-size:1.1rem}}
+/* Narrow cards: three tags take two lines, so the picture makes room */
+@media (min-width:981px) and (max-width:1160px),(min-width:561px) and (max-width:780px),(max-width:385px){
+  .s-grid:not(.s-grid-small) .s-card .s-pic{aspect-ratio:1/1}
+  .s-grid:not(.s-grid-small) .s-card .s-pic img:not(.s-over){padding-bottom:80px}
+}

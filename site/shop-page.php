@@ -1,5 +1,6 @@
 <?php
-// The Shop on the website (Dec 2026): one page for all products (/shop) and one for each (/shop/<name>).
+// The Shop on the website (Dec 2026): the front (/shop), a page for each category
+// (/shop/workbooks and so on, /shop/everything for all of it) and one for each product (/shop/<name>).
 // These exist so search engines and AI tools can read what's for sale. Buying happens in the Hub.
 require __DIR__ . '/includes/shop-data.php';
 require __DIR__ . '/includes/shop-pictures.php';
@@ -9,6 +10,12 @@ $hub  = 'https://hub.mynestchapter.com/';
 $slug = isset($_GET['item']) && is_string($_GET['item']) ? $_GET['item'] : '';
 $p    = $products[$slug] ?? null;
 if ($slug !== '' && !$p) { header('Location: /shop', true, 301); exit; }
+$cat  = isset($_GET['cat']) && is_string($_GET['cat']) ? $_GET['cat'] : '';
+$all  = $cat === 'everything';
+if ($cat !== '' && !$all && !isset($shop_categories[$cat])) { header('Location: /shop', true, 301); exit; }
+// The category a product sits in, for its way back.
+$home_cat = '';
+foreach ($shop_categories as $cid => $c) if ($p && in_array($slug, $c['slugs'], true)) $home_cat = $cid;
 
 function e($s) { return htmlspecialchars($s, ENT_QUOTES, 'UTF-8'); }
 $img = '/assets/images/shop/';
@@ -34,23 +41,49 @@ if ($p) {
     ['@type' => 'BreadcrumbList', 'itemListElement' => [
       ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "$site/"],
       ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => "$site/shop"],
-      ['@type' => 'ListItem', 'position' => 3, 'name' => $p['title'], 'item' => $url]]],
+      ['@type' => 'ListItem', 'position' => 3, 'name' => $shop_categories[$home_cat]['name'], 'item' => "$site/shop/$home_cat"],
+      ['@type' => 'ListItem', 'position' => 4, 'name' => $p['title'], 'item' => $url]]],
   ]];
+} elseif ($cat !== '') {
+  $url   = "$site/shop/$cat";
+  $c     = $shop_categories[$cat] ?? ['name' => 'Everything in the Shop', 'line' => ''];
+  $title = $c['seo_title'] ?? $c['name'] . ' | My Nest Chapter';
+  $desc  = $c['seo_desc'] ?? 'Every workbook, planner, app, coloring book and craft set I made for single and solo moms in the empty nest, all on one page. From $4.99.';
+  $share = "$site/assets/images/share-my-nest-chapter.jpg";
+  $items = []; $n = 0;
+  foreach ($all ? array_merge(...array_column(array_values($shop_categories), 'slugs')) : $c['slugs'] as $k) if (isset($products[$k])) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $products[$k]['title']];
+  $ld = ['@context' => 'https://schema.org', '@graph' => [
+    ['@type' => 'ItemList', 'name' => $c['name'], 'itemListElement' => $items],
+    ['@type' => 'BreadcrumbList', 'itemListElement' => [
+      ['@type' => 'ListItem', 'position' => 1, 'name' => 'Home', 'item' => "$site/"],
+      ['@type' => 'ListItem', 'position' => 2, 'name' => 'Shop', 'item' => "$site/shop"],
+      ['@type' => 'ListItem', 'position' => 3, 'name' => $c['name'], 'item' => $url]]]]];
 } else {
   $url   = "$site/shop";
   $title = 'Empty Nest Workbooks, Planners & Hobby Books | My Nest Chapter';
   $desc  = 'Workbooks, planners, coloring books and beginner sewing and crochet sets I made for single and solo moms in the empty nest. Digital, from $4.99.';
   $share = "$site/assets/images/share-my-nest-chapter.jpg";
   $items = []; $n = 0;
-  foreach ($products as $k => $x) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $x['title']];
+  foreach ($shop_categories as $cid => $c) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$cid", 'name' => $c['name']];
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'The Shop', 'itemListElement' => $items];
 }
+
+// What she gets, as little tags: an app, a PDF to type in, a PDF to print.
+function tags($x) { global $shop_tags;
+  $icons = [
+    'app'   => '<rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18h3"/>',
+    'type'  => '<path d="M4 20l1-4.5L16.5 4a2.1 2.1 0 013 3L8 18.5 4 20z"/><path d="M14.5 6l3 3"/>',
+    'print' => '<path d="M7 9V3h10v6M7 17H4.5A1.5 1.5 0 013 15.5v-5A1.5 1.5 0 014.5 9h15a1.5 1.5 0 011.5 1.5v5a1.5 1.5 0 01-1.5 1.5H17"/><path d="M7 14h10v7H7z"/>',
+  ]; ?>
+  <span class="s-tags"><?php foreach ($x['gets'] ?? [] as $t): ?><span class="s-tag s-tag-<?= $t ?>"><svg viewBox="0 0 24 24" aria-hidden="true"><?= $icons[$t] ?></svg><?= e($shop_tags[$t]) ?></span> <?php endforeach; ?></span>
+<?php }
 
 function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); ?>
   <li><a class="s-card" href="/shop/<?= e($k) ?>">
     <span class="s-pic">
       <img src="<?= $img . e(pic_cover($k, $x)) ?>" alt="" loading="lazy">
       <?php if ($over): ?><img class="s-over" src="<?= $img . e($over) ?>?v=<?= $pics_v ?>" alt="" loading="lazy"><?php endif; ?>
+      <?php tags($x); ?>
     </span>
     <span class="s-card-txt">
       <<?= $h ?>><?= e($x['title']) ?></<?= $h ?>>
@@ -79,7 +112,7 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
 <link rel="stylesheet" href="/assets/css/homepage.css?v=11">
-<link rel="stylesheet" href="/assets/css/shop.css?v=8">
+<link rel="stylesheet" href="/assets/css/shop.css?v=9">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <?php if ($p): ?><script src="/assets/js/shop.js?v=1" defer></script>
 <?php endif; ?><!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -90,34 +123,55 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 <?php $navCurrent = 'shop'; $navHub = $hub; require __DIR__ . '/includes/site-nav.php'; ?>
 
 <main id="main">
-<?php if (!$p): ?>
+<?php if ($cat !== ''): ?>
+
+  <section class="s-head s-head-lace s-head-cat">
+    <div class="wrap">
+      <h1><?= e($c['name']) ?></h1>
+    </div>
+  </section>
+  <section class="s-list" aria-label="Products">
+    <div class="wrap">
+      <nav class="s-aisles" aria-label="Shop categories">
+        <?php foreach ($shop_categories as $cid => $x): ?>
+        <a href="/shop/<?= e($cid) ?>"<?= $cid === $cat ? ' aria-current="page"' : '' ?>><?= e($x['name']) ?></a>
+        <?php endforeach; ?>
+        <a href="/shop/everything"<?= $all ? ' aria-current="page"' : '' ?>>Everything</a>
+      </nav>
+      <?php if ($all): foreach ($shop_categories as $cid => $x): ?>
+      <section class="s-aisle" aria-labelledby="<?= e($cid) ?>-h">
+        <div class="s-aisle-head">
+          <h2 id="<?= e($cid) ?>-h"><?= e($x['name']) ?></h2>
+        </div>
+        <ul class="s-grid"><?php foreach ($x['slugs'] as $k) if (isset($products[$k])) card($k, $products[$k], $img, 'h3'); ?></ul>
+      </section>
+      <?php endforeach; else: ?>
+      <div class="s-aisle">
+        <?php if ($c['line'] !== ''): ?><p class="s-cat-line"><?= e($c['line']) ?></p><?php endif; ?>
+        <ul class="s-grid"><?php foreach ($c['slugs'] as $k) if (isset($products[$k])) card($k, $products[$k], $img); ?></ul>
+      </div>
+      <?php endif; ?>
+    </div>
+  </section>
+
+<?php elseif (!$p): ?>
 
   <section class="s-head s-head-lace">
     <div class="wrap">
       <h1>The Shop</h1>
     </div>
   </section>
-  <section class="s-list" aria-label="Products">
+  <section class="s-list" aria-label="Shop categories">
     <div class="wrap">
-      <nav aria-label="Shop categories">
-        <ul class="cats s-cats">
-          <?php foreach ($shop_categories as $cid => $c): if ($cid === 'more') continue; ?>
-          <li><a class="cat" href="#<?= e($cid) ?>">
-            <img src="/assets/images/categories/<?= e($cid) ?>.webp" alt="" width="800" height="600">
-            <span class="cat-txt"><span class="s-cat-name"><?= e($c['name']) ?></span></span>
-          </a></li>
-          <?php endforeach; ?>
-        </ul>
-      </nav>
-      <?php foreach ($shop_categories as $cid => $c): ?>
-      <section class="s-aisle" id="<?= e($cid) ?>" aria-labelledby="<?= e($cid) ?>-h">
-        <div class="s-aisle-head">
-          <h2 id="<?= e($cid) ?>-h"><?= e($c['name']) ?></h2>
-          <?php if ($c['line'] !== ''): ?><p><?= e($c['line']) ?></p><?php endif; ?>
-        </div>
-        <ul class="s-grid"><?php foreach ($c['slugs'] as $k) if (isset($products[$k])) card($k, $products[$k], $img, 'h3'); ?></ul>
-      </section>
-      <?php endforeach; ?>
+      <ul class="cats s-cats">
+        <?php foreach ($shop_categories as $cid => $c): if ($cid === 'more') continue; ?>
+        <li id="<?= e($cid) ?>"><a class="cat" href="/shop/<?= e($cid) ?>">
+          <img src="/assets/images/categories/<?= e($cid) ?>.webp" alt="" width="800" height="600">
+          <span class="cat-txt"><h2 class="s-cat-name"><?= e($c['name']) ?></h2><span class="cat-line"><?= e($c['line']) ?></span></span>
+        </a></li>
+        <?php endforeach; ?>
+      </ul>
+      <p class="cats-all"><a href="/shop/everything">See everything on one page <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
@@ -125,7 +179,7 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 
   <article class="s-item">
     <div class="wrap">
-      <p class="s-back"><a href="/shop"><span aria-hidden="true">&larr;</span> Back to the Shop</a></p>
+      <p class="s-back"><a href="/shop/<?= e($home_cat) ?>"><span aria-hidden="true">&larr;</span> Back to <?= e($shop_categories[$home_cat]['name']) ?></a></p>
       <div class="s-top">
         <?php
           $slides = array_merge([[pic_cover($slug, $p), $p['title'] . ' cover']], array_map(fn($x) => [$x[0] . '?v=' . $pics_v, $x[1]], $shop_pictures[$slug]['slides'] ?? []));
@@ -158,7 +212,8 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
           <h1><?= e($p['title']) ?></h1>
           <p class="s-moment"><?= e($p['moment']) ?></p>
           <?php if (!empty($p['for'])): ?><p class="s-for"><b>Who it&rsquo;s for:</b> <?= e($p['for']) ?></p><?php endif; ?>
-          <p class="s-price"><b><?= e($p['label']) ?></b> <span><?= e($p['format']) ?></span></p>
+          <p class="s-price"><b><?= e($p['label']) ?></b></p>
+          <?php tags($p); ?>
           <a class="btn" href="<?= $hub ?>#/shop/<?= e($slug) ?>" data-umami-event="Get it in the Hub click">Get it in the Hub <span aria-hidden="true">&rarr;</span></a>
           <p class="s-after"><?= e($p['after']) ?></p>
           <p class="s-final">All sales are final, since these are digital. If something won&rsquo;t open or doesn&rsquo;t work, <a href="mailto:cece@mynestchapter.com">email me</a> and I&rsquo;ll make it right.</p>

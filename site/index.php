@@ -160,7 +160,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
       </div>
       <ul class="cats">
         <?php foreach ($shop_categories as $cid => $c): if ($cid === 'more') continue; ?>
-        <li><a class="cat" href="/shop#<?= $cid ?>" data-umami-event="Homepage category: <?= htmlspecialchars($c['name']) ?>">
+        <li><a class="cat" href="/shop/<?= $cid ?>" data-umami-event="Homepage category: <?= htmlspecialchars($c['name']) ?>">
           <img src="/assets/images/categories/<?= $cid ?>.webp" alt="" width="800" height="600" loading="lazy">
           <span class="cat-txt">
             <h3><?= htmlspecialchars($c['name']) ?></h3>
@@ -170,7 +170,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
         </a></li>
         <?php endforeach; ?>
       </ul>
-      <p class="cats-all"><a href="/shop">See everything in the Shop <span aria-hidden="true">&rarr;</span></a></p>
+      <p class="cats-all"><a href="/shop/everything">See everything in the Shop <span aria-hidden="true">&rarr;</span></a></p>
     </div>
   </section>
 
