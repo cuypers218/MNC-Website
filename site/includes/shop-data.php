@@ -340,7 +340,7 @@ $products = [
     ],
     'after' => 'Open it in your Hub right after checkout, or download the PDFs. Everything stays in My Library.',
     'cover' => 'discover-crochet-cover.webp?v=2',
-    'screenshot' => 'discover-crochet-look-inside.webp',
+    'screenshot' => 'discover-crochet-look-inside.webp?v=2',
     'screen' => 'Project 01 from the Project & Pattern Book: the reusable kitchen dishcloth',
   ],
 ];
