@@ -2,9 +2,9 @@
 // The Hub Shop products, with the same words and prices as the Hub (copied Dec 10, 2026; three added Dec 23;
 // My Year, My Way added Dec 23). GOLD STANDARD: every Hub product is added here in the same release.
 // When a price or description changes in the Hub, change it here too.
-// 'gets' = the little tags on the cover, so she knows what she's buying: 'app' (is one or comes with one),
+// 'gets' = the little tags on the cover, so she knows what she's buying: 'app' (is one or comes with one), 'help' (she can ask a question on any step),
 // 'type' (a PDF with boxes to type in) and 'print' (a PDF made to print). Same list as `gets` in the Hub's shop-items.ts.
-$shop_tags = ['app' => 'App', 'type' => 'Fillable PDF', 'print' => 'Printable PDF'];
+$shop_tags = ['app' => 'App', 'help' => 'Help as you go', 'type' => 'Fillable PDF', 'print' => 'Printable PDF'];
 $products = [
   'garage-sale' => [
     'title' => 'Garage Sale Planner', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive tool', 'gets' => ['app'],
@@ -113,8 +113,8 @@ $products = [
     'screen' => 'My Habit Tracker with three sample habits and a week of checkmarks',
   ],
   'where-to-next' => [
-    'title' => 'Where to Next?', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive app', 'gets' => ['app', 'print'],
-    'seo_title' => 'Solo Trip Planner and Travel Journal: Where to Next?',
+    'title' => 'Travel Planner', 'price' => '14.99', 'label' => '$14.99', 'format' => 'Interactive app', 'gets' => ['app', 'print'],
+    'seo_title' => 'Solo Travel Planner and Journal for Moms | My Nest Chapter',
     'seo_desc' => 'A solo trip planner app for moms, $14.99. Plan a weekend, road trip, cruise or trip abroad, with a packing list, budget, travel journal and printable planner.',
     'moment' => 'Your next trip, planned one step at a time.',
     'for' => 'For a mom who wants to get away and may be planning it, and going, on her own.',
@@ -135,7 +135,7 @@ $products = [
       'Works on your phone and computer and saves to your account. Put it on your phone\'s home screen, open it there once, and your trips open without internet too.',
     ],
     'after' => 'Opens in your Hub after checkout, and stays in My Library.',
-    'cover' => 'where-to-next-cover.webp',
+    'cover' => 'where-to-next-cover.webp?v=2',
     'screenshot' => 'where-to-next-look-inside.webp',
     'screen' => 'A trip in the app, with its five steps: Pick it, Book it, Pack it, Go and Remember it',
   ],
@@ -297,7 +297,7 @@ $products = [
     'screen' => 'The My Day page from the Digital Edition',
   ],
   'discover-sewing' => [
-    'title' => 'Discover Sewing', 'price' => '8.99', 'label' => '$8.99', 'format' => 'In your Hub + PDFs', 'gets' => ['app', 'type', 'print'],
+    'title' => 'Discover Sewing', 'price' => '8.99', 'label' => '$8.99', 'format' => 'In your Hub + PDFs', 'gets' => ['app', 'help', 'type', 'print'],
     'seo_title' => 'Beginner Sewing Projects & Patterns: Discover Sewing',
     'seo_desc' => 'Sewing for beginners: a guide, 12 small projects with full-size printable patterns, and a studio book to track what you make. No machine to start. $8.99.',
     'moment' => 'One little stitch. One new possibility.',
@@ -322,7 +322,7 @@ $products = [
     'screen' => 'Project 01 from the Project & Pattern Book: the felt winter house keepsake',
   ],
   'discover-crochet' => [
-    'title' => 'Discover Crochet', 'price' => '8.99', 'label' => '$8.99', 'format' => 'In your Hub + PDFs', 'gets' => ['app', 'type', 'print'],
+    'title' => 'Discover Crochet', 'price' => '8.99', 'label' => '$8.99', 'format' => 'In your Hub + PDFs', 'gets' => ['app', 'help', 'type', 'print'],
     'seo_title' => 'Easy Crochet Patterns for Beginners: Discover Crochet',
     'seo_desc' => 'Crochet for beginners: a guide to first stitches, 12 easy projects with printable patterns, and a studio book to track what you make. $8.99.',
     'moment' => 'One little stitch. One new possibility.',

@@ -158,6 +158,13 @@
 .s-buy .s-tag-app{border-color:var(--btn)}
 .s-buy .s-price{margin-bottom:14px}
 
+/* Four tags (sewing and crochet) take two lines at every size */
+.s-grid:not(.s-grid-small) .s-card .s-pic:has(.s-tag-help) img:not(.s-over){padding-bottom:84px}
+.s-grid-small .s-card .s-pic .s-tags{left:4px;right:4px;gap:4px}
+.s-grid-small .s-card .s-tag{padding:4px 8px 4px 6px;gap:4px;font-size:.74rem}
+.s-grid-small .s-card .s-tag svg{width:13px;height:13px}
+
+.s-grid:not(.s-grid-small) .s-pic .s-tags:has(.s-tag-help){left:0;right:0;margin:0 auto;max-width:290px}
 /* Category pages: one category at a time, with the others a tap away */
 .s-head-cat{padding:56px 0 52px}
 .s-aisles a[aria-current]{background:var(--btn);border-color:var(--btn);color:#fff}
@@ -171,4 +178,8 @@
 @media (min-width:981px) and (max-width:1160px),(min-width:561px) and (max-width:780px),(max-width:385px){
   .s-grid:not(.s-grid-small) .s-card .s-pic{aspect-ratio:1/1}
   .s-grid:not(.s-grid-small) .s-card .s-pic img:not(.s-over){padding-bottom:80px}
+}
+/* Narrowest cards: four tags take three lines */
+@media (min-width:981px) and (max-width:1160px),(min-width:561px) and (max-width:660px){
+  .s-grid .s-card .s-pic:has(.s-tag-help) img:not(.s-over){padding-bottom:112px!important}
 }
