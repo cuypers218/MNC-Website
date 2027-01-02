@@ -685,3 +685,7 @@ html[data-lead="blush"] .fp-art{background:var(--coral)}
 .fp-art::before{opacity:.58}
 html[data-lead="blush"] .fp-tape{background:#FFE2D1;opacity:1}
 @media (max-width:760px){.why-box{padding-top:58px;padding-bottom:54px}.why-box::before,.fp-art::before{background-size:270px}}
+
+/* Logo, Jan 2027: the name in book letters. One line in the menu, two lines in the footer. */
+.brand img{display:block;width:auto;height:1.2em}
+.foot .brand img{height:4em;margin:0 auto 4px}

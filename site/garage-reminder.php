@@ -65,7 +65,7 @@ $html = '<!DOCTYPE html><html><head><meta charset="UTF-8"></head>
     <tr><td align="center">
       <table width="580" cellpadding="0" cellspacing="0" style="background:#FFFFFF;max-width:580px;width:100%;border:1px solid #BFE8F3;">
 
-        <tr><td style="background:#FFF1ED;padding:22px 40px;text-align:center;border-bottom:3px solid #F49B8F;"><img src="https://mynestchapter.com/assets/images/email/my-nest-chapter-logo.jpg" width="240" alt="My Nest Chapter" style="display:inline-block;width:240px;max-width:100%;height:auto;"></td></tr>
+        <tr><td style="background:#FFF1ED;padding:22px 40px;text-align:center;border-bottom:3px solid #F49B8F;"><img src="https://mynestchapter.com/assets/images/email/my-nest-chapter-logo-2027.jpg" width="240" alt="My Nest Chapter" style="display:inline-block;width:240px;max-width:100%;height:auto;"></td></tr>
 
         <tr><td style="padding:40px 40px 28px;">
           <p style="font-family:Arial,sans-serif;font-size:22px;font-weight:700;color:#1c1c1c;margin:0 0 8px;">Reminder set.</p>

@@ -17,7 +17,7 @@ require_once __DIR__ . '/auth.php';
 $__desc  = $pageDescription ?? 'Solo mom. Empty nest. Now what? Tools and resources built from lived experience, for single and solo moms.';
 $__title = ($pageTitle ?? 'My Nest Chapter') . ' | My Nest Chapter';
 $__path  = esc($pageCanonicalPath ?? strtok($_SERVER['REQUEST_URI'] ?? '/', '?'));
-$__img   = !empty($pageImage) ? $pageImage : '/assets/images/logo.png';
+$__img   = !empty($pageImage) ? $pageImage : '/assets/images/share-my-nest-chapter-2027.jpg';
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -27,7 +27,7 @@ $__img   = !empty($pageImage) ? $pageImage : '/assets/images/logo.png';
     <title><?= esc($__title) ?></title>
     <meta name="description" content="<?= esc($__desc) ?>">
     <link rel="canonical" href="https://mynestchapter.com<?= $__path ?>">
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=2027">
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="My Nest Chapter">
@@ -75,8 +75,7 @@ $__img   = !empty($pageImage) ? $pageImage : '/assets/images/logo.png';
 <header class="nav">
     <div class="nav-in">
         <a class="mark" href="/" aria-label="My Nest Chapter, home">
-            <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="M3 15c1 8 7 12 13 12s12-4 13-12"/><path d="M6 17c4 2.5 16 2.5 20 0M9 22c4 1.5 10 1.5 14 0"/><ellipse cx="12" cy="13" rx="3" ry="4" transform="rotate(-12 12 13)"/><ellipse cx="20" cy="13" rx="3" ry="4" transform="rotate(12 20 13)"/></svg>
-            My Nest Chapter
+            <img src="/assets/images/logo-line-white.svg?v=2027" width="222" height="28" alt="My Nest Chapter">
         </a>
         <nav class="nav-links" id="tabs" aria-label="Main">
             <a href="/"<?= ariaCurrentPage('home') ?>>Home</a>

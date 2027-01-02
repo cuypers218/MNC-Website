@@ -38,7 +38,7 @@ $__nlBack  = strtok($_SERVER['REQUEST_URI'] ?? '/', '?');
 
 <footer>
     <div class="nav-in" style="flex-direction:column;gap:0;min-height:0;padding:0">
-        <a class="mark" href="/" style="margin:0">My Nest Chapter</a>
+        <a class="mark" href="/" style="margin:0"><img src="/assets/images/logo-line-white.svg?v=2027" width="222" height="28" alt="My Nest Chapter"></a>
         <p class="tg">For Single &amp; Solo Moms</p>
         <nav aria-label="Footer">
             <a href="/">Home</a>

@@ -9,7 +9,7 @@
     <title><?= esc($pageTitle ?? 'My Nest Chapter') ?> | My Nest Chapter</title>
     <meta name="description" content="<?= esc($pageDescription ?? 'Solo mom. Empty nest. Now what? Tools and resources built from lived experience, for single and solo moms.') ?>">
     <link rel="canonical" href="https://mynestchapter.com<?= esc(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')) ?>">
-    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
+    <link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=2027">
 
     <!-- Open Graph -->
     <meta property="og:site_name" content="My Nest Chapter">
@@ -18,7 +18,7 @@
     <meta property="og:description" content="<?= esc($pageDescription ?? 'Solo mom. Empty nest. Now what? Tools and resources built from lived experience, for single and solo moms.') ?>">
     <meta property="og:url" content="https://mynestchapter.com<?= esc(strtok($_SERVER['REQUEST_URI'] ?? '/', '?')) ?>">
     <meta property="og:type" content="website">
-    <?php $ogImage = !empty($pageImage) ? $pageImage : '/assets/images/logo.png'; ?>
+    <?php $ogImage = !empty($pageImage) ? $pageImage : '/assets/images/share-my-nest-chapter-2027.jpg'; ?>
     <meta property="og:image" content="https://mynestchapter.com<?= esc($ogImage) ?>">
 
     <!-- Social Profiles (SEO signal) -->

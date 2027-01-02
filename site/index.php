@@ -19,21 +19,21 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 <meta property="og:title" content="Solo mom. Empty nest. Now what?">
 <meta property="og:description" content="A free Hub for single and solo moms in the empty nest chapter.">
 <meta property="og:url" content="https://mynestchapter.com/">
-<meta property="og:image" content="https://mynestchapter.com/assets/images/share-my-nest-chapter.jpg">
+<meta property="og:image" content="https://mynestchapter.com/assets/images/share-my-nest-chapter-2027.jpg">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=2027">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
- {"@type":"Organization","@id":"https://mynestchapter.com/#org","name":"My Nest Chapter","url":"https://mynestchapter.com/","logo":"https://mynestchapter.com/assets/images/apple-touch-icon.png","email":"cece@mynestchapter.com","founder":{"@type":"Person","name":"Cece"}},
+ {"@type":"Organization","@id":"https://mynestchapter.com/#org","name":"My Nest Chapter","url":"https://mynestchapter.com/","logo":"https://mynestchapter.com/assets/images/apple-touch-icon.png?v=2027","email":"cece@mynestchapter.com","founder":{"@type":"Person","name":"Cece"}},
  {"@type":"WebSite","@id":"https://mynestchapter.com/#site","name":"My Nest Chapter","url":"https://mynestchapter.com/","publisher":{"@id":"https://mynestchapter.com/#org"},"description":"A free Hub for single and solo moms in the empty nest chapter: a place to plan, explore, connect, and discover what's possible."}
 ]}
 </script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=14">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=15">
 <script>document.documentElement.classList.add('js')</script>
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <!-- Visit counts (Umami): no cookies. Named on the Privacy page. -->
@@ -194,7 +194,7 @@ $star = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 0l2.6 9.4L24 1
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="brand">My Nest <span>Chapter</span></p>
+    <p class="brand"><img src="/assets/images/logo-stacked.svg?v=2027" width="160" height="80" alt="My Nest Chapter" loading="lazy"></p>
     <p>Solo mom. Empty nest. Now what?</p>
     <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/questions">Questions</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>

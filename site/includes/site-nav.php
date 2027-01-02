@@ -12,7 +12,7 @@ $navLink = function (string $key, string $href, string $label, string $cls = 'hi
 ?>
 <header class="top">
   <div class="wrap top-in">
-    <a class="brand" href="/" aria-label="My Nest Chapter, home">My Nest <span>Chapter</span></a>
+    <a class="brand" href="/" aria-label="My Nest Chapter, home"><img src="/assets/images/logo-line.svg?v=2027" width="207" height="26" alt="My Nest Chapter"></a>
     <nav class="top-nav" aria-label="Main">
       <?= $navLink('shop', '/shop', 'Shop') ?>
       <?= $navLink('freebies', '/freebies', 'Freebies') ?>

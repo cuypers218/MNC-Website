@@ -263,3 +263,7 @@ h1 em::after{content:"";position:absolute;left:-.29em;right:-.19em;bottom:-.16em
   .sub-nav{display:flex;justify-content:center;gap:4px;border-top:1px solid var(--line,#eee);padding:2px 8px}
   .sub-nav .nav-link{display:inline-block;padding:10px 14px;font-size:.92rem}
 }
+
+/* Logo, Jan 2027: the name in book letters. One line in the menu, two lines in the footer. */
+.brand img{display:block;width:auto;height:1.2em}
+.foot .brand img{height:4em;margin:0 auto 4px}

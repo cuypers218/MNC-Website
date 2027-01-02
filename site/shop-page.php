@@ -49,7 +49,7 @@ if ($p) {
   $c     = $shop_categories[$cat] ?? ['name' => 'Everything in the Shop', 'line' => ''];
   $title = $c['seo_title'] ?? $c['name'] . ' | My Nest Chapter';
   $desc  = $c['seo_desc'] ?? 'Every workbook, planner, app, coloring book and craft set I made for single and solo moms in the empty nest, all on one page. From $4.99.';
-  $share = "$site/assets/images/share-my-nest-chapter.jpg";
+  $share = "$site/assets/images/share-my-nest-chapter-2027.jpg";
   $items = []; $n = 0;
   foreach ($all ? array_merge(...array_column(array_values($shop_categories), 'slugs')) : $c['slugs'] as $k) if (isset($products[$k])) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$k", 'name' => $products[$k]['title']];
   $ld = ['@context' => 'https://schema.org', '@graph' => [
@@ -62,7 +62,7 @@ if ($p) {
   $url   = "$site/shop";
   $title = 'Empty Nest Workbooks, Planners & Hobby Books | My Nest Chapter';
   $desc  = 'Workbooks, planners, coloring books and beginner sewing and crochet sets I made for single and solo moms in the empty nest. Digital, from $4.99.';
-  $share = "$site/assets/images/share-my-nest-chapter.jpg";
+  $share = "$site/assets/images/share-my-nest-chapter-2027.jpg";
   $items = []; $n = 0;
   foreach ($shop_categories as $cid => $c) $items[] = ['@type' => 'ListItem', 'position' => ++$n, 'url' => "$site/shop/$cid", 'name' => $c['name']];
   $ld = ['@context' => 'https://schema.org', '@type' => 'ItemList', 'name' => 'The Shop', 'itemListElement' => $items];
@@ -97,13 +97,13 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 <meta property="og:image" content="<?= e($share) ?>">
 <meta property="og:type" content="<?= $p ? 'product' : 'website' ?>">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=2027">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
 <script type="application/ld+json"><?= json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP) ?></script>
-<link rel="stylesheet" href="/assets/css/homepage.css?v=11">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=15">
 <link rel="stylesheet" href="/assets/css/shop.css?v=10">
 <script src="/assets/js/home.js?v=20261225b" defer></script>
 <?php if ($p): ?><script src="/assets/js/shop.js?v=1" defer></script>
@@ -247,7 +247,7 @@ function card($k, $x, $img, $h = 'h2') { global $pics_v; $over = pic_hover($k); 
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="brand">My Nest <span>Chapter</span></p>
+    <p class="brand"><img src="/assets/images/logo-stacked.svg?v=2027" width="160" height="80" alt="My Nest Chapter" loading="lazy"></p>
     <p>Solo mom. Empty nest. Now what?</p>
     <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/questions">Questions</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>

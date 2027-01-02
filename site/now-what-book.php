@@ -32,12 +32,12 @@ $hub = 'https://hub.mynestchapter.com/';
 <title>Your digital Now What? workbook | My Nest Chapter</title>
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#FFFFFF">
-<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png">
+<link rel="icon" type="image/svg+xml" href="/assets/images/favicon.svg?v=2027">
+<link rel="apple-touch-icon" href="/assets/images/apple-touch-icon.png?v=2027">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Montserrat:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/assets/css/homepage.css?v=11">
+<link rel="stylesheet" href="/assets/css/homepage.css?v=15">
 <link rel="stylesheet" href="/assets/css/shop.css?v=5">
 <style>
 .r-box{max-width:560px;margin:0 auto;padding:48px 0 88px}
@@ -99,7 +99,7 @@ $hub = 'https://hub.mynestchapter.com/';
 </main>
 <footer class="foot">
   <div class="wrap foot-in">
-    <p class="brand">My Nest <span>Chapter</span></p>
+    <p class="brand"><img src="/assets/images/logo-stacked.svg?v=2027" width="160" height="80" alt="My Nest Chapter" loading="lazy"></p>
     <p>Solo mom. Empty nest. Now what?</p>
     <p class="fine"><a href="mailto:cece@mynestchapter.com">cece@mynestchapter.com</a><span class="sep" aria-hidden="true">&middot;</span><a href="/shop">Shop</a><span class="sep" aria-hidden="true">&middot;</span><a href="/freebies">Freebies</a><span class="sep" aria-hidden="true">&middot;</span><a href="/blog">Blog</a><span class="sep" aria-hidden="true">&middot;</span><a href="/questions">Questions</a><span class="sep" aria-hidden="true">&middot;</span><a href="/privacy">Privacy</a><span class="sep" aria-hidden="true">&middot;</span><span>&copy; <?= date('Y') ?> My Nest Chapter</span></p>
   </div>
